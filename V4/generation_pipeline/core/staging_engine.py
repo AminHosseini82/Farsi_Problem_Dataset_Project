@@ -17,10 +17,13 @@ from cleaning_pipeline.core.checks import (
     validate_record_schema,
 )
 
+from generation_pipeline.core.clean_source import slice_unconsumed_clean_sentences
 from generation_pipeline.core.config import (
     CANONICAL_SUBCATEGORIES,
+    CLEAN_GEMINI_SOURCE_DIR,
     CLEANED_POOL_DIR,
     DEFAULT_BATCH_SIZE,
+    DEFAULT_MICROBATCH_SIZE,
     DEFERRED_ARCHIVE_PATH,
     ERROR_STYLES,
     EXPECTED_LANGUAGE,
@@ -141,77 +144,154 @@ def _reserved_sentence_ids_for_pool(state: dict[str, Any], pool_id: str) -> set[
     return reserved
 
 
+def _reserved_clean_hashes(state: dict[str, Any]) -> set[str]:
+    """Return text hashes reserved in any uncommitted clean_gemini_source batch."""
+    reserved: set[str] = set()
+    for batch_meta in state.get("batches", {}).values():
+        if batch_meta.get("source_mode") == "clean_gemini_source" and batch_meta.get("status") != "committed":
+            reserved.update(batch_meta.get("allocated_text_hashes", []))
+    return reserved
+
+
+def _active_uncommitted_batches(state: dict[str, Any]) -> list[str]:
+    return [
+        bid
+        for bid, meta in state.get("batches", {}).items()
+        if meta.get("status") in {"prepared", "partial", "staged"}
+    ]
+
+
 def prepare_generation_batch(
-    pool_id: str,
+    pool_id: str | None = None,
     *,
     batch_size: int = DEFAULT_BATCH_SIZE,
+    source_dir: Path = CLEAN_GEMINI_SOURCE_DIR,
     cleaned_pool_dir: Path = CLEANED_POOL_DIR,
     staging_dir: Path = STAGING_DIR,
     dataset_path: Path = FINAL_DATASET_PATH,
     state_path: Path = PIPELINE_STATE_PATH,
 ) -> dict[str, Any]:
-    """Phase 2 Gate: slice `batch_size` clean sentences from a LOCKED_CLEAN pool into Staging/."""
+    """Prepare a generation batch from Clean_Gemini_Sentenses (default) or a legacy LOCKED_CLEAN pool."""
     if batch_size <= 0:
         raise ValueError(f"batch_size must be positive, got {batch_size}")
 
     state = load_or_init_pipeline_state(state_path)
-    pool_meta = state.get("pools", {}).get(pool_id)
-    if not pool_meta:
-        raise KeyError(f"PHASE_GATE_ERROR: Unknown pool_id {pool_id!r} in {state_path}")
-    if pool_meta.get("status") != POOL_STATUS_LOCKED_CLEAN:
-        raise RuntimeError(
-            f"PHASE_GATE_ERROR: Pool {pool_id} has status {pool_meta.get('status')!r}; "
-            f"Phase 2 requires status == {POOL_STATUS_LOCKED_CLEAN!r}."
-        )
-
-    clean_path = cleaned_pool_dir / f"{pool_id}_clean.json"
-    if not clean_path.exists():
-        raise FileNotFoundError(f"Locked clean pool file not found: {clean_path}")
-    clean_items = json.loads(clean_path.read_text(encoding="utf-8"))
-
-    reserved_ids = _reserved_sentence_ids_for_pool(state, pool_id)
-    available = [item for item in clean_items if item["sentence_id"] not in reserved_ids]
-    if not available:
-        raise ValueError(f"No unconsumed clean sentences remain in {pool_id}.")
-
-    sliced = available[:batch_size]
     batch_num = int(state.get("next_batch_number", 1))
     batch_id = f"batch_{batch_num:03d}"
 
-    staging_dir.mkdir(parents=True, exist_ok=True)
     input_path = staging_dir / f"{batch_id}_input.json"
     priorities_path = staging_dir / f"{batch_id}_priorities.json"
     pending_path = staging_dir / f"{batch_id}_pending_counts.json"
     staging_path = staging_dir / f"{batch_id}_staging.json"
     meta_path = staging_dir / f"{batch_id}_meta.json"
+    flagged_path = staging_dir / f"{batch_id}_flagged_source.json"
+    cap_rejections_path = staging_dir / f"{batch_id}_cap_rejections.json"
 
-    batch_input = [
-        {
-            "sentence_id": item["sentence_id"],
-            "pool_id": pool_id,
-            "correct_text": item["clean_text"],
-            "text_domain": item.get("text_domain", "علمی"),
-            "clean_hash": item.get("clean_hash", ""),
+    warnings_out: list[str] = []
+    uncommitted = _active_uncommitted_batches(state)
+    if uncommitted:
+        warnings_out.append(
+            f"Uncommitted batch(es) already exist: {uncommitted}. Consider resuming before starting a new batch."
+        )
+
+    if pool_id is None:
+        reserved_hashes = _reserved_clean_hashes(state)
+        slice_res = slice_unconsumed_clean_sentences(
+            batch_size,
+            source_dir=source_dir,
+            dataset_path=dataset_path,
+            state=state,
+            exclude_hashes=reserved_hashes,
+        )
+        items = slice_res["items"]
+        if not items:
+            raise ValueError(f"No unconsumed clean sentences remain in {source_dir}.")
+        if slice_res["source_exhausted"]:
+            warnings_out.append(
+                f"SOURCE_EXHAUSTED: Requested {batch_size} sentences, only {len(items)} unconsumed remain in {source_dir}."
+            )
+
+        batch_input = [
+            {
+                "sentence_id": f"B{batch_num:03d}-S{idx:04d}",
+                "source_mode": "clean_gemini_source",
+                "source_file": item["source_file"],
+                "source_index": item["source_index"],
+                "text_hash": item["text_hash"],
+                "correct_text": item["correct_text"],
+                "text_domain": item.get("text_domain", "علمی"),
+            }
+            for idx, item in enumerate(items, start=1)
+        ]
+        source_mode = "clean_gemini_source"
+        remaining_after = slice_res["remaining_unconsumed_count"]
+        source_stats = {
+            "files_touched": slice_res["files_touched"],
+            "duplicate_count": slice_res["duplicate_count"],
+            "empty_count": slice_res["empty_count"],
+            "mechanical_warning_count": slice_res["warning_count"],
+            "mechanical_warnings_preview": slice_res["warnings"],
+            "source_exhausted": slice_res["source_exhausted"],
         }
-        for item in sliced
-    ]
+    else:
+        pool_meta = state.get("pools", {}).get(pool_id)
+        if not pool_meta:
+            raise KeyError(f"PHASE_GATE_ERROR: Unknown pool_id {pool_id!r} in {state_path}")
+        if pool_meta.get("status") != POOL_STATUS_LOCKED_CLEAN:
+            raise RuntimeError(
+                f"PHASE_GATE_ERROR: Pool {pool_id} has status {pool_meta.get('status')!r}; "
+                f"Phase 2 requires status == {POOL_STATUS_LOCKED_CLEAN!r}."
+            )
+
+        clean_path = cleaned_pool_dir / f"{pool_id}_clean.json"
+        if not clean_path.exists():
+            raise FileNotFoundError(f"Locked clean pool file not found: {clean_path}")
+        clean_items = json.loads(clean_path.read_text(encoding="utf-8"))
+
+        reserved_ids = _reserved_sentence_ids_for_pool(state, pool_id)
+        available = [item for item in clean_items if item["sentence_id"] not in reserved_ids]
+        if not available:
+            raise ValueError(f"No unconsumed clean sentences remain in {pool_id}.")
+
+        sliced = available[:batch_size]
+        batch_input = [
+            {
+                "sentence_id": item["sentence_id"],
+                "pool_id": pool_id,
+                "source_mode": "legacy_pool",
+                "correct_text": item["clean_text"],
+                "text_domain": item.get("text_domain", "علمی"),
+                "clean_hash": item.get("clean_hash", ""),
+            }
+            for item in sliced
+        ]
+        source_mode = "legacy_pool"
+        remaining_after = max(0, len(available) - len(batch_input))
+        source_stats = {}
+
     priorities = {
         "batch_id": batch_id,
         "pool_id": pool_id,
+        "source_mode": source_mode,
         "computed_at": datetime.now(timezone.utc).isoformat(),
         **_compute_subcategory_priorities(dataset_path),
     }
 
+    staging_dir.mkdir(parents=True, exist_ok=True)
     atomic_write_json(input_path, batch_input, indent=2, trailing_newline=True)
     atomic_write_json(priorities_path, priorities, indent=2, trailing_newline=True)
     atomic_write_json(pending_path, [], indent=2, trailing_newline=True)
+    atomic_write_json(flagged_path, [], indent=2, trailing_newline=True)
+    atomic_write_json(cap_rejections_path, [], indent=2, trailing_newline=True)
     atomic_write_json(
         meta_path,
         {
             "batch_id": batch_id,
             "pool_id": pool_id,
+            "source_mode": source_mode,
             "sentence_records": {},
             "deferred_records": {},
+            "flagged_records": {},
         },
         indent=2,
         trailing_newline=True,
@@ -221,16 +301,23 @@ def prepare_generation_batch(
     state.setdefault("batches", {})[batch_id] = {
         "batch_id": batch_id,
         "pool_id": pool_id,
+        "source_mode": source_mode,
         "status": "prepared",
         "batch_size": len(batch_input),
+        "target_batch_size": batch_size,
         "staged_count": 0,
         "deferred_count": 0,
+        "flagged_count": 0,
+        "backfilled_count": 0,
         "allocated_sentence_ids": [item["sentence_id"] for item in batch_input],
+        "allocated_text_hashes": [item["text_hash"] for item in batch_input if item.get("text_hash")],
         "input_path": str(input_path),
         "priorities_path": str(priorities_path),
         "pending_counts_path": str(pending_path),
         "staging_path": str(staging_path),
         "meta_path": str(meta_path),
+        "flagged_source_path": str(flagged_path),
+        "cap_rejections_path": str(cap_rejections_path),
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     atomic_write_json(state_path, state, indent=2, trailing_newline=True)
@@ -238,12 +325,66 @@ def prepare_generation_batch(
     return {
         "batch_id": batch_id,
         "pool_id": pool_id,
+        "source_mode": source_mode,
         "status": "prepared",
         "sliced_count": len(batch_input),
-        "remaining_clean_after_batch": max(0, len(available) - len(batch_input)),
+        "remaining_clean_after_batch": remaining_after,
         "input_path": str(input_path),
         "priorities_path": str(priorities_path),
         "top_priority_subcategories": priorities["subcategories_ascending_priority"][:5],
+        "warnings": warnings_out,
+        **source_stats,
+    }
+
+
+def get_next_microbatch(
+    batch_id: str,
+    *,
+    size: int = DEFAULT_MICROBATCH_SIZE,
+    staging_dir: Path = STAGING_DIR,
+    state_path: Path = PIPELINE_STATE_PATH,
+) -> dict[str, Any]:
+    """Return only the next `size` unprocessed sentences for low-token error injection and resume."""
+    if size <= 0:
+        raise ValueError(f"size must be positive, got {size}")
+
+    state = load_or_init_pipeline_state(state_path)
+    batch_meta = state.get("batches", {}).get(batch_id)
+    if not batch_meta:
+        raise KeyError(f"Unknown batch_id {batch_id!r} in {state_path}")
+
+    input_path = staging_dir / f"{batch_id}_input.json"
+    meta_path = staging_dir / f"{batch_id}_meta.json"
+    priorities_path = staging_dir / f"{batch_id}_priorities.json"
+
+    batch_input = json.loads(input_path.read_text(encoding="utf-8"))
+    meta_data = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    processed_ids = (
+        set(meta_data.get("sentence_records", {}).keys())
+        | set(meta_data.get("deferred_records", {}).keys())
+        | set(meta_data.get("flagged_records", {}).keys())
+    )
+
+    unprocessed = [item for item in batch_input if item["sentence_id"] not in processed_ids]
+    next_slice = unprocessed[:size]
+
+    top_priorities: list[dict[str, Any]] = []
+    if priorities_path.exists():
+        p_data = json.loads(priorities_path.read_text(encoding="utf-8"))
+        top_priorities = p_data.get("subcategories_ascending_priority", [])[:6]
+
+    processed_count = len(processed_ids)
+    return {
+        "batch_id": batch_id,
+        "requested_size": size,
+        "returned_count": len(next_slice),
+        "processed_count": processed_count,
+        "remaining_unprocessed_count": len(unprocessed),
+        "total_input": len(batch_input),
+        "done": len(unprocessed) == 0,
+        "suggest_fresh_session": processed_count > 0 and processed_count % 100 == 0,
+        "top_priority_subcategories": top_priorities,
+        "items": next_slice,
     }
 
 
@@ -472,6 +613,8 @@ def validate_gen_microbatch(
     microbatch_items: list[dict[str, Any]],
     *,
     staging_dir: Path = STAGING_DIR,
+    source_dir: Path = CLEAN_GEMINI_SOURCE_DIR,
+    dataset_path: Path = FINAL_DATASET_PATH,
     counts_path: Path = PHRASE_COUNTS_PATH,
     fp_path: Path = FORBIDDEN_FALSE_POSITIVES_PATH,
     deferred_archive_path: Path = DEFERRED_ARCHIVE_PATH,
@@ -489,20 +632,31 @@ def validate_gen_microbatch(
     if batch_meta.get("status") == "committed":
         raise RuntimeError(f"Cannot stage into already-committed batch {batch_id}")
 
+    source_mode = batch_meta.get("source_mode", "legacy_pool")
     input_path = staging_dir / f"{batch_id}_input.json"
     staging_path = staging_dir / f"{batch_id}_staging.json"
     pending_path = staging_dir / f"{batch_id}_pending_counts.json"
     meta_path = staging_dir / f"{batch_id}_meta.json"
+    flagged_path = staging_dir / f"{batch_id}_flagged_source.json"
+    cap_rejections_path = staging_dir / f"{batch_id}_cap_rejections.json"
 
     batch_input = json.loads(input_path.read_text(encoding="utf-8"))
     input_map = {item["sentence_id"]: item for item in batch_input}
     existing_meta = (
         json.loads(meta_path.read_text(encoding="utf-8"))
         if meta_path.exists()
-        else {"batch_id": batch_id, "pool_id": batch_meta["pool_id"], "sentence_records": {}, "deferred_records": {}}
+        else {
+            "batch_id": batch_id,
+            "pool_id": batch_meta.get("pool_id"),
+            "source_mode": source_mode,
+            "sentence_records": {},
+            "deferred_records": {},
+            "flagged_records": {},
+        }
     )
     sentence_records: dict[str, dict[str, Any]] = dict(existing_meta.get("sentence_records", {}))
     deferred_records: dict[str, dict[str, Any]] = dict(existing_meta.get("deferred_records", {}))
+    flagged_records: dict[str, dict[str, Any]] = dict(existing_meta.get("flagged_records", {}))
 
     disallowed_fp, forbidden_subs = load_forbidden_false_positives(fp_path)
     committed_pairs, _ = load_phrase_counts(counts_path)
@@ -522,8 +676,10 @@ def validate_gen_microbatch(
 
     seen_in_batch: set[str] = set()
     failures: list[str] = []
+    cap_rejection_events: list[dict[str, Any]] = []
     staged_updates: dict[str, dict[str, Any]] = {}
     deferred_updates: dict[str, dict[str, Any]] = {}
+    flagged_updates: dict[str, dict[str, Any]] = {}
 
     for pos, entry in enumerate(microbatch_items):
         if not isinstance(entry, dict):
@@ -552,12 +708,35 @@ def validate_gen_microbatch(
                 continue
             deferred_updates[sid] = {
                 "batch_id": batch_id,
-                "pool_id": inp["pool_id"],
+                "pool_id": inp.get("pool_id"),
+                "source_file": inp.get("source_file"),
+                "source_index": inp.get("source_index"),
+                "text_hash": inp.get("text_hash"),
                 "sentence_id": sid,
                 "correct_text": inp["correct_text"],
                 "text_domain": inp.get("text_domain", "علمی"),
                 "reason": reason,
                 "deferred_at": datetime.now(timezone.utc).isoformat(),
+            }
+            continue
+
+        if decision == "FLAGGED_DIRTY_SOURCE":
+            reason = str(entry.get("reason", "")).strip()
+            if not reason:
+                failures.append(
+                    f"{sid}: MISSING_FLAG_REASON: FLAGGED_DIRTY_SOURCE requires non-empty reason"
+                )
+                continue
+            flagged_updates[sid] = {
+                "batch_id": batch_id,
+                "source_file": inp.get("source_file"),
+                "source_index": inp.get("source_index"),
+                "text_hash": inp.get("text_hash"),
+                "sentence_id": sid,
+                "correct_text": inp["correct_text"],
+                "text_domain": inp.get("text_domain", "علمی"),
+                "reason": reason,
+                "flagged_at": datetime.now(timezone.utc).isoformat(),
             }
             continue
 
@@ -586,6 +765,16 @@ def validate_gen_microbatch(
                 failures.append(
                     f"{sid}: CAP_20_EXCEEDED: pair ({pair[0]!r}, {pair[1]!r}) would reach {projected} > {cap}"
                 )
+                cap_rejection_events.append(
+                    {
+                        "sentence_id": sid,
+                        "incorrect_phrase": pair[0],
+                        "correct_phrase": pair[1],
+                        "projected_count": projected,
+                        "cap": cap,
+                        "rejected_at": datetime.now(timezone.utc).isoformat(),
+                    }
+                )
                 cap_failed = True
         if cap_failed:
             continue
@@ -599,15 +788,70 @@ def validate_gen_microbatch(
             "record": clean_rec,
         }
 
+    if cap_rejection_events:
+        existing_rejs: list[dict[str, Any]] = []
+        if cap_rejections_path.exists():
+            existing_rejs = json.loads(cap_rejections_path.read_text(encoding="utf-8"))
+        existing_rejs.extend(cap_rejection_events)
+        atomic_write_json(cap_rejections_path, existing_rejs, indent=2, trailing_newline=True)
+
     if failures:
         raise ValueError("Phase-2 micro-batch validation failed:\n- " + "\n- ".join(failures))
 
     for sid, item in staged_updates.items():
         deferred_records.pop(sid, None)
+        flagged_records.pop(sid, None)
         sentence_records[sid] = item
     for sid, item in deferred_updates.items():
         sentence_records.pop(sid, None)
+        flagged_records.pop(sid, None)
         deferred_records[sid] = item
+    for sid, item in flagged_updates.items():
+        sentence_records.pop(sid, None)
+        deferred_records.pop(sid, None)
+        flagged_records[sid] = item
+
+    # Auto-backfill replacement sentences from Clean_Gemini_Sentenses for newly flagged dirty items
+    newly_flagged_count = sum(1 for sid in flagged_updates if sid not in existing_meta.get("flagged_records", {}))
+    backfilled_items: list[dict[str, Any]] = []
+    backfill_warnings: list[str] = []
+    if source_mode == "clean_gemini_source" and newly_flagged_count > 0:
+        exclude_hashes = _reserved_clean_hashes(state)
+        exclude_hashes.update(item["text_hash"] for item in batch_input if item.get("text_hash"))
+        slice_res = slice_unconsumed_clean_sentences(
+            newly_flagged_count,
+            source_dir=source_dir,
+            dataset_path=dataset_path,
+            state=state,
+            exclude_hashes=exclude_hashes,
+        )
+        next_idx = len(batch_input) + 1
+        batch_num = int(batch_id.split("_")[-1])
+        for item in slice_res["items"]:
+            new_sid = f"B{batch_num:03d}-S{next_idx:04d}"
+            next_idx += 1
+            new_entry = {
+                "sentence_id": new_sid,
+                "source_mode": "clean_gemini_source",
+                "source_file": item["source_file"],
+                "source_index": item["source_index"],
+                "text_hash": item["text_hash"],
+                "correct_text": item["correct_text"],
+                "text_domain": item.get("text_domain", "علمی"),
+                "backfill_for_flagged": True,
+            }
+            batch_input.append(new_entry)
+            backfilled_items.append(new_entry)
+        if backfilled_items:
+            atomic_write_json(input_path, batch_input, indent=2, trailing_newline=True)
+            batch_meta.setdefault("allocated_sentence_ids", []).extend(x["sentence_id"] for x in backfilled_items)
+            batch_meta.setdefault("allocated_text_hashes", []).extend(x["text_hash"] for x in backfilled_items)
+            batch_meta["backfilled_count"] = int(batch_meta.get("backfilled_count", 0)) + len(backfilled_items)
+        if len(backfilled_items) < newly_flagged_count:
+            backfill_warnings.append(
+                f"SOURCE_EXHAUSTED: Needed {newly_flagged_count} backfill sentence(s) for FLAGGED_DIRTY_SOURCE, "
+                f"found only {len(backfilled_items)}."
+            )
 
     staged_list, pending_rows, _ = _rebuild_staging_and_pending(
         batch_input=batch_input,
@@ -617,8 +861,10 @@ def validate_gen_microbatch(
     # Atomic checkpoints (batch_YYY_staging.json preserves exact indent=4, ensure_ascii=False)
     atomic_write_json(staging_path, staged_list, indent=4, trailing_newline=False)
     atomic_write_json(pending_path, pending_rows, indent=2, trailing_newline=True)
+    atomic_write_json(flagged_path, list(flagged_records.values()), indent=2, trailing_newline=True)
     existing_meta["sentence_records"] = sentence_records
     existing_meta["deferred_records"] = deferred_records
+    existing_meta["flagged_records"] = flagged_records
     atomic_write_json(meta_path, existing_meta, indent=2, trailing_newline=True)
 
     # Update persistent deferred_for_other_categories.json cleanly (idempotent per sentence_id)
@@ -627,6 +873,8 @@ def validate_gen_microbatch(
         existing_def = json.loads(deferred_archive_path.read_text(encoding="utf-8"))
     def_map = {d["sentence_id"]: d for d in existing_def if isinstance(d, dict) and "sentence_id" in d}
     for sid in staged_updates:
+        def_map.pop(sid, None)
+    for sid in flagged_updates:
         def_map.pop(sid, None)
     for sid, item in deferred_updates.items():
         def_map[sid] = item
@@ -638,11 +886,13 @@ def validate_gen_microbatch(
     total_err = sum(style_counts.values())
     realistic_ratio = (style_counts.get("realistic", 0) / total_err) if total_err else 1.0
 
-    handled_count = len(sentence_records) + len(deferred_records)
+    handled_count = len(sentence_records) + len(deferred_records) + len(flagged_records)
     batch_status = "staged" if handled_count == len(batch_input) else "partial"
     batch_meta["status"] = batch_status
+    batch_meta["batch_size"] = len(batch_input)
     batch_meta["staged_count"] = len(staged_list)
     batch_meta["deferred_count"] = len(deferred_records)
+    batch_meta["flagged_count"] = len(flagged_records)
     batch_meta["total_input"] = len(batch_input)
     batch_meta["error_style_counts"] = dict(style_counts)
     batch_meta["realistic_ratio"] = round(realistic_ratio, 4)
@@ -654,10 +904,14 @@ def validate_gen_microbatch(
         "status": batch_status,
         "staged_count": len(staged_list),
         "deferred_count": len(deferred_records),
+        "flagged_count": len(flagged_records),
+        "backfilled_count": len(backfilled_items),
         "handled_count": handled_count,
         "total_input": len(batch_input),
         "error_style_counts": dict(style_counts),
         "realistic_ratio": round(realistic_ratio, 4),
         "staging_path": str(staging_path),
         "pending_counts_path": str(pending_path),
+        "flagged_source_path": str(flagged_path),
+        "warnings": backfill_warnings,
     }

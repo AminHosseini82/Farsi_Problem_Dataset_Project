@@ -67,12 +67,25 @@ def generate_batch_diff(
     input_path = staging_dir / f"{batch_id}_input.json"
     staging_path = staging_dir / f"{batch_id}_staging.json"
     meta_path = staging_dir / f"{batch_id}_meta.json"
+    flagged_path = staging_dir / f"{batch_id}_flagged_source.json"
+    cap_rejections_path = staging_dir / f"{batch_id}_cap_rejections.json"
     diff_path = staging_dir / f"{batch_id}_diff.md"
+    review_summary_path = staging_dir / f"{batch_id}_review_summary.md"
 
     batch_input = json.loads(input_path.read_text(encoding="utf-8"))
     staged_records = _load_staging_json_strict(staging_path)
     meta_data = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     deferred_records = meta_data.get("deferred_records", {})
+    flagged_records = (
+        json.loads(flagged_path.read_text(encoding="utf-8"))
+        if flagged_path.exists()
+        else list(meta_data.get("flagged_records", {}).values())
+    )
+    cap_rejections = (
+        json.loads(cap_rejections_path.read_text(encoding="utf-8"))
+        if cap_rejections_path.exists()
+        else []
+    )
     committed_pairs, committed_inc = load_phrase_counts(counts_path)
 
     sub_counts: Counter[str] = Counter()
@@ -106,14 +119,19 @@ def generate_batch_diff(
     watchlist.sort(key=lambda item: (-item[3], item[0][0], item[0][1]))
 
     total_errors = sum(sub_counts.values())
+    source_label = batch_meta.get("source_mode", "legacy_pool")
     lines: list[str] = [
         f"# Phase-3 Generation Batch Review — {batch_id}",
         "",
         "## Summary Metrics",
-        f"- **Pool ID:** `{batch_meta.get('pool_id', '')}`",
+        f"- **Source Mode:** `{source_label}`",
+        f"- **Pool ID:** `{batch_meta.get('pool_id') or 'N/A'}`",
         f"- **Batch Input Sentences:** {len(batch_input)}",
         f"- **Generated Records (Staged):** {len(staged_records)}",
         f"- **Deferred Sentences:** {len(deferred_records)}",
+        f"- **Flagged Dirty Source (`FLAGGED_DIRTY_SOURCE`):** {len(flagged_records)}",
+        f"- **Backfilled Replacements:** {batch_meta.get('backfilled_count', 0)}",
+        f"- **Cap-{cap} Rejections Logged:** {len(cap_rejections)}",
         f"- **Total Injected Errors:** {total_errors}",
         f"- **Error Style Mix (~80/20 Target):** `realistic`: {realistic_n} ({realistic_pct:.1f}%), `edge_case`: {edge_n} ({edge_pct:.1f}%)",
         "",
@@ -124,6 +142,54 @@ def generate_batch_diff(
     ]
     for sub in sorted(CANONICAL_SUBCATEGORIES):
         lines.append(f"| {sub} | {sub_counts.get(sub, 0)} |")
+    lines.append("")
+
+    # Dedicated section highlighting edge_case (~20%) errors for fast human review
+    edge_items: list[tuple[str, dict[str, Any]]] = []
+    for sid, entry in meta_data.get("sentence_records", {}).items():
+        rec = entry.get("record", {})
+        styles = entry.get("error_styles", [])
+        for err, st in zip(rec.get("errors", []), styles):
+            if st == "edge_case":
+                edge_items.append((sid, err))
+    lines.extend([f"## Edge-Case Errors Highlight (~20% Section, {len(edge_items)})", ""])
+    if not edge_items:
+        lines.append("_(No edge-case errors in this batch)_")
+    else:
+        for sid, err in edge_items:
+            lines.append(
+                f"- `{sid}` [`{err['error_subcategory']}`] `{err['incorrect_phrase']}` -> `{err['correct_phrase']}`: {err['explanation']}"
+            )
+    lines.append("")
+
+    lines.extend([f"## Flagged Dirty Source (`FLAGGED_DIRTY_SOURCE`, {len(flagged_records)})", ""])
+    if not flagged_records:
+        lines.append("_(None)_")
+    else:
+        for item in flagged_records:
+            lines.append(
+                f"- `{item.get('sentence_id', '')}` (`{item.get('source_file', '')}#{item.get('source_index', '')}`): "
+                f"**{item.get('reason', '')}** — {item.get('correct_text', '')}"
+            )
+    lines.append("")
+
+    lines.extend([f"## Deferred Sentences (`DEFER`, {len(deferred_records)})", ""])
+    if not deferred_records:
+        lines.append("_(None)_")
+    else:
+        for sid, item in deferred_records.items():
+            lines.append(f"- `{sid}`: **{item.get('reason', '')}** — {item.get('correct_text', '')}")
+    lines.append("")
+
+    lines.extend([f"## Cap-{cap} Rejections Logged ({len(cap_rejections)})", ""])
+    if not cap_rejections:
+        lines.append("_(None)_")
+    else:
+        for rej in cap_rejections:
+            lines.append(
+                f"- `{rej.get('sentence_id', '')}`: (`{rej.get('incorrect_phrase', '')}`, `{rej.get('correct_phrase', '')}`) "
+                f"projected **{rej.get('projected_count', '')}/{rej.get('cap', cap)}**"
+            )
     lines.append("")
 
     lines.extend([f"## Cap-{cap} Watchlist (>= {cap - 5}) & Cumulative `incorrect_phrase` Totals", ""])
@@ -160,18 +226,25 @@ def generate_batch_diff(
             )
         lines.append("")
 
+    report_text = "\n".join(lines).rstrip() + "\n"
     diff_path.parent.mkdir(parents=True, exist_ok=True)
     with open(diff_path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(lines).rstrip() + "\n")
+        fh.write(report_text)
+    with open(review_summary_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(report_text)
 
     batch_meta["diff_path"] = str(diff_path)
+    batch_meta["review_summary_path"] = str(review_summary_path)
     atomic_write_json(state_path, state, indent=2, trailing_newline=True)
 
     return {
         "batch_id": batch_id,
         "diff_path": str(diff_path),
+        "review_summary_path": str(review_summary_path),
         "staged_count": len(staged_records),
         "deferred_count": len(deferred_records),
+        "flagged_count": len(flagged_records),
+        "cap_rejection_count": len(cap_rejections),
         "total_errors": total_errors,
         "watchlist_count": len(watchlist),
         "realistic_pct": round(realistic_pct, 1),
@@ -302,22 +375,64 @@ def commit_generation_batch(
     atomic_write_json(counts_path, updated_count_rows, indent=2, trailing_newline=True)
 
     now_iso = datetime.now(timezone.utc).isoformat()
-    pool_id = batch_meta["pool_id"]
-    pool_meta = state["pools"][pool_id]
-    consumed_list = list(pool_meta.get("consumed_sentence_ids", []))
-    consumed_set = set(consumed_list)
-    for sid in batch_meta.get("allocated_sentence_ids", []):
-        if sid not in consumed_set:
-            consumed_list.append(sid)
-            consumed_set.add(sid)
+    source_mode = batch_meta.get("source_mode", "legacy_pool")
+    pool_id = batch_meta.get("pool_id")
 
-    clean_total = int(pool_meta.get("clean_count", 0))
-    remaining_clean = max(0, clean_total - len(consumed_list))
-    pool_meta["consumed_sentence_ids"] = consumed_list
-    pool_meta["consumed_count"] = len(consumed_list)
-    pool_meta["remaining_clean_count"] = remaining_clean
-    pool_meta["status"] = POOL_STATUS_CONSUMED if len(consumed_list) >= clean_total else POOL_STATUS_LOCKED_CLEAN
-    pool_meta["updated_at"] = now_iso
+    pool_consumed_count = 0
+    pool_remaining_clean = 0
+    pool_status = None
+
+    if source_mode == "clean_gemini_source":
+        clean_state = state.setdefault(
+            "clean_source_state",
+            {
+                "last_source_file": None,
+                "last_source_index": 0,
+                "consumed_clean_hashes": [],
+                "source_spans": {},
+            },
+        )
+        consumed_hashes_set = set(clean_state.get("consumed_clean_hashes", []))
+        consumed_hashes_list = list(clean_state.get("consumed_clean_hashes", []))
+        span_records: dict[str, list[int]] = {}
+        last_file = clean_state.get("last_source_file")
+        last_index = int(clean_state.get("last_source_index", 0))
+        for item in batch_input:
+            h = item.get("text_hash")
+            if h and h not in consumed_hashes_set:
+                consumed_hashes_list.append(h)
+                consumed_hashes_set.add(h)
+            sf = item.get("source_file")
+            si = item.get("source_index")
+            if isinstance(sf, str) and isinstance(si, int):
+                span_records.setdefault(sf, []).append(si)
+                last_file = sf
+                last_index = si
+        clean_state["consumed_clean_hashes"] = consumed_hashes_list
+        clean_state["last_source_file"] = last_file
+        clean_state["last_source_index"] = last_index
+        clean_state.setdefault("source_spans", {})[batch_id] = {
+            sf: {"min_index": min(idxs), "max_index": max(idxs), "count": len(idxs)}
+            for sf, idxs in span_records.items()
+        }
+    else:
+        pool_meta = state["pools"][pool_id]
+        consumed_list = list(pool_meta.get("consumed_sentence_ids", []))
+        consumed_set = set(consumed_list)
+        for sid in batch_meta.get("allocated_sentence_ids", []):
+            if sid not in consumed_set:
+                consumed_list.append(sid)
+                consumed_set.add(sid)
+
+        clean_total = int(pool_meta.get("clean_count", 0))
+        pool_remaining_clean = max(0, clean_total - len(consumed_list))
+        pool_consumed_count = len(consumed_list)
+        pool_status = POOL_STATUS_CONSUMED if len(consumed_list) >= clean_total else POOL_STATUS_LOCKED_CLEAN
+        pool_meta["consumed_sentence_ids"] = consumed_list
+        pool_meta["consumed_count"] = pool_consumed_count
+        pool_meta["remaining_clean_count"] = pool_remaining_clean
+        pool_meta["status"] = pool_status
+        pool_meta["updated_at"] = now_iso
 
     batch_meta["status"] = "committed"
     batch_meta["committed_count"] = len(validated_records)
@@ -331,14 +446,15 @@ def commit_generation_batch(
 
     return {
         "batch_id": batch_id,
+        "source_mode": source_mode,
         "pool_id": pool_id,
         "previous_dataset_count": len(current_records),
         "committed_records_count": len(validated_records),
         "new_dataset_count": len(updated_records),
         "committed_errors_count": sum(batch_pairs.values()),
-        "pool_consumed_count": len(consumed_list),
-        "pool_remaining_clean_count": remaining_clean,
-        "pool_status": pool_meta["status"],
+        "pool_consumed_count": pool_consumed_count,
+        "pool_remaining_clean_count": pool_remaining_clean,
+        "pool_status": pool_status,
         "dataset_backup_path": str(dataset_backup) if dataset_backup else None,
         "counts_backup_path": str(counts_backup) if counts_backup else None,
     }
@@ -370,8 +486,15 @@ def get_pipeline_status(state_path: Path = PIPELINE_STATE_PATH) -> dict[str, Any
         }
         for bid, meta in state.get("batches", {}).items()
     }
+    clean_state = state.get("clean_source_state", {})
     return {
+        "next_batch_number": state.get("next_batch_number", 1),
         "consumed_raw_hashes_count": len(state.get("consumed_raw_hashes", [])),
+        "clean_source_state": {
+            "last_source_file": clean_state.get("last_source_file"),
+            "last_source_index": clean_state.get("last_source_index", 0),
+            "consumed_clean_hashes_count": len(clean_state.get("consumed_clean_hashes", [])),
+        },
         "committed_batches": state.get("committed_batches", []),
         "pools": pools_summary,
         "batches": batches_summary,

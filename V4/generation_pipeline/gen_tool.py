@@ -14,9 +14,10 @@ from generation_pipeline.core.committer import (  # noqa: E402
     generate_batch_diff,
     get_pipeline_status,
 )
-from generation_pipeline.core.config import DEFAULT_BATCH_SIZE  # noqa: E402
+from generation_pipeline.core.config import DEFAULT_BATCH_SIZE, DEFAULT_MICROBATCH_SIZE  # noqa: E402
 from generation_pipeline.core.staging_engine import (  # noqa: E402
     check_phrase_limits,
+    get_next_microbatch,
     prepare_generation_batch,
     validate_gen_microbatch,
 )
@@ -26,13 +27,23 @@ def build_parser() -> argparse.ArgumentParser:
     """Construct the CLI parser for generation, review, and commit commands."""
     parser = argparse.ArgumentParser(
         prog="gen_tool",
-        description="V4 Dataset Generation Pipeline CLI",
+        description="V4 Dataset Generation Pipeline CLI (Pre-cleaned 200-sentence batches)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_pb = sub.add_parser("prepare-batch", help="Slice sentences into a generation batch")
-    p_pb.add_argument("--pool-id", required=True)
+    p_pb = sub.add_parser(
+        "prepare-batch",
+        help="Slice unconsumed sentences from Clean_Gemini_Sentenses (default 200) or a legacy LOCKED_CLEAN pool",
+    )
+    p_pb.add_argument("--pool-id", default=None, help="Optional legacy LOCKED_CLEAN pool id")
     p_pb.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
+
+    p_nm = sub.add_parser(
+        "get-next-microbatch",
+        help="Return only the next 10-20 unprocessed sentences for low-token error injection / resume",
+    )
+    p_nm.add_argument("--batch-id", required=True)
+    p_nm.add_argument("--size", type=int, default=DEFAULT_MICROBATCH_SIZE)
 
     p_cpl = sub.add_parser("check-phrase-limits", help="Check (incorrect_phrase, correct_phrase) cap <= 20")
     p_cpl.add_argument("--batch-id", required=True)
@@ -40,19 +51,22 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_vg = sub.add_parser(
         "validate-gen-microbatch",
-        help="Validate and stage error-injected micro-batch into Staging/",
+        help="Validate and stage error-injected micro-batch into Staging/ (supports INJECT/DEFER/FLAGGED_DIRTY_SOURCE)",
     )
     p_vg.add_argument("--batch-id", required=True)
     p_vg.add_argument("--input-file", type=Path, required=True)
 
-    p_bd = sub.add_parser("batch-diff", help="Generate batch_YYY_diff.md for human review")
+    p_bd = sub.add_parser("batch-diff", help="Generate batch_YYY_diff.md and batch_YYY_review_summary.md")
     p_bd.add_argument("--batch-id", required=True)
+
+    p_fs = sub.add_parser("finalize-summary", help="Generate batch_YYY_review_summary.md for human review")
+    p_fs.add_argument("--batch-id", required=True)
 
     p_cb = sub.add_parser("commit-batch", help="Atomically commit approved staging batch")
     p_cb.add_argument("--batch-id", required=True)
     p_cb.add_argument("--approve", action="store_true", help="Explicit human approval")
 
-    sub.add_parser("status", help="Show current pools, batches, and pipeline status")
+    sub.add_parser("status", help="Show current clean source state, pools, batches, and pipeline status")
     return parser
 
 
@@ -69,6 +83,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
 
+    if args.command == "get-next-microbatch":
+        res = get_next_microbatch(batch_id=args.batch_id, size=args.size)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
     if args.command == "check-phrase-limits":
         phrases = json.loads(args.phrases_file.read_text(encoding="utf-8"))
         res = check_phrase_limits(batch_id=args.batch_id, phrases=phrases)
@@ -81,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
 
-    if args.command == "batch-diff":
+    if args.command in {"batch-diff", "finalize-summary"}:
         res = generate_batch_diff(batch_id=args.batch_id)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
