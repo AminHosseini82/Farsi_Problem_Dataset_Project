@@ -9,16 +9,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from cleaning_pipeline.core.config import CANONICAL_ERROR_CATEGORY
-from generation_pipeline.core.pool_manager import (
-    extract_raw_pool,
-    lock_pool,
-    validate_clean_microbatch,
-)
+from generation_pipeline.core.config import POOL_STATUS_LOCKED_CLEAN, POOL_STATUS_READY_FOR_REVIEW
+from generation_pipeline.core.state import compute_raw_hash, load_or_init_pipeline_state, save_pipeline_state
 from generation_pipeline.core.staging_engine import (
     check_phrase_limits,
     prepare_generation_batch,
     validate_gen_microbatch,
 )
+
+
+def _lock_pool_fixture(pool_id: str, state_path: Path, **_: object) -> None:
+    state = load_or_init_pipeline_state(state_path)
+    state["pools"][pool_id]["status"] = POOL_STATUS_LOCKED_CLEAN
+    save_pipeline_state(state, state_path)
 
 
 def _setup_locked_pool(root: Path, sentences: list[str]) -> tuple[Path, Path, Path, Path, Path, Path]:
@@ -67,25 +70,35 @@ def _setup_locked_pool(root: Path, sentences: list[str]) -> tuple[Path, Path, Pa
         encoding="utf-8",
     )
 
-    (raw_dir / "part_0001.json").write_text(
-        json.dumps([{"id": "1", "title": "آزمون", "sentences": sentences}], ensure_ascii=False),
+    cleaned_dir.mkdir(parents=True, exist_ok=True)
+    clean_records = [
+        {
+            "sentence_id": f"P001-S{i:04d}",
+            "action": "KEEP",
+            "clean_text": s,
+            "correct_text": s,
+            "raw_text": s,
+            "raw_hash": compute_raw_hash(s),
+            "source_title": "آزمون",
+            "text_domain": "علمی",
+            "consumed": False,
+        }
+        for i, s in enumerate(sentences, start=1)
+    ]
+    (cleaned_dir / "pool_001_clean.json").write_text(
+        json.dumps(clean_records, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    extract_raw_pool(
-        pool_size=len(sentences),
-        raw_dir=raw_dir,
-        cleaned_pool_dir=cleaned_dir,
-        dataset_path=dataset_path,
-        state_path=state_path,
-    )
-    clean_items = [{"sentence_id": f"P001-S{i:04d}", "action": "KEEP"} for i in range(1, len(sentences) + 1)]
-    validate_clean_microbatch(
-        "pool_001",
-        clean_items,
-        cleaned_pool_dir=cleaned_dir,
-        dataset_path=dataset_path,
-        state_path=state_path,
-    )
+    state = load_or_init_pipeline_state(state_path)
+    state["next_pool_number"] = 2
+    state["pools"]["pool_001"] = {
+        "pool_id": "pool_001",
+        "status": POOL_STATUS_READY_FOR_REVIEW,
+        "clean_count": len(clean_records),
+        "remaining_clean_count": len(clean_records),
+        "consumed_sentence_ids": [],
+    }
+    save_pipeline_state(state, state_path)
     return raw_dir, cleaned_dir, staging_dir, dataset_path, counts_path, state_path
 
 
@@ -111,7 +124,7 @@ class TestPhase2StagingEngine(unittest.TestCase):
                 )
             self.assertFalse(staging_dir.exists())
 
-            lock_pool(
+            _lock_pool_fixture(
                 "pool_001",
                 user_approved=True,
                 raw_dir=raw_dir,
@@ -140,7 +153,7 @@ class TestPhase2StagingEngine(unittest.TestCase):
             raw_dir, cleaned_dir, staging_dir, dataset_path, counts_path, state_path = _setup_locked_pool(
                 root, sentences
             )
-            lock_pool(
+            _lock_pool_fixture(
                 "pool_001",
                 user_approved=True,
                 raw_dir=raw_dir,
@@ -198,7 +211,7 @@ class TestPhase2StagingEngine(unittest.TestCase):
             raw_dir, cleaned_dir, staging_dir, dataset_path, counts_path, state_path = _setup_locked_pool(
                 root, sentences
             )
-            lock_pool(
+            _lock_pool_fixture(
                 "pool_001",
                 user_approved=True,
                 raw_dir=raw_dir,

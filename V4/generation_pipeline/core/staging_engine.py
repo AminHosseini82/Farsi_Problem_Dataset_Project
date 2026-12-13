@@ -35,7 +35,7 @@ from generation_pipeline.core.config import (
     REQUIRED_RECORD_KEYS,
     STAGING_DIR,
 )
-from generation_pipeline.core.pool_manager import load_or_init_pipeline_state
+from generation_pipeline.core.state import load_or_init_pipeline_state
 
 
 def load_phrase_counts(
