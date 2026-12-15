@@ -21,6 +21,7 @@ from generation_pipeline.core.clean_source import slice_unconsumed_clean_sentenc
 from generation_pipeline.core.config import (
     CANONICAL_SUBCATEGORIES,
     CLEAN_GEMINI_SOURCE_DIR,
+    CLEAN_MODE,
     CLEANED_POOL_DIR,
     DEFAULT_BATCH_SIZE,
     DEFAULT_MICROBATCH_SIZE,
@@ -352,6 +353,10 @@ def get_next_microbatch(
     batch_meta = state.get("batches", {}).get(batch_id)
     if not batch_meta:
         raise KeyError(f"Unknown batch_id {batch_id!r} in {state_path}")
+    if batch_meta.get("source_mode") == CLEAN_MODE:
+        raise ValueError(
+            f"Batch {batch_id} is a clean_samples batch; use get-next-clean-microbatch instead."
+        )
 
     input_path = staging_dir / f"{batch_id}_input.json"
     meta_path = staging_dir / f"{batch_id}_meta.json"
@@ -631,6 +636,10 @@ def validate_gen_microbatch(
         raise KeyError(f"Unknown batch_id {batch_id!r} in {state_path}")
     if batch_meta.get("status") == "committed":
         raise RuntimeError(f"Cannot stage into already-committed batch {batch_id}")
+    if batch_meta.get("source_mode") == CLEAN_MODE:
+        raise ValueError(
+            f"Batch {batch_id} is a clean_samples batch; use build-clean-microbatch instead."
+        )
 
     source_mode = batch_meta.get("source_mode", "legacy_pool")
     input_path = staging_dir / f"{batch_id}_input.json"

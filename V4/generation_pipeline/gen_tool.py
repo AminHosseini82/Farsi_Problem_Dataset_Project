@@ -14,7 +14,22 @@ from generation_pipeline.core.committer import (  # noqa: E402
     generate_batch_diff,
     get_pipeline_status,
 )
-from generation_pipeline.core.config import DEFAULT_BATCH_SIZE, DEFAULT_MICROBATCH_SIZE  # noqa: E402
+from generation_pipeline.core.clean_samples import (  # noqa: E402
+    build_and_append_clean_microbatch,
+    commit_clean_batch,
+    finalize_clean_batch_summary,
+    get_next_microbatch as get_next_clean_microbatch,
+    prepare_clean_batch,
+)
+from generation_pipeline.core.config import (  # noqa: E402
+    CLEAN_BATCH_SIZE,
+    CLEAN_MICROBATCH_DEFAULT,
+    DATASET_SUMMARY_PATH,
+    DEFAULT_BATCH_SIZE,
+    DEFAULT_MICROBATCH_SIZE,
+    FINAL_DATASET_PATH,
+)
+from generation_pipeline.core.summary import generate_dataset_summary  # noqa: E402
 from generation_pipeline.core.staging_engine import (  # noqa: E402
     check_phrase_limits,
     get_next_microbatch,
@@ -67,6 +82,47 @@ def build_parser() -> argparse.ArgumentParser:
     p_cb.add_argument("--approve", action="store_true", help="Explicit human approval")
 
     sub.add_parser("status", help="Show current clean source state, pools, batches, and pipeline status")
+
+    p_gs = sub.add_parser(
+        "generate-summary",
+        help="Regenerate V4/dataset_final/dataset_summary.json from the final dataset (zero tokens)",
+    )
+    p_gs.add_argument("--input", type=Path, default=FINAL_DATASET_PATH)
+    p_gs.add_argument("--output", type=Path, default=DATASET_SUMMARY_PATH)
+
+    p_pcb = sub.add_parser(
+        "prepare-clean-batch",
+        help="Slice unconsumed clean sentences from Clean_Gemini_Sentenses into a clean_samples batch (default 200)",
+    )
+    p_pcb.add_argument("--batch-size", type=int, default=CLEAN_BATCH_SIZE)
+    p_pcb.add_argument("--target-clean-count", type=int, default=None)
+
+    p_gcm = sub.add_parser(
+        "get-next-clean-microbatch",
+        help="Return only the next 25-40 unprocessed clean sentences as (sentence_id, text) pairs",
+    )
+    p_gcm.add_argument("--batch-id", required=True)
+    p_gcm.add_argument("--microbatch-size", type=int, default=CLEAN_MICROBATCH_DEFAULT)
+
+    p_bcm = sub.add_parser(
+        "build-clean-microbatch",
+        help="Validate compact clean audit decisions, build 5-key clean records, and checkpoint into Staging/",
+    )
+    p_bcm.add_argument("--batch-id", required=True)
+    p_bcm.add_argument("--input-file", type=Path, required=True)
+
+    p_fcs = sub.add_parser(
+        "finalize-clean-summary",
+        help="Generate batch_YYY_review_summary.md for a clean_samples batch",
+    )
+    p_fcs.add_argument("--batch-id", required=True)
+
+    p_ccb = sub.add_parser(
+        "commit-clean-batch",
+        help="Atomically append an approved clean_samples batch (leaves old_data_error_phrase_counts.json untouched)",
+    )
+    p_ccb.add_argument("--batch-id", required=True)
+    p_ccb.add_argument("--approve", action="store_true", help="Explicit human approval")
     return parser
 
 
@@ -112,6 +168,43 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "status":
         res = get_pipeline_status()
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "generate-summary":
+        res = generate_dataset_summary(dataset_path=args.input, output_path=args.output)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "prepare-clean-batch":
+        res = prepare_clean_batch(
+            batch_size=args.batch_size,
+            target_clean_count=args.target_clean_count,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "get-next-clean-microbatch":
+        res = get_next_clean_microbatch(
+            batch_id=args.batch_id,
+            microbatch_size=args.microbatch_size,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "build-clean-microbatch":
+        decisions = json.loads(args.input_file.read_text(encoding="utf-8"))
+        res = build_and_append_clean_microbatch(batch_id=args.batch_id, decisions=decisions)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "finalize-clean-summary":
+        res = finalize_clean_batch_summary(batch_id=args.batch_id)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "commit-clean-batch":
+        res = commit_clean_batch(batch_id=args.batch_id, user_approved=args.approve)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
 

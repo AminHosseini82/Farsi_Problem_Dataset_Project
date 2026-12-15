@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,6 +17,8 @@ from cleaning_pipeline.core.repairer import _word_diff_markdown
 from generation_pipeline.core.config import (
     BACKUPS_DIR,
     CANONICAL_SUBCATEGORIES,
+    CLEAN_MODE,
+    DATASET_SUMMARY_PATH,
     FINAL_DATASET_PATH,
     FORBIDDEN_FALSE_POSITIVES_PATH,
     PAIR_REPETITION_CAP,
@@ -27,6 +30,7 @@ from generation_pipeline.core.config import (
     STAGING_DIR,
 )
 from generation_pipeline.core.state import load_or_init_pipeline_state
+from generation_pipeline.core.summary import generate_dataset_summary
 from generation_pipeline.core.staging_engine import (
     load_forbidden_false_positives,
     load_phrase_counts,
@@ -278,6 +282,7 @@ def commit_generation_batch(
     state_path: Path = PIPELINE_STATE_PATH,
     backups_dir: Path = BACKUPS_DIR,
     cap: int = PAIR_REPETITION_CAP,
+    summary_path: Path | None = None,
 ) -> dict[str, Any]:
     """Commit approved Staging/batch_YYY_staging.json after full re-validation and backups."""
     if not user_approved:
@@ -292,6 +297,10 @@ def commit_generation_batch(
         raise KeyError(f"Unknown batch_id {batch_id!r} in {state_path}")
     if batch_meta.get("status") == "committed":
         raise RuntimeError(f"Batch {batch_id} is already committed.")
+    if batch_meta.get("source_mode") == CLEAN_MODE:
+        raise ValueError(
+            f"Batch {batch_id} is a clean_samples batch; use commit-clean-batch instead."
+        )
 
     input_path = staging_dir / f"{batch_id}_input.json"
     staging_path = staging_dir / f"{batch_id}_staging.json"
@@ -444,6 +453,20 @@ def commit_generation_batch(
         state["committed_batches"].append(batch_id)
     atomic_write_json(state_path, state, indent=2, trailing_newline=True)
 
+    summary_output = summary_path if summary_path is not None else dataset_path.parent / DATASET_SUMMARY_PATH.name
+    summary_result_path: str | None = None
+    summary_error: str | None = None
+    try:
+        generate_dataset_summary(dataset_path=dataset_path, output_path=summary_output)
+        summary_result_path = str(summary_output)
+    except Exception as exc:  # non-blocking: commit already applied
+        summary_error = f"{type(exc).__name__}: {exc}"
+        print(
+            f"WARNING: dataset_summary.json generation failed after commit ({summary_error}); "
+            "committed dataset was kept. Run generate-summary manually later.",
+            file=sys.stderr,
+        )
+
     return {
         "batch_id": batch_id,
         "source_mode": source_mode,
@@ -457,6 +480,8 @@ def commit_generation_batch(
         "pool_status": pool_status,
         "dataset_backup_path": str(dataset_backup) if dataset_backup else None,
         "counts_backup_path": str(counts_backup) if counts_backup else None,
+        "summary_path": summary_result_path,
+        "summary_error": summary_error,
     }
 
 

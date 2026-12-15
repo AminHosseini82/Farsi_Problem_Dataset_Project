@@ -1,5 +1,7 @@
 """Unit tests for Phase 3 batch-diff, approval gate, manual edit rollback, and partial-deletion commit."""
 
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -229,6 +231,50 @@ class TestPhase3Committer(unittest.TestCase):
             self.assertEqual(status["committed_batches"], ["batch_001"])
             self.assertEqual(status["pools"]["pool_001"]["remaining_clean_count"], 1)
             self.assertNotEqual(status["pools"]["pool_001"]["status"], POOL_STATUS_CONSUMED)
+
+            # Summary regenerated automatically after commit
+            summary_file = paths["dataset_path"].parent / "dataset_summary.json"
+            self.assertEqual(res["summary_path"], str(summary_file))
+            self.assertIsNone(res["summary_error"])
+            self.assertTrue(summary_file.exists())
+            summary = json.loads(summary_file.read_text(encoding="utf-8"))
+            self.assertEqual(summary["overview"]["total_sentences"], 4)
+            self.assertEqual(summary["overview"]["total_errors"], 4)
+
+    def test_summary_updated_after_commit_and_failure_is_non_blocking(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = _seed_staged_batch(Path(tmp), total_sentences=5, batch_size=4)
+            summary_file = paths["dataset_path"].parent / "dataset_summary.json"
+            summary_file.write_text(
+                json.dumps({"metadata": {"generated_at": "2000-01-01T00:00:00"}}),
+                encoding="utf-8",
+            )
+
+            res = commit_generation_batch("batch_001", user_approved=True, **paths)
+            self.assertEqual(res["summary_path"], str(summary_file))
+            summary = json.loads(summary_file.read_text(encoding="utf-8"))
+            self.assertNotEqual(summary["metadata"]["generated_at"], "2000-01-01T00:00:00")
+            self.assertEqual(summary["overview"]["total_sentences"], 5)
+            self.assertEqual(summary["overview"]["total_errors"], 5)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = _seed_staged_batch(Path(tmp), total_sentences=5, batch_size=4)
+            locked_dir = paths["dataset_path"].parent / "locked_summary_dir"
+            locked_dir.mkdir()
+            stderr_buf = io.StringIO()
+            with contextlib.redirect_stderr(stderr_buf):
+                res = commit_generation_batch(
+                    "batch_001",
+                    user_approved=True,
+                    summary_path=locked_dir,
+                    **paths,
+                )
+            self.assertIsNone(res["summary_path"])
+            self.assertTrue(res["summary_error"])
+            self.assertEqual(res["new_dataset_count"], 5)
+            self.assertIn("WARNING", stderr_buf.getvalue())
+            dataset = json.loads(paths["dataset_path"].read_text(encoding="utf-8"))
+            self.assertEqual(len(dataset), 5)
 
 
 if __name__ == "__main__":
