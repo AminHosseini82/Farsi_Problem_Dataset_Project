@@ -280,6 +280,11 @@
     "count": 20
   },
   {
+    "incorrect_phrase": "تامین",
+    "correct_phrase": "تأمین",
+    "count": 20
+  },
+  {
     "incorrect_phrase": "تبدیّل",
     "correct_phrase": "تبدیل",
     "count": 20
@@ -870,6 +875,11 @@
     "count": 20
   },
   {
+    "incorrect_phrase": "میرود",
+    "correct_phrase": "می‌رود",
+    "count": 20
+  },
+  {
     "incorrect_phrase": "میشود",
     "correct_phrase": "می‌شود",
     "count": 20
@@ -1065,6 +1075,11 @@
     "count": 19
   },
   {
+    "incorrect_phrase": "تاکید",
+    "correct_phrase": "تأکید",
+    "count": 19
+  },
+  {
     "incorrect_phrase": "تجربة",
     "correct_phrase": "تجربه",
     "count": 19
@@ -1120,18 +1135,18 @@
     "count": 19
   },
   {
+    "incorrect_phrase": "مهمترین",
+    "correct_phrase": "مهم‌ترین",
+    "count": 19
+  },
+  {
     "incorrect_phrase": "همكاری",
     "correct_phrase": "همکاری",
     "count": 19
   },
   {
-    "incorrect_phrase": "تامین",
-    "correct_phrase": "تأمین",
-    "count": 18
-  },
-  {
-    "incorrect_phrase": "تاکید",
-    "correct_phrase": "تأکید",
+    "incorrect_phrase": "سالهای",
+    "correct_phrase": "سال‌های",
     "count": 18
   },
   {
@@ -1167,11 +1182,6 @@
   {
     "incorrect_phrase": "مصاویر",
     "correct_phrase": "تصاویر",
-    "count": 18
-  },
-  {
-    "incorrect_phrase": "میرود",
-    "correct_phrase": "می‌رود",
     "count": 18
   },
   {
@@ -1212,6 +1222,16 @@
   {
     "incorrect_phrase": "دوره‌ی",
     "correct_phrase": "دورهٔ",
+    "count": 17
+  },
+  {
+    "incorrect_phrase": "سدهِ",
+    "correct_phrase": "سدهٔ",
+    "count": 17
+  },
+  {
+    "incorrect_phrase": "فعالیتات",
+    "correct_phrase": "فعالیت‌های",
     "count": 17
   },
   {
@@ -1300,11 +1320,6 @@
     "count": 16
   },
   {
-    "incorrect_phrase": "فعالیتات",
-    "correct_phrase": "فعالیت‌های",
-    "count": 16
-  },
-  {
     "incorrect_phrase": "مدرسة",
     "correct_phrase": "مدرسهٔ",
     "count": 16
@@ -1312,6 +1327,16 @@
   {
     "incorrect_phrase": "موثر",
     "correct_phrase": "مؤثر",
+    "count": 16
+  },
+  {
+    "incorrect_phrase": "میشد",
+    "correct_phrase": "می‌شد",
+    "count": 16
+  },
+  {
+    "incorrect_phrase": "میکنند",
+    "correct_phrase": "می‌کنند",
     "count": 16
   },
   {
@@ -1345,6 +1370,11 @@
     "count": 15
   },
   {
+    "incorrect_phrase": "خواستگاه",
+    "correct_phrase": "خاستگاه",
+    "count": 15
+  },
+  {
     "incorrect_phrase": "رویدادات",
     "correct_phrase": "رویدادهای",
     "count": 15
@@ -1367,6 +1397,11 @@
   {
     "incorrect_phrase": "مُسائل",
     "correct_phrase": "مسائل",
+    "count": 15
+  },
+  {
+    "incorrect_phrase": "میکرد",
+    "correct_phrase": "می‌کرد",
     "count": 15
   },
   {
@@ -1435,18 +1470,13 @@
     "count": 14
   },
   {
-    "incorrect_phrase": "خواستگاه",
-    "correct_phrase": "خاستگاه",
+    "incorrect_phrase": "حوزههای",
+    "correct_phrase": "حوزه‌های",
     "count": 14
   },
   {
     "incorrect_phrase": "داره",
     "correct_phrase": "دارد",
-    "count": 14
-  },
-  {
-    "incorrect_phrase": "سالهای",
-    "correct_phrase": "سال‌های",
     "count": 14
   },
   {
@@ -1462,6 +1492,11 @@
   {
     "incorrect_phrase": "واسطة",
     "correct_phrase": "واسطه",
+    "count": 14
+  },
+  {
+    "incorrect_phrase": "پایهِ",
+    "correct_phrase": "پایهٔ",
     "count": 14
   },
   {
@@ -1520,11 +1555,6 @@
     "count": 13
   },
   {
-    "incorrect_phrase": "حوزههای",
-    "correct_phrase": "حوزه‌های",
-    "count": 13
-  },
-  {
     "incorrect_phrase": "خانه‌گی",
     "correct_phrase": "خانگی",
     "count": 13
@@ -1565,18 +1595,13 @@
     "count": 13
   },
   {
-    "incorrect_phrase": "مهمترین",
-    "correct_phrase": "مهم‌ترین",
-    "count": 13
-  },
-  {
     "incorrect_phrase": "موفقت",
     "correct_phrase": "موافقت",
     "count": 13
   },
   {
-    "incorrect_phrase": "میکرد",
-    "correct_phrase": "می‌کرد",
+    "incorrect_phrase": "میکردند",
+    "correct_phrase": "می‌کردند",
     "count": 13
   },
   {
@@ -1595,8 +1620,18 @@
     "count": 13
   },
   {
+    "incorrect_phrase": "ویژگیهای",
+    "correct_phrase": "ویژگی‌های",
+    "count": 13
+  },
+  {
     "incorrect_phrase": "پائیز",
     "correct_phrase": "پاییز",
+    "count": 13
+  },
+  {
+    "incorrect_phrase": "پان ترکیسم",
+    "correct_phrase": "پان‌ترکیسم",
     "count": 13
   },
   {
@@ -1645,6 +1680,11 @@
     "count": 12
   },
   {
+    "incorrect_phrase": "به ویژه",
+    "correct_phrase": "به‌ویژه",
+    "count": 12
+  },
+  {
     "incorrect_phrase": "بوجود",
     "correct_phrase": "به‌وجود",
     "count": 12
@@ -1662,6 +1702,11 @@
   {
     "incorrect_phrase": "خاهند",
     "correct_phrase": "خواهند",
+    "count": 12
+  },
+  {
+    "incorrect_phrase": "زبانهای",
+    "correct_phrase": "زبان‌های",
     "count": 12
   },
   {
@@ -1687,11 +1732,6 @@
   {
     "incorrect_phrase": "می شود",
     "correct_phrase": "می‌شود",
-    "count": 12
-  },
-  {
-    "incorrect_phrase": "میشد",
-    "correct_phrase": "می‌شد",
     "count": 12
   },
   {
@@ -1725,8 +1765,23 @@
     "count": 11
   },
   {
+    "incorrect_phrase": "بخشهای",
+    "correct_phrase": "بخش‌های",
+    "count": 11
+  },
+  {
+    "incorrect_phrase": "بزرگترین",
+    "correct_phrase": "بزرگ‌ترین",
+    "count": 11
+  },
+  {
     "incorrect_phrase": "بیدرنگ",
     "correct_phrase": "بی‌درنگ",
+    "count": 11
+  },
+  {
+    "incorrect_phrase": "بین المللی",
+    "correct_phrase": "بین‌المللی",
     "count": 11
   },
   {
@@ -1790,18 +1845,8 @@
     "count": 11
   },
   {
-    "incorrect_phrase": "میکردند",
-    "correct_phrase": "می‌کردند",
-    "count": 11
-  },
-  {
     "incorrect_phrase": "نخستیناً",
     "correct_phrase": "نخستین",
-    "count": 11
-  },
-  {
-    "incorrect_phrase": "ویژگیهای",
-    "correct_phrase": "ویژگی‌های",
     "count": 11
   },
   {
@@ -1837,11 +1882,6 @@
   {
     "incorrect_phrase": "بوچود",
     "correct_phrase": "به‌وجود",
-    "count": 10
-  },
-  {
-    "incorrect_phrase": "بین المللی",
-    "correct_phrase": "بین‌المللی",
     "count": 10
   },
   {
@@ -1905,11 +1945,6 @@
     "count": 10
   },
   {
-    "incorrect_phrase": "زبانهای",
-    "correct_phrase": "زبان‌های",
-    "count": 10
-  },
-  {
     "incorrect_phrase": "سئوال",
     "correct_phrase": "سؤال",
     "count": 10
@@ -1965,11 +2000,6 @@
     "count": 10
   },
   {
-    "incorrect_phrase": "میکنند",
-    "correct_phrase": "می‌کنند",
-    "count": 10
-  },
-  {
     "incorrect_phrase": "نظریة",
     "correct_phrase": "نظریهٔ",
     "count": 10
@@ -1985,8 +2015,18 @@
     "count": 10
   },
   {
+    "incorrect_phrase": "گروههای",
+    "correct_phrase": "گروه‌های",
+    "count": 10
+  },
+  {
     "incorrect_phrase": "گزارشات",
     "correct_phrase": "گزارش‌ها",
+    "count": 10
+  },
+  {
+    "incorrect_phrase": "گسترده ای",
+    "correct_phrase": "گسترده‌ای",
     "count": 10
   },
   {
@@ -2015,18 +2055,8 @@
     "count": 9
   },
   {
-    "incorrect_phrase": "بزرگترین",
-    "correct_phrase": "بزرگ‌ترین",
-    "count": 9
-  },
-  {
     "incorrect_phrase": "بنیان‌گزار",
     "correct_phrase": "بنیان‌گذار",
-    "count": 9
-  },
-  {
-    "incorrect_phrase": "به ویژه",
-    "correct_phrase": "به‌ویژه",
     "count": 9
   },
   {
@@ -2055,6 +2085,11 @@
     "count": 9
   },
   {
+    "incorrect_phrase": "تَمرکز",
+    "correct_phrase": "تمرکز",
+    "count": 9
+  },
+  {
     "incorrect_phrase": "حالاقل",
     "correct_phrase": "حداقل",
     "count": 9
@@ -2072,6 +2107,16 @@
   {
     "incorrect_phrase": "ذغال",
     "correct_phrase": "زغال",
+    "count": 9
+  },
+  {
+    "incorrect_phrase": "سرزمینهای",
+    "correct_phrase": "سرزمین‌های",
+    "count": 9
+  },
+  {
+    "incorrect_phrase": "شاخههای",
+    "correct_phrase": "شاخه‌های",
     "count": 9
   },
   {
@@ -2135,6 +2180,11 @@
     "count": 9
   },
   {
+    "incorrect_phrase": "میدهند",
+    "correct_phrase": "می‌دهند",
+    "count": 9
+  },
+  {
     "incorrect_phrase": "نخست وزیر",
     "correct_phrase": "نخست‌وزیر",
     "count": 9
@@ -2147,6 +2197,11 @@
   {
     "incorrect_phrase": "نِظرات",
     "correct_phrase": "نظرات",
+    "count": 9
+  },
+  {
+    "incorrect_phrase": "هم زمان",
+    "correct_phrase": "هم‌زمان",
     "count": 9
   },
   {
@@ -2170,6 +2225,11 @@
     "count": 9
   },
   {
+    "incorrect_phrase": "پژوهشهای",
+    "correct_phrase": "پژوهش‌های",
+    "count": 9
+  },
+  {
     "incorrect_phrase": "پیشتراً",
     "correct_phrase": "پیش‌تر",
     "count": 9
@@ -2177,11 +2237,6 @@
   {
     "incorrect_phrase": "پیشنهادات",
     "correct_phrase": "پیشنهادهای",
-    "count": 9
-  },
-  {
-    "incorrect_phrase": "گسترده ای",
-    "correct_phrase": "گسترده‌ای",
     "count": 9
   },
   {
@@ -2265,6 +2320,11 @@
     "count": 8
   },
   {
+    "incorrect_phrase": "ترک زبان",
+    "correct_phrase": "ترک‌زبان",
+    "count": 8
+  },
+  {
     "incorrect_phrase": "تسویب",
     "correct_phrase": "تصویب",
     "count": 8
@@ -2305,11 +2365,6 @@
     "count": 8
   },
   {
-    "incorrect_phrase": "تَمرکز",
-    "correct_phrase": "تمرکز",
-    "count": 8
-  },
-  {
     "incorrect_phrase": "جمعیّت",
     "correct_phrase": "جمعیت",
     "count": 8
@@ -2320,6 +2375,11 @@
     "count": 8
   },
   {
+    "incorrect_phrase": "روبه رو",
+    "correct_phrase": "روبه‌رو",
+    "count": 8
+  },
+  {
     "incorrect_phrase": "رَسیدند",
     "correct_phrase": "رسیدند",
     "count": 8
@@ -2327,6 +2387,11 @@
   {
     "incorrect_phrase": "ریاضیدان",
     "correct_phrase": "ریاضی‌دان",
+    "count": 8
+  },
+  {
+    "incorrect_phrase": "سدههای",
+    "correct_phrase": "سده‌های",
     "count": 8
   },
   {
@@ -2370,6 +2435,21 @@
     "count": 8
   },
   {
+    "incorrect_phrase": "میشدند",
+    "correct_phrase": "می‌شدند",
+    "count": 8
+  },
+  {
+    "incorrect_phrase": "میشوند",
+    "correct_phrase": "می‌شوند",
+    "count": 8
+  },
+  {
+    "incorrect_phrase": "نامهای",
+    "correct_phrase": "نام‌های",
+    "count": 8
+  },
+  {
     "incorrect_phrase": "ناچاراً",
     "correct_phrase": "ناچار",
     "count": 8
@@ -2390,18 +2470,13 @@
     "count": 8
   },
   {
-    "incorrect_phrase": "پان ترکیسم",
-    "correct_phrase": "پان‌ترکیسم",
-    "count": 8
-  },
-  {
-    "incorrect_phrase": "پژوهشهای",
-    "correct_phrase": "پژوهش‌های",
-    "count": 8
-  },
-  {
     "incorrect_phrase": "پیشنهادات",
     "correct_phrase": "پیشنهادها",
+    "count": 8
+  },
+  {
+    "incorrect_phrase": "کرده اند",
+    "correct_phrase": "کرده‌اند",
     "count": 8
   },
   {
@@ -2540,6 +2615,16 @@
     "count": 7
   },
   {
+    "incorrect_phrase": "دورههای",
+    "correct_phrase": "دوره‌های",
+    "count": 7
+  },
+  {
+    "incorrect_phrase": "دورهِ",
+    "correct_phrase": "دورهٔ",
+    "count": 7
+  },
+  {
     "incorrect_phrase": "دکتر ",
     "correct_phrase": "",
     "count": 7
@@ -2630,6 +2715,11 @@
     "count": 7
   },
   {
+    "incorrect_phrase": "منطقهِ",
+    "correct_phrase": "منطقهٔ",
+    "count": 7
+  },
+  {
     "incorrect_phrase": "موثّر",
     "correct_phrase": "مؤثر",
     "count": 7
@@ -2660,8 +2750,8 @@
     "count": 7
   },
   {
-    "incorrect_phrase": "میشدند",
-    "correct_phrase": "می‌شدند",
+    "incorrect_phrase": "میروند",
+    "correct_phrase": "می‌روند",
     "count": 7
   },
   {
@@ -2695,6 +2785,11 @@
     "count": 7
   },
   {
+    "incorrect_phrase": "پیشینهِ",
+    "correct_phrase": "پیشینهٔ",
+    "count": 7
+  },
+  {
     "incorrect_phrase": "کردهاند",
     "correct_phrase": "کرده‌اند",
     "count": 7
@@ -2702,11 +2797,6 @@
   {
     "incorrect_phrase": "کسائی",
     "correct_phrase": "کسایی",
-    "count": 7
-  },
-  {
-    "incorrect_phrase": "گروههای",
-    "correct_phrase": "گروه‌های",
     "count": 7
   },
   {
@@ -2795,11 +2885,6 @@
     "count": 6
   },
   {
-    "incorrect_phrase": "بخشهای",
-    "correct_phrase": "بخش‌های",
-    "count": 6
-  },
-  {
     "incorrect_phrase": "بشه",
     "correct_phrase": "شود",
     "count": 6
@@ -2880,6 +2965,16 @@
     "count": 6
   },
   {
+    "incorrect_phrase": "خاندانهای",
+    "correct_phrase": "خاندان‌های",
+    "count": 6
+  },
+  {
+    "incorrect_phrase": "دربارهِ",
+    "correct_phrase": "دربارهٔ",
+    "count": 6
+  },
+  {
     "incorrect_phrase": "درگزشت",
     "correct_phrase": "درگذشت",
     "count": 6
@@ -2890,17 +2985,17 @@
     "count": 6
   },
   {
+    "incorrect_phrase": "دیدگاههای",
+    "correct_phrase": "دیدگاه‌های",
+    "count": 6
+  },
+  {
     "incorrect_phrase": "رئاست",
     "correct_phrase": "ریاست",
     "count": 6
   },
   {
     "incorrect_phrase": "رو به رو",
-    "correct_phrase": "روبه‌رو",
-    "count": 6
-  },
-  {
-    "incorrect_phrase": "روبه رو",
     "correct_phrase": "روبه‌رو",
     "count": 6
   },
@@ -2925,13 +3020,18 @@
     "count": 6
   },
   {
-    "incorrect_phrase": "شاخههای",
-    "correct_phrase": "شاخه‌های",
+    "incorrect_phrase": "سالها",
+    "correct_phrase": "سال‌ها",
     "count": 6
   },
   {
     "incorrect_phrase": "شُناختی",
     "correct_phrase": "شناختی",
+    "count": 6
+  },
+  {
+    "incorrect_phrase": "شکل گیری",
+    "correct_phrase": "شکل‌گیری",
     "count": 6
   },
   {
@@ -3125,6 +3225,16 @@
     "count": 5
   },
   {
+    "incorrect_phrase": "آیینهای",
+    "correct_phrase": "آیین‌های",
+    "count": 5
+  },
+  {
+    "incorrect_phrase": "اتحادیهِ",
+    "correct_phrase": "اتحادیهٔ",
+    "count": 5
+  },
+  {
     "incorrect_phrase": "اجرائی",
     "correct_phrase": "اجرایی",
     "count": 5
@@ -3250,6 +3360,11 @@
     "count": 5
   },
   {
+    "incorrect_phrase": "بزرگتر",
+    "correct_phrase": "بزرگ‌تر",
+    "count": 5
+  },
+  {
     "incorrect_phrase": "بشدت",
     "correct_phrase": "به‌شدت",
     "count": 5
@@ -3305,8 +3420,8 @@
     "count": 5
   },
   {
-    "incorrect_phrase": "ترک زبان",
-    "correct_phrase": "ترک‌زبان",
+    "incorrect_phrase": "ترک تبار",
+    "correct_phrase": "ترک‌تبار",
     "count": 5
   },
   {
@@ -3415,18 +3530,8 @@
     "count": 5
   },
   {
-    "incorrect_phrase": "سالها",
-    "correct_phrase": "سال‌ها",
-    "count": 5
-  },
-  {
     "incorrect_phrase": "سانتی گراد",
     "correct_phrase": "سانتی‌گراد",
-    "count": 5
-  },
-  {
-    "incorrect_phrase": "سرزمینهای",
-    "correct_phrase": "سرزمین‌های",
     "count": 5
   },
   {
@@ -3445,8 +3550,8 @@
     "count": 5
   },
   {
-    "incorrect_phrase": "شکل گیری",
-    "correct_phrase": "شکل‌گیری",
+    "incorrect_phrase": "شبه جزیرهٔ",
+    "correct_phrase": "شبه‌جزیرهٔ",
     "count": 5
   },
   {
@@ -3497,6 +3602,11 @@
   {
     "incorrect_phrase": "غیر اشباع",
     "correct_phrase": "غیراشباع",
+    "count": 5
+  },
+  {
+    "incorrect_phrase": "غیر ترک",
+    "correct_phrase": "غیرترک",
     "count": 5
   },
   {
@@ -3670,16 +3780,6 @@
     "count": 5
   },
   {
-    "incorrect_phrase": "میدهند",
-    "correct_phrase": "می‌دهند",
-    "count": 5
-  },
-  {
-    "incorrect_phrase": "میروند",
-    "correct_phrase": "می‌روند",
-    "count": 5
-  },
-  {
     "incorrect_phrase": "مییابد",
     "correct_phrase": "می‌یابد",
     "count": 5
@@ -3700,6 +3800,11 @@
     "count": 5
   },
   {
+    "incorrect_phrase": "نسل کشی",
+    "correct_phrase": "نسل‌کشی",
+    "count": 5
+  },
+  {
     "incorrect_phrase": "نشأت",
     "correct_phrase": "نشست",
     "count": 5
@@ -3707,6 +3812,11 @@
   {
     "incorrect_phrase": "نضام",
     "correct_phrase": "نظام",
+    "count": 5
+  },
+  {
+    "incorrect_phrase": "نظریه پردازان",
+    "correct_phrase": "نظریه‌پردازان",
     "count": 5
   },
   {
@@ -3745,13 +3855,13 @@
     "count": 5
   },
   {
-    "incorrect_phrase": "پایهِ",
-    "correct_phrase": "پایهٔ",
+    "incorrect_phrase": "پدیدههای",
+    "correct_phrase": "پدیده‌های",
     "count": 5
   },
   {
-    "incorrect_phrase": "پدیدههای",
-    "correct_phrase": "پدیده‌های",
+    "incorrect_phrase": "پیشتر",
+    "correct_phrase": "پیش‌تر",
     "count": 5
   },
   {
@@ -3762,11 +3872,6 @@
   {
     "incorrect_phrase": "کارگاهات",
     "correct_phrase": "کارگاه‌های",
-    "count": 5
-  },
-  {
-    "incorrect_phrase": "کرده اند",
-    "correct_phrase": "کرده‌اند",
     "count": 5
   },
   {
@@ -3827,6 +3932,11 @@
   {
     "incorrect_phrase": "ارتقاء سطح",
     "correct_phrase": "ارتقای سطح",
+    "count": 4
+  },
+  {
+    "incorrect_phrase": "ارمنیها",
+    "correct_phrase": "ارمنی‌ها",
     "count": 4
   },
   {
@@ -3915,6 +4025,11 @@
     "count": 4
   },
   {
+    "incorrect_phrase": "ایستمی خان",
+    "correct_phrase": "ایستمی‌خان",
+    "count": 4
+  },
+  {
     "incorrect_phrase": "این ترس",
     "correct_phrase": "ترس",
     "count": 4
@@ -3935,8 +4050,18 @@
     "count": 4
   },
   {
+    "incorrect_phrase": "باقی مانده",
+    "correct_phrase": "باقی‌مانده",
+    "count": 4
+  },
+  {
     "incorrect_phrase": "ببینه",
     "correct_phrase": "ببیند",
+    "count": 4
+  },
+  {
+    "incorrect_phrase": "بخشهایی",
+    "correct_phrase": "بخش‌هایی",
     "count": 4
   },
   {
@@ -3975,11 +4100,6 @@
     "count": 4
   },
   {
-    "incorrect_phrase": "بزرگتر",
-    "correct_phrase": "بزرگ‌تر",
-    "count": 4
-  },
-  {
     "incorrect_phrase": "بزودی",
     "correct_phrase": "به‌زودی",
     "count": 4
@@ -4005,8 +4125,23 @@
     "count": 4
   },
   {
+    "incorrect_phrase": "به معمول",
+    "correct_phrase": "به‌طور معمول",
+    "count": 4
+  },
+  {
     "incorrect_phrase": "به کارگیری",
     "correct_phrase": "به‌کارگیری",
+    "count": 4
+  },
+  {
+    "incorrect_phrase": "به کامل",
+    "correct_phrase": "به‌طور کامل",
+    "count": 4
+  },
+  {
+    "incorrect_phrase": "به گونه‌ای",
+    "correct_phrase": "به‌گونه‌ای",
     "count": 4
   },
   {
@@ -4085,6 +4220,11 @@
     "count": 4
   },
   {
+    "incorrect_phrase": "ترکی سازی",
+    "correct_phrase": "ترکی‌سازی",
+    "count": 4
+  },
+  {
     "incorrect_phrase": "تصمیم گیری",
     "correct_phrase": "تصمیم‌گیری",
     "count": 4
@@ -4125,6 +4265,11 @@
     "count": 4
   },
   {
+    "incorrect_phrase": "جامعهِ",
+    "correct_phrase": "جامعهٔ",
+    "count": 4
+  },
+  {
     "incorrect_phrase": "جلال الدین",
     "correct_phrase": "جلال‌الدین",
     "count": 4
@@ -4140,6 +4285,11 @@
     "count": 4
   },
   {
+    "incorrect_phrase": "حوضهِ",
+    "correct_phrase": "حوضهٔ",
+    "count": 4
+  },
+  {
     "incorrect_phrase": "حوضه‌های",
     "correct_phrase": "حوزه‌های",
     "count": 4
@@ -4152,11 +4302,6 @@
   {
     "incorrect_phrase": "خاسیت",
     "correct_phrase": "خاصیت",
-    "count": 4
-  },
-  {
-    "incorrect_phrase": "خاندانهای",
-    "correct_phrase": "خاندان‌های",
     "count": 4
   },
   {
@@ -4182,6 +4327,11 @@
   {
     "incorrect_phrase": "خورد",
     "correct_phrase": "خرد",
+    "count": 4
+  },
+  {
+    "incorrect_phrase": "دامنههای",
+    "correct_phrase": "دامنه‌های",
     "count": 4
   },
   {
@@ -4215,6 +4365,11 @@
     "count": 4
   },
   {
+    "incorrect_phrase": "دست کم",
+    "correct_phrase": "دست‌کم",
+    "count": 4
+  },
+  {
     "incorrect_phrase": "دستکم",
     "correct_phrase": "دست‌کم",
     "count": 4
@@ -4225,23 +4380,8 @@
     "count": 4
   },
   {
-    "incorrect_phrase": "دورههای",
-    "correct_phrase": "دوره‌های",
-    "count": 4
-  },
-  {
-    "incorrect_phrase": "دورهِ",
-    "correct_phrase": "دورهٔ",
-    "count": 4
-  },
-  {
     "incorrect_phrase": "دولتى",
     "correct_phrase": "دولتی",
-    "count": 4
-  },
-  {
-    "incorrect_phrase": "دیدگاههای",
-    "correct_phrase": "دیدگاه‌های",
     "count": 4
   },
   {
@@ -4267,6 +4407,11 @@
   {
     "incorrect_phrase": "رسمى",
     "correct_phrase": "رسمی",
+    "count": 4
+  },
+  {
+    "incorrect_phrase": "رشته کوه",
+    "correct_phrase": "رشته‌کوه",
     "count": 4
   },
   {
@@ -4310,13 +4455,13 @@
     "count": 4
   },
   {
-    "incorrect_phrase": "سدهِ",
-    "correct_phrase": "سدهٔ",
+    "incorrect_phrase": "سلباعتبار شده",
+    "correct_phrase": "سلب‌اعتبارشده",
     "count": 4
   },
   {
-    "incorrect_phrase": "سلباعتبار شده",
-    "correct_phrase": "سلب‌اعتبارشده",
+    "incorrect_phrase": "سلسلهِ",
+    "correct_phrase": "سلسلهٔ",
     "count": 4
   },
   {
@@ -4355,13 +4500,13 @@
     "count": 4
   },
   {
-    "incorrect_phrase": "سیاست‌جات",
-    "correct_phrase": "سیاست‌ها",
+    "incorrect_phrase": "سیاستهای",
+    "correct_phrase": "سیاست‌های",
     "count": 4
   },
   {
-    "incorrect_phrase": "شبه جزیرهٔ",
-    "correct_phrase": "شبه‌جزیرهٔ",
+    "incorrect_phrase": "سیاست‌جات",
+    "correct_phrase": "سیاست‌ها",
     "count": 4
   },
   {
@@ -4525,6 +4670,11 @@
     "count": 4
   },
   {
+    "incorrect_phrase": "مصطفى",
+    "correct_phrase": "مصطفی",
+    "count": 4
+  },
+  {
     "incorrect_phrase": "مطمأن",
     "correct_phrase": "مطمئن",
     "count": 4
@@ -4645,6 +4795,11 @@
     "count": 4
   },
   {
+    "incorrect_phrase": "میگرفت",
+    "correct_phrase": "می‌گرفت",
+    "count": 4
+  },
+  {
     "incorrect_phrase": "میگوید",
     "correct_phrase": "می‌گوید",
     "count": 4
@@ -4700,11 +4855,6 @@
     "count": 4
   },
   {
-    "incorrect_phrase": "نظریه پردازان",
-    "correct_phrase": "نظریه‌پردازان",
-    "count": 4
-  },
-  {
     "incorrect_phrase": "نمیکند",
     "correct_phrase": "نمی‌کند",
     "count": 4
@@ -4730,11 +4880,6 @@
     "count": 4
   },
   {
-    "incorrect_phrase": "هم زمان",
-    "correct_phrase": "هم‌زمان",
-    "count": 4
-  },
-  {
     "incorrect_phrase": "هم کاری",
     "correct_phrase": "همکاری",
     "count": 4
@@ -4742,6 +4887,11 @@
   {
     "incorrect_phrase": "همانگونه",
     "correct_phrase": "همان‌گونه",
+    "count": 4
+  },
+  {
+    "incorrect_phrase": "همه ساله",
+    "correct_phrase": "همه‌ساله",
     "count": 4
   },
   {
@@ -4775,13 +4925,13 @@
     "count": 4
   },
   {
-    "incorrect_phrase": "پژوهشها",
-    "correct_phrase": "پژوهش‌ها",
+    "incorrect_phrase": "پان تورانیسم",
+    "correct_phrase": "پان‌تورانیسم",
     "count": 4
   },
   {
-    "incorrect_phrase": "پیشتر",
-    "correct_phrase": "پیش‌تر",
+    "incorrect_phrase": "پژوهشها",
+    "correct_phrase": "پژوهش‌ها",
     "count": 4
   },
   {
@@ -4797,6 +4947,11 @@
   {
     "incorrect_phrase": "کارآمّدی",
     "correct_phrase": "کارآمدی",
+    "count": 4
+  },
+  {
+    "incorrect_phrase": "کرانههای",
+    "correct_phrase": "کرانه‌های",
     "count": 4
   },
   {
@@ -4870,11 +5025,6 @@
     "count": 3
   },
   {
-    "incorrect_phrase": "اتحادیهِ",
-    "correct_phrase": "اتحادیهٔ",
-    "count": 3
-  },
-  {
     "incorrect_phrase": "اتلاع",
     "correct_phrase": "اطلاع",
     "count": 3
@@ -4902,6 +5052,11 @@
   {
     "incorrect_phrase": "احتزاز",
     "correct_phrase": "اهتزاز",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "احداث شده",
+    "correct_phrase": "احداث‌شده",
     "count": 3
   },
   {
@@ -5030,6 +5185,11 @@
     "count": 3
   },
   {
+    "incorrect_phrase": "اندیشهِ",
+    "correct_phrase": "اندیشهٔ",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "اهداث",
     "correct_phrase": "احداث",
     "count": 3
@@ -5080,11 +5240,6 @@
     "count": 3
   },
   {
-    "incorrect_phrase": "باقی مانده",
-    "correct_phrase": "باقی‌مانده",
-    "count": 3
-  },
-  {
     "incorrect_phrase": "بدعت‌گزار",
     "correct_phrase": "بدعت‌گذار",
     "count": 3
@@ -5125,6 +5280,16 @@
     "count": 3
   },
   {
+    "incorrect_phrase": "بنیان گذاری",
+    "correct_phrase": "بنیان‌گذاری",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "به تدریج",
+    "correct_phrase": "به‌تدریج",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "به جای",
     "correct_phrase": "به‌جای",
     "count": 3
@@ -5145,23 +5310,8 @@
     "count": 3
   },
   {
-    "incorrect_phrase": "به معمول",
-    "correct_phrase": "به‌طور معمول",
-    "count": 3
-  },
-  {
-    "incorrect_phrase": "به کامل",
-    "correct_phrase": "به‌طور کامل",
-    "count": 3
-  },
-  {
     "incorrect_phrase": "به کلی",
     "correct_phrase": "به‌طور کلی",
-    "count": 3
-  },
-  {
-    "incorrect_phrase": "به گونه‌ای",
-    "correct_phrase": "به‌گونه‌ای",
     "count": 3
   },
   {
@@ -5222,6 +5372,11 @@
   {
     "incorrect_phrase": "تئکید",
     "correct_phrase": "تأکید",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "تاثیرگذاری",
+    "correct_phrase": "تأثیرگذاری",
     "count": 3
   },
   {
@@ -5287,11 +5442,6 @@
   {
     "incorrect_phrase": "ترک زبانان",
     "correct_phrase": "ترک‌زبانان",
-    "count": 3
-  },
-  {
-    "incorrect_phrase": "ترکی سازی",
-    "correct_phrase": "ترکی‌سازی",
     "count": 3
   },
   {
@@ -5400,11 +5550,6 @@
     "count": 3
   },
   {
-    "incorrect_phrase": "جامعهِ",
-    "correct_phrase": "جامعهٔ",
-    "count": 3
-  },
-  {
     "incorrect_phrase": "جایگذین",
     "correct_phrase": "جایگزین",
     "count": 3
@@ -5442,6 +5587,11 @@
   {
     "incorrect_phrase": "جمعی سازی",
     "correct_phrase": "جمعی‌سازی",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "جمهوریهای",
+    "correct_phrase": "جمهوری‌های",
     "count": 3
   },
   {
@@ -5580,8 +5730,18 @@
     "count": 3
   },
   {
+    "incorrect_phrase": "داشته اند",
+    "correct_phrase": "داشته‌اند",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "داشتهاند",
     "correct_phrase": "داشته‌اند",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "دانشنامهِ",
+    "correct_phrase": "دانشنامهٔ",
     "count": 3
   },
   {
@@ -5610,11 +5770,6 @@
     "count": 3
   },
   {
-    "incorrect_phrase": "دست کم",
-    "correct_phrase": "دست‌کم",
-    "count": 3
-  },
-  {
     "incorrect_phrase": "دعوی",
     "correct_phrase": "دعوا",
     "count": 3
@@ -5622,6 +5777,11 @@
   {
     "incorrect_phrase": "دلائل",
     "correct_phrase": "دلایل",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "دهههای",
+    "correct_phrase": "دهه‌های",
     "count": 3
   },
   {
@@ -5640,8 +5800,23 @@
     "count": 3
   },
   {
+    "incorrect_phrase": "دولتهای",
+    "correct_phrase": "دولت‌های",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "دولّت",
     "correct_phrase": "دولت",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "رئیس جمهور",
+    "correct_phrase": "رئیس‌جمهور",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "راهپیماییهای",
+    "correct_phrase": "راهپیمایی‌های",
     "count": 3
   },
   {
@@ -5660,6 +5835,11 @@
     "count": 3
   },
   {
+    "incorrect_phrase": "رودخانهِ",
+    "correct_phrase": "رودخانهٔ",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "روزنامجات",
     "correct_phrase": "روزنامه‌های",
     "count": 3
@@ -5675,12 +5855,27 @@
     "count": 3
   },
   {
+    "incorrect_phrase": "روشهای",
+    "correct_phrase": "روش‌های",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "زاهری",
     "correct_phrase": "ظاهری",
     "count": 3
   },
   {
+    "incorrect_phrase": "زبان شناختی",
+    "correct_phrase": "زبان‌شناختی",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "زمرة",
+    "correct_phrase": "زمرهٔ",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "زمرهِ",
     "correct_phrase": "زمرهٔ",
     "count": 3
   },
@@ -5695,6 +5890,11 @@
     "count": 3
   },
   {
+    "incorrect_phrase": "سازههای",
+    "correct_phrase": "سازه‌های",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "سخنرانیات",
     "correct_phrase": "سخنرانی‌های",
     "count": 3
@@ -5705,8 +5905,8 @@
     "count": 3
   },
   {
-    "incorrect_phrase": "سلسلهِ",
-    "correct_phrase": "سلسلهٔ",
+    "incorrect_phrase": "سنگ نبشتههای",
+    "correct_phrase": "سنگ‌نبشته‌های",
     "count": 3
   },
   {
@@ -5840,11 +6040,6 @@
     "count": 3
   },
   {
-    "incorrect_phrase": "غیر ترک",
-    "correct_phrase": "غیرترک",
-    "count": 3
-  },
-  {
     "incorrect_phrase": "فاجعه بار",
     "correct_phrase": "فاجعه‌بار",
     "count": 3
@@ -5872,6 +6067,11 @@
   {
     "incorrect_phrase": "فضائی",
     "correct_phrase": "فضایی",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "قابل توجهی",
+    "correct_phrase": "قابل‌توجهی",
     "count": 3
   },
   {
@@ -5942,6 +6142,11 @@
   {
     "incorrect_phrase": "مبتلاء",
     "correct_phrase": "مبتلا",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "متاخر",
+    "correct_phrase": "متأخر",
     "count": 3
   },
   {
@@ -6130,6 +6335,16 @@
     "count": 3
   },
   {
+    "incorrect_phrase": "ملّی",
+    "correct_phrase": "ملی",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "ملی گرایی",
+    "correct_phrase": "ملی‌گرایی",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "منتشر شده",
     "correct_phrase": "منتشرشده",
     "count": 3
@@ -6225,8 +6440,13 @@
     "count": 3
   },
   {
-    "incorrect_phrase": "میشوند",
-    "correct_phrase": "می‌شوند",
+    "incorrect_phrase": "میرسید",
+    "correct_phrase": "می‌رسید",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "میرفتند",
+    "correct_phrase": "می‌رفتند",
     "count": 3
   },
   {
@@ -6555,11 +6775,6 @@
     "count": 3
   },
   {
-    "incorrect_phrase": "پان تورانیسم",
-    "correct_phrase": "پان‌تورانیسم",
-    "count": 3
-  },
-  {
     "incorrect_phrase": "پاکسازی",
     "correct_phrase": "پاک‌سازی",
     "count": 3
@@ -6605,6 +6820,11 @@
     "count": 3
   },
   {
+    "incorrect_phrase": "کانیهای",
+    "correct_phrase": "کانی‌های",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "کتابه من",
     "correct_phrase": "کتاب من",
     "count": 3
@@ -6615,6 +6835,11 @@
     "count": 3
   },
   {
+    "incorrect_phrase": "کشته شده",
+    "correct_phrase": "کشته‌شده",
+    "count": 3
+  },
+  {
     "incorrect_phrase": "کمابیشاً",
     "correct_phrase": "کمابیش",
     "count": 3
@@ -6622,6 +6847,11 @@
   {
     "incorrect_phrase": "کمکهای",
     "correct_phrase": "کمک‌های",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "گرایشات",
+    "correct_phrase": "گرایش‌های",
     "count": 3
   },
   {
@@ -6652,6 +6882,16 @@
   {
     "incorrect_phrase": "یک چهارم",
     "correct_phrase": "یک‌چهارم",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "یکسان سازی",
+    "correct_phrase": "یکسان‌سازی",
+    "count": 3
+  },
+  {
+    "incorrect_phrase": "یکپارچه سازی",
+    "correct_phrase": "یکپارچه‌سازی",
     "count": 3
   },
   {
@@ -6715,6 +6955,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "آتش بس",
+    "correct_phrase": "آتش‌بس",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "آزمایشها",
     "correct_phrase": "آزمایش ها",
     "count": 2
@@ -6732,6 +6977,16 @@
   {
     "incorrect_phrase": "آفتاب گیر",
     "correct_phrase": "آفتاب‌گیر",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "آق قویونلو",
+    "correct_phrase": "آق‌قویونلو",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "آلب ارسلان",
+    "correct_phrase": "آلب‌ارسلان",
     "count": 2
   },
   {
@@ -6790,6 +7045,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "ابن اسفندیار",
+    "correct_phrase": "ابن‌اسفندیار",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "اتحادیة",
     "correct_phrase": "اتحادیهٔ",
     "count": 2
@@ -6832,11 +7092,6 @@
   {
     "incorrect_phrase": "اجزاء",
     "correct_phrase": "اجزا",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "احداث شده",
-    "correct_phrase": "احداث‌شده",
     "count": 2
   },
   {
@@ -6907,6 +7162,11 @@
   {
     "incorrect_phrase": "ارض",
     "correct_phrase": "عرض",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "ارمنیهای",
+    "correct_phrase": "ارمنی‌های",
     "count": 2
   },
   {
@@ -7040,6 +7300,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "اصلیترین",
+    "correct_phrase": "اصلی‌ترین",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "اصهال",
     "correct_phrase": "اسهال",
     "count": 2
@@ -7167,6 +7432,11 @@
   {
     "incorrect_phrase": "اقل",
     "correct_phrase": "لااقل",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "اقلیتهای",
+    "correct_phrase": "اقلیت‌های",
     "count": 2
   },
   {
@@ -7410,6 +7680,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "باز می‌گردد",
+    "correct_phrase": "بازمی‌گردد",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "بازئ",
     "correct_phrase": "بازی",
     "count": 2
@@ -7472,11 +7747,6 @@
   {
     "incorrect_phrase": "بخش",
     "correct_phrase": "پخش",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "بخشهایی",
-    "correct_phrase": "بخش‌هایی",
     "count": 2
   },
   {
@@ -7552,6 +7822,11 @@
   {
     "incorrect_phrase": "برف گیر",
     "correct_phrase": "برف‌گیر",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "برنامه ای",
+    "correct_phrase": "برنامه‌ای",
     "count": 2
   },
   {
@@ -7662,11 +7937,6 @@
   {
     "incorrect_phrase": "به بسیار",
     "correct_phrase": "بسیار",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "به تدریج",
-    "correct_phrase": "به‌تدریج",
     "count": 2
   },
   {
@@ -7875,6 +8145,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "بیست و چهار",
+    "correct_phrase": "بیست‌وچهار",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "بیش از پیش",
     "correct_phrase": "بیش‌ازپیش",
     "count": 2
@@ -7892,6 +8167,11 @@
   {
     "incorrect_phrase": "بیمانند",
     "correct_phrase": "بی‌مانند",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "بین النهرین",
+    "correct_phrase": "بین‌النهرین",
     "count": 2
   },
   {
@@ -7960,8 +8240,8 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "تاثیرگذاری",
-    "correct_phrase": "تأثیرگذاری",
+    "incorrect_phrase": "تاثیرپذیری",
+    "correct_phrase": "تأثیرپذیری",
     "count": 2
   },
   {
@@ -8025,8 +8305,13 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "ترک تبار",
-    "correct_phrase": "ترک‌تبار",
+    "incorrect_phrase": "تره بار",
+    "correct_phrase": "تره‌بار",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "ترکیه ای",
+    "correct_phrase": "ترکیه‌ای",
     "count": 2
   },
   {
@@ -8190,6 +8475,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "توسعهِ",
+    "correct_phrase": "توسعهٔ",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "توسعۀ",
     "correct_phrase": "توسعهٔ",
     "count": 2
@@ -8250,6 +8540,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "جاذبههای",
+    "correct_phrase": "جاذبه‌های",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "جامعه ای",
     "correct_phrase": "جامعه‌ای",
     "count": 2
@@ -8275,8 +8570,18 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "جایگه",
+    "correct_phrase": "جایگاه",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "جای‌گاه",
     "correct_phrase": "جایگاه",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "جدا سازی",
+    "correct_phrase": "جداسازی",
     "count": 2
   },
   {
@@ -8297,6 +8602,11 @@
   {
     "incorrect_phrase": "جستجو",
     "correct_phrase": "جست‌وجو",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "جغرافی دان",
+    "correct_phrase": "جغرافی‌دان",
     "count": 2
   },
   {
@@ -8322,11 +8632,6 @@
   {
     "incorrect_phrase": "جمهوریها",
     "correct_phrase": "جمهوری‌ها",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "جمهوریهای",
-    "correct_phrase": "جمهوری‌های",
     "count": 2
   },
   {
@@ -8380,6 +8685,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "حفاظت‌شدهِ",
+    "correct_phrase": "حفاظت‌شدهٔ",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "حمایة",
     "correct_phrase": "حمایت",
     "count": 2
@@ -8395,11 +8705,6 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "حوضهِ",
-    "correct_phrase": "حوضهٔ",
-    "count": 2
-  },
-  {
     "incorrect_phrase": "حکومه",
     "correct_phrase": "حکومت",
     "count": 2
@@ -8410,8 +8715,18 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "خارجهِ",
+    "correct_phrase": "خارجهٔ",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "خاستار",
     "correct_phrase": "خواستار",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "خانهها",
+    "correct_phrase": "خانه‌ها",
     "count": 2
   },
   {
@@ -8510,6 +8825,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "خیابانها",
+    "correct_phrase": "خیابان‌ها",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "خیشاوندی",
     "correct_phrase": "خویشاوندی",
     "count": 2
@@ -8550,13 +8870,13 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "داشته اند",
-    "correct_phrase": "داشته‌اند",
+    "incorrect_phrase": "داشته باشه",
+    "correct_phrase": "داشته باشد",
     "count": 2
   },
   {
-    "incorrect_phrase": "داشته باشه",
-    "correct_phrase": "داشته باشد",
+    "incorrect_phrase": "دامنهِ",
+    "correct_phrase": "دامنهٔ",
     "count": 2
   },
   {
@@ -8592,11 +8912,6 @@
   {
     "incorrect_phrase": "در گرفت",
     "correct_phrase": "درگرفت",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "دربارهِ",
-    "correct_phrase": "دربارهٔ",
     "count": 2
   },
   {
@@ -8650,6 +8965,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "درگیریها",
+    "correct_phrase": "درگیری‌ها",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "دریاء",
     "correct_phrase": "دریای",
     "count": 2
@@ -8657,6 +8977,11 @@
   {
     "incorrect_phrase": "دریافتاً",
     "correct_phrase": "دریافت",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "دریاچهِ",
+    "correct_phrase": "دریاچهٔ",
     "count": 2
   },
   {
@@ -8677,6 +9002,11 @@
   {
     "incorrect_phrase": "دسطور",
     "correct_phrase": "دستور",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "دشتهای",
+    "correct_phrase": "دشت‌های",
     "count": 2
   },
   {
@@ -8715,11 +9045,6 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "دهههای",
-    "correct_phrase": "دهه‌های",
-    "count": 2
-  },
-  {
     "incorrect_phrase": "دوازده سالگی",
     "correct_phrase": "دوازده‌سالگی",
     "count": 2
@@ -8731,11 +9056,6 @@
   },
   {
     "incorrect_phrase": "دولت های",
-    "correct_phrase": "دولت‌های",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "دولتهای",
     "correct_phrase": "دولت‌های",
     "count": 2
   },
@@ -8825,11 +9145,6 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "رئیس جمهور",
-    "correct_phrase": "رئیس‌جمهور",
-    "count": 2
-  },
-  {
     "incorrect_phrase": "رابعاً",
     "correct_phrase": "چهارم",
     "count": 2
@@ -8880,6 +9195,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "رده بندی",
+    "correct_phrase": "رده‌بندی",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "رسالة",
     "correct_phrase": "رسالهٔ",
     "count": 2
@@ -8892,11 +9212,6 @@
   {
     "incorrect_phrase": "رشته های",
     "correct_phrase": "رشته‌های",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "رشته کوه",
-    "correct_phrase": "رشته‌کوه",
     "count": 2
   },
   {
@@ -8960,11 +9275,6 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "روشهای",
-    "correct_phrase": "روش‌های",
-    "count": 2
-  },
-  {
     "incorrect_phrase": "ریاضیدانانی",
     "correct_phrase": "ریاضی دانانی",
     "count": 2
@@ -8977,6 +9287,11 @@
   {
     "incorrect_phrase": "زاهر",
     "correct_phrase": "ظاهر",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "زبان شناسان",
+    "correct_phrase": "زبان‌شناسان",
     "count": 2
   },
   {
@@ -9070,11 +9385,6 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "سازههای",
-    "correct_phrase": "سازه‌های",
-    "count": 2
-  },
-  {
     "incorrect_phrase": "سال های",
     "correct_phrase": "سال‌های",
     "count": 2
@@ -9100,6 +9410,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "سبزیها",
+    "correct_phrase": "سبزی‌ها",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "ستاره گان",
     "correct_phrase": "ستارگان",
     "count": 2
@@ -9112,11 +9427,6 @@
   {
     "incorrect_phrase": "سدة",
     "correct_phrase": "سدهٔ",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "سدههای",
-    "correct_phrase": "سده‌های",
     "count": 2
   },
   {
@@ -9150,6 +9460,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "سرکوبهای",
+    "correct_phrase": "سرکوب‌های",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "سریعتر",
     "correct_phrase": "سریع تر",
     "count": 2
@@ -9162,6 +9477,11 @@
   {
     "incorrect_phrase": "سفر",
     "correct_phrase": "صفر",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "سفرهِ",
+    "correct_phrase": "سفرهٔ",
     "count": 2
   },
   {
@@ -9195,6 +9515,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "سنتهای",
+    "correct_phrase": "سنت‌های",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "سه تار",
     "correct_phrase": "سه‌تار",
     "count": 2
@@ -9216,11 +9541,6 @@
   },
   {
     "incorrect_phrase": "سیاست های",
-    "correct_phrase": "سیاست‌های",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "سیاستهای",
     "correct_phrase": "سیاست‌های",
     "count": 2
   },
@@ -9252,6 +9572,11 @@
   {
     "incorrect_phrase": "شاخه‌ئی",
     "correct_phrase": "شاخه‌ای",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "شالودهِ",
+    "correct_phrase": "شالودهٔ",
     "count": 2
   },
   {
@@ -9300,7 +9625,17 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "شهر های",
+    "correct_phrase": "شهرهای",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "شهرستانات",
+    "correct_phrase": "شهرستان‌های",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "شهرستانهای",
     "correct_phrase": "شهرستان‌های",
     "count": 2
   },
@@ -9470,6 +9805,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "عرصهِ",
+    "correct_phrase": "عرصهٔ",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "عرضهٔ",
     "correct_phrase": "عرصهٔ",
     "count": 2
@@ -9530,6 +9870,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "عمدهترین",
+    "correct_phrase": "عمده‌ترین",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "عهدة",
     "correct_phrase": "عهدهٔ",
     "count": 2
@@ -9537,6 +9882,11 @@
   {
     "incorrect_phrase": "عهده دار",
     "correct_phrase": "عهده‌دار",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "عهدهِ",
+    "correct_phrase": "عهدهٔ",
     "count": 2
   },
   {
@@ -9600,6 +9950,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "فاصلهِ",
+    "correct_phrase": "فاصلهٔ",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "فرآیند، سیستم",
     "correct_phrase": "فرآیند،سیستم",
     "count": 2
@@ -9617,6 +9972,11 @@
   {
     "incorrect_phrase": "فراورده های",
     "correct_phrase": "فراورده‌های",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "فرضیهِ",
+    "correct_phrase": "فرضیهٔ",
     "count": 2
   },
   {
@@ -9700,11 +10060,6 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "قابل توجهی",
-    "correct_phrase": "قابل‌توجهی",
-    "count": 2
-  },
-  {
     "incorrect_phrase": "قابلیت‌هاي",
     "correct_phrase": "قابلیت‌های",
     "count": 2
@@ -9720,6 +10075,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "قارهِ",
+    "correct_phrase": "قارهٔ",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "قانون‌گزار",
     "correct_phrase": "قانون‌گذار",
     "count": 2
@@ -9727,6 +10087,11 @@
   {
     "incorrect_phrase": "قایل",
     "correct_phrase": "قائل",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "قبیلهِ",
+    "correct_phrase": "قبیلهٔ",
     "count": 2
   },
   {
@@ -10190,6 +10555,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "معروفترین",
+    "correct_phrase": "معروف‌ترین",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "معظل",
     "correct_phrase": "معضل",
     "count": 2
@@ -10250,8 +10620,8 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "ملّی",
-    "correct_phrase": "ملی",
+    "incorrect_phrase": "ملی گرای",
+    "correct_phrase": "ملی‌گرای",
     "count": 2
   },
   {
@@ -10337,6 +10707,11 @@
   {
     "incorrect_phrase": "منطقه شرایط",
     "correct_phrase": "منطقه، شرایط",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "منظومهها",
+    "correct_phrase": "منظومه‌ها",
     "count": 2
   },
   {
@@ -10590,6 +10965,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "میانهِ",
+    "correct_phrase": "میانهٔ",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "میبایست",
     "correct_phrase": "می‌بایست",
     "count": 2
@@ -10627,11 +11007,6 @@
   {
     "incorrect_phrase": "میذان",
     "correct_phrase": "میزان",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "میرسید",
-    "correct_phrase": "می‌رسید",
     "count": 2
   },
   {
@@ -10682,11 +11057,6 @@
   {
     "incorrect_phrase": "میکنن",
     "correct_phrase": "می‌کنند",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "میگرفت",
-    "correct_phrase": "می‌گرفت",
     "count": 2
   },
   {
@@ -11125,6 +11495,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "وام واژه‌های",
+    "correct_phrase": "وام‌واژه‌های",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "واژه سازی",
     "correct_phrase": "واژه‌سازی",
     "count": 2
@@ -11142,6 +11517,11 @@
   {
     "incorrect_phrase": "وبسایت",
     "correct_phrase": "وب‌سایت",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "ورف چال",
+    "correct_phrase": "ورف‌چال",
     "count": 2
   },
   {
@@ -11202,6 +11582,11 @@
   {
     "incorrect_phrase": "پان ترک",
     "correct_phrase": "پان‌ترک",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "پان ترکیست",
+    "correct_phrase": "پان‌ترکیست",
     "count": 2
   },
   {
@@ -11335,11 +11720,6 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "پیشینهِ",
-    "correct_phrase": "پیشینهٔ",
-    "count": 2
-  },
-  {
     "incorrect_phrase": "پیش‌نهاد",
     "correct_phrase": "پیشنهاد",
     "count": 2
@@ -11385,13 +11765,13 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "کانیشناسی",
-    "correct_phrase": "کانی‌شناسی",
+    "incorrect_phrase": "کانونهای",
+    "correct_phrase": "کانون‌های",
     "count": 2
   },
   {
-    "incorrect_phrase": "کانیهای",
-    "correct_phrase": "کانی‌های",
+    "incorrect_phrase": "کانیشناسی",
+    "correct_phrase": "کانی‌شناسی",
     "count": 2
   },
   {
@@ -11405,8 +11785,18 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "کتیبهها",
+    "correct_phrase": "کتیبه‌ها",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "کرده",
     "correct_phrase": "کرده است",
+    "count": 2
+  },
+  {
+    "incorrect_phrase": "کشته شدگان",
+    "correct_phrase": "کشته‌شدگان",
     "count": 2
   },
   {
@@ -11485,6 +11875,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "کهنترین",
+    "correct_phrase": "کهن‌ترین",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "کوتاه مدت",
     "correct_phrase": "کوتاه‌مدت",
     "count": 2
@@ -11527,11 +11922,6 @@
   {
     "incorrect_phrase": "گرایشات",
     "correct_phrase": "گرایش‌ها",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "گرایشات",
-    "correct_phrase": "گرایش‌های",
     "count": 2
   },
   {
@@ -11580,6 +11970,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "گفتهِ",
+    "correct_phrase": "گفتهٔ",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "گفتگوی",
     "correct_phrase": "گفت‌وگوی",
     "count": 2
@@ -11595,6 +11990,11 @@
     "count": 2
   },
   {
+    "incorrect_phrase": "یونانیها",
+    "correct_phrase": "یونانی‌ها",
+    "count": 2
+  },
+  {
     "incorrect_phrase": "یک شنبه",
     "correct_phrase": "یکشنبه",
     "count": 2
@@ -11605,18 +12005,8 @@
     "count": 2
   },
   {
-    "incorrect_phrase": "یکسان سازی",
-    "correct_phrase": "یکسان‌سازی",
-    "count": 2
-  },
-  {
     "incorrect_phrase": "یکماً",
     "correct_phrase": "یکم",
-    "count": 2
-  },
-  {
-    "incorrect_phrase": "یکپارچه سازی",
-    "correct_phrase": "یکپارچه‌سازی",
     "count": 2
   },
   {
@@ -12510,6 +12900,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "آب دندان",
+    "correct_phrase": "آب‌دندان",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "آب سنگ",
     "correct_phrase": "آب، سنگ",
     "count": 1
@@ -12555,11 +12950,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "آتش بس",
-    "correct_phrase": "آتش‌بس",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "آثّار",
     "correct_phrase": "آثار",
     "count": 1
@@ -12600,8 +12990,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "آرامگاهها",
+    "correct_phrase": "آرامگاه‌ها",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "آرمان شهر",
     "correct_phrase": "آرمان‌شهر",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "آرمانها",
+    "correct_phrase": "آرمان‌های",
     "count": 1
   },
   {
@@ -12765,11 +13165,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "آق قویونلو",
-    "correct_phrase": "آق‌قویونلو",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "آقا محمدخان",
     "correct_phrase": "آقامحمدخان",
     "count": 1
@@ -12807,6 +13202,11 @@
   {
     "incorrect_phrase": "آلودگیهای",
     "correct_phrase": "آلودگی‌های",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "آلپ ارسلان",
+    "correct_phrase": "آلپ‌ارسلان",
     "count": 1
   },
   {
@@ -12876,6 +13276,11 @@
   },
   {
     "incorrect_phrase": "آموزه های",
+    "correct_phrase": "آموزه‌های",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "آموزههای",
     "correct_phrase": "آموزه‌های",
     "count": 1
   },
@@ -13220,6 +13625,26 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "ابن اثیر",
+    "correct_phrase": "ابن‌اثیر",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ابن بلخی",
+    "correct_phrase": "ابن‌بلخی",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ابن راوی",
+    "correct_phrase": "ابن‌راوی",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ابن سینا",
+    "correct_phrase": "ابن‌سینا",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "ابهامها",
     "correct_phrase": "ابهام‌ها",
     "count": 1
@@ -13232,6 +13657,11 @@
   {
     "incorrect_phrase": "ابو الحسن",
     "correct_phrase": "ابوالحسن",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "اتاقها",
+    "correct_phrase": "اتاق‌ها",
     "count": 1
   },
   {
@@ -13510,6 +13940,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "اخراجها",
+    "correct_phrase": "اخراج‌ها",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "اخطیار",
     "correct_phrase": "اختیار",
     "count": 1
@@ -13542,6 +13977,11 @@
   {
     "incorrect_phrase": "ادارة راه‌آهن",
     "correct_phrase": "ادارهٔ راه‌آهن",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ادارهِ",
+    "correct_phrase": "ادارهٔ",
     "count": 1
   },
   {
@@ -13725,6 +14165,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "اردیبهشت ماه",
+    "correct_phrase": "اردیبهشت‌ماه",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "ارز",
     "correct_phrase": "عرض",
     "count": 1
@@ -13796,11 +14241,6 @@
   },
   {
     "incorrect_phrase": "ارمنی ها",
-    "correct_phrase": "ارمنی‌ها",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "ارمنیها",
     "correct_phrase": "ارمنی‌ها",
     "count": 1
   },
@@ -13952,6 +14392,11 @@
   {
     "incorrect_phrase": "اسبات",
     "correct_phrase": "اسبان",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "اسبهای",
+    "correct_phrase": "اسب‌های",
     "count": 1
   },
   {
@@ -14305,6 +14750,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "اسفناج پته",
+    "correct_phrase": "اسفناج‌پته",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "اسفهانی",
     "correct_phrase": "اصفهانی",
     "count": 1
@@ -14505,11 +14955,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "اصلیترین",
-    "correct_phrase": "اصلی‌ترین",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "اصلیمان",
     "correct_phrase": "اصلی‌مان",
     "count": 1
@@ -14567,6 +15012,11 @@
   {
     "incorrect_phrase": "اطّلاعات",
     "correct_phrase": "اطلاعات",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "اظهرات",
+    "correct_phrase": "اظهارات",
     "count": 1
   },
   {
@@ -14840,6 +15290,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "اقامهِ",
+    "correct_phrase": "اقامهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "اقب‌نشینی",
     "correct_phrase": "عقب‌نشینی",
     "count": 1
@@ -14960,6 +15415,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "الهام بخش",
+    "correct_phrase": "الهام‌بخش",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "الهة",
     "correct_phrase": "الههٔ",
     "count": 1
@@ -15017,6 +15477,11 @@
   {
     "incorrect_phrase": "الگوریتم‌هایی همانند الگوریتم ژنتیک و نسخه‌های مختلف آن نیز در چندین پژوهش ارائه شده است.",
     "correct_phrase": "الگوریتم‌هایی همانند الگوریتم ژنتیک و نسخه‌های مختلف آن نیز در چندین پژوهش ارائه شده‌اند.",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ام القرای",
+    "correct_phrase": "ام‌القرای",
     "count": 1
   },
   {
@@ -15140,6 +15605,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "امپراتوریهای",
+    "correct_phrase": "امپراتوری‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "امپراطوری",
     "correct_phrase": "امپراتوری",
     "count": 1
@@ -15157,6 +15627,11 @@
   {
     "incorrect_phrase": "امیخته",
     "correct_phrase": "آمیخته",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "امیری خوانی",
+    "correct_phrase": "امیری‌خوانی",
     "count": 1
   },
   {
@@ -15345,6 +15820,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "اندازهِ",
+    "correct_phrase": "اندازهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "اندلیبی",
     "correct_phrase": "عندلیبی",
     "count": 1
@@ -15371,11 +15851,6 @@
   },
   {
     "incorrect_phrase": "اندیشهء",
-    "correct_phrase": "اندیشهٔ",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "اندیشهِ",
     "correct_phrase": "اندیشهٔ",
     "count": 1
   },
@@ -15690,6 +16165,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "اوست یورت",
+    "correct_phrase": "اوست‌یورت",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "اوضاء",
     "correct_phrase": "اوضاع",
     "count": 1
@@ -15945,6 +16425,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "اِسلام",
+    "correct_phrase": "اسلام",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "اِشاره",
     "correct_phrase": "اشاره",
     "count": 1
@@ -16030,6 +16515,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "ایالات متحدهِ",
+    "correct_phrase": "ایالات متحدهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "ایالاّت",
     "correct_phrase": "ایالات",
     "count": 1
@@ -16075,6 +16565,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "ایدئولوژیها",
+    "correct_phrase": "ایدئولوژی‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "ایدولوژیک",
     "correct_phrase": "ایدئولوژیک",
     "count": 1
@@ -16102,6 +16597,11 @@
   {
     "incorrect_phrase": "ایدیولوگ‌های",
     "correct_phrase": "ایدئولوگ‌های",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ایران شناسی",
+    "correct_phrase": "ایران‌شناسی",
     "count": 1
   },
   {
@@ -17115,6 +17615,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "بازماندههای",
+    "correct_phrase": "بازمانده‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "بازمانده‌گان",
     "correct_phrase": "بازماندگان",
     "count": 1
@@ -17151,6 +17656,11 @@
   },
   {
     "incorrect_phrase": "بازه",
+    "correct_phrase": "بازهٔ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "بازهِ",
     "correct_phrase": "بازهٔ",
     "count": 1
   },
@@ -17740,8 +18250,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "برجسته سازی",
+    "correct_phrase": "برجسته‌سازی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "برجستهای",
     "correct_phrase": "برجسته ای",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "برخاسته اند",
+    "correct_phrase": "برخاسته‌اند",
     "count": 1
   },
   {
@@ -18440,11 +18960,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "بنیان گذاری",
-    "correct_phrase": "بنیان‌گذاری",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "بنیان‌گزاری‌شده",
     "correct_phrase": "بنیان‌گذاری‌شده",
     "count": 1
@@ -18760,6 +19275,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "به علنی",
+    "correct_phrase": "به‌طور علنی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "به عله",
     "correct_phrase": "به علت",
     "count": 1
@@ -18842,6 +19362,11 @@
   {
     "incorrect_phrase": "به قرارداداً",
     "correct_phrase": "به قرارداد",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "به قطع",
+    "correct_phrase": "به‌طور قطع",
     "count": 1
   },
   {
@@ -19027,6 +19552,11 @@
   {
     "incorrect_phrase": "به پیروزمند",
     "correct_phrase": "پیروزمندانه",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "به پیوسته",
+    "correct_phrase": "به‌صورت پیوسته",
     "count": 1
   },
   {
@@ -19835,6 +20365,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "بومین خان",
+    "correct_phrase": "بومین‌خان",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "بونیان",
     "correct_phrase": "بنیان",
     "count": 1
@@ -20510,8 +21045,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "تابستانها",
+    "correct_phrase": "تابستان‌ها",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "تابستّان",
     "correct_phrase": "تابستان",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "تابعهِ",
+    "correct_phrase": "تابعهٔ",
     "count": 1
   },
   {
@@ -20535,11 +21080,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "تاثیرپذیری",
-    "correct_phrase": "تأثیرپذیری",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "تاج گذاری",
     "correct_phrase": "تاج‌گذاری",
     "count": 1
@@ -20547,6 +21087,16 @@
   {
     "incorrect_phrase": "تاجر پیشه",
     "correct_phrase": "تاجرپیشه",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "تاخت و تاز",
+    "correct_phrase": "تاخت‌وتاز",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "تاخت و تازهای",
+    "correct_phrase": "تاخت‌وتازهای",
     "count": 1
   },
   {
@@ -20575,8 +21125,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "تاریخچهِ",
+    "correct_phrase": "تاریخچهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "تاریخگذاری",
     "correct_phrase": "تاریخ‌گذاری",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "تازه ای",
+    "correct_phrase": "تازه‌ای",
     "count": 1
   },
   {
@@ -20707,6 +21267,11 @@
   {
     "incorrect_phrase": "تبعّید",
     "correct_phrase": "تبعید",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "تبعید شدگان",
+    "correct_phrase": "تبعیدشدگان",
     "count": 1
   },
   {
@@ -20905,6 +21470,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "تحلیلهای",
+    "correct_phrase": "تحلیل‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "تحمّل",
     "correct_phrase": "تحمل",
     "count": 1
@@ -20945,6 +21515,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "تخم مرغ",
+    "correct_phrase": "تخم‌مرغ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "تخمیل",
     "correct_phrase": "تحمیل",
     "count": 1
@@ -20977,6 +21552,11 @@
   {
     "incorrect_phrase": "ترانه سرا",
     "correct_phrase": "ترانه‌سرا",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ترانههای",
+    "correct_phrase": "ترانه‌های",
     "count": 1
   },
   {
@@ -21080,6 +21660,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "ترکهای",
+    "correct_phrase": "ترک‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "ترکی اذربایجانی",
     "correct_phrase": "ترکی آذربایجانی",
     "count": 1
@@ -21095,8 +21680,8 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "ترکیه ای",
-    "correct_phrase": "ترکیه‌ای",
+    "incorrect_phrase": "ترکیهِ",
+    "correct_phrase": "ترکیهٔ",
     "count": 1
   },
   {
@@ -21507,6 +22092,11 @@
   {
     "incorrect_phrase": "تغییریافته",
     "correct_phrase": "تغییریافتهٔ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "تفاوتها",
+    "correct_phrase": "تفاوت‌های",
     "count": 1
   },
   {
@@ -21990,6 +22580,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "توشهِ",
+    "correct_phrase": "توشهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "توصعه‌یافته",
     "correct_phrase": "توسعه‌یافته",
     "count": 1
@@ -22130,6 +22725,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "تَنبیه",
+    "correct_phrase": "تنبیه",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "تَنظیم",
     "correct_phrase": "تنظیم",
     "count": 1
@@ -22242,6 +22842,11 @@
   {
     "incorrect_phrase": "تیر باران",
     "correct_phrase": "تیرباران",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "تیرماسیزه شو",
+    "correct_phrase": "تیرماسیزه‌شو",
     "count": 1
   },
   {
@@ -22365,6 +22970,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "جابه جاییها",
+    "correct_phrase": "جابه‌جایی‌ها",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "جابه‌جائی سازها",
     "correct_phrase": "جابه‌جایی سازها",
     "count": 1
@@ -22420,6 +23030,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "جان باخته",
+    "correct_phrase": "جان‌باخته",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "جان باختگان",
     "correct_phrase": "جان‌باختگان",
     "count": 1
@@ -22447,6 +23062,11 @@
   {
     "incorrect_phrase": "جای گزین",
     "correct_phrase": "جایگزین",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "جایزهِ",
+    "correct_phrase": "جایزهٔ",
     "count": 1
   },
   {
@@ -22485,11 +23105,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "جدا سازی",
-    "correct_phrase": "جداسازی",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "جدائی‌ناپذیر",
     "correct_phrase": "جدایی‌ناپذیر",
     "count": 1
@@ -22512,6 +23127,11 @@
   {
     "incorrect_phrase": "جدای",
     "correct_phrase": "جدایی",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "جدایی طلبانه",
+    "correct_phrase": "جدایی‌طلبانه",
     "count": 1
   },
   {
@@ -22605,8 +23225,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "جست وجوی",
+    "correct_phrase": "جست‌وجوی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "جشن در هر سال یک",
     "correct_phrase": "جشن، در هر سال، یک",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "جشنهای",
+    "correct_phrase": "جشن‌های",
     "count": 1
   },
   {
@@ -22617,6 +23247,11 @@
   {
     "incorrect_phrase": "جعفر خان",
     "correct_phrase": "جعفرخان",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "جغرافی نویسان",
+    "correct_phrase": "جغرافی‌نویسان",
     "count": 1
   },
   {
@@ -22637,6 +23272,16 @@
   {
     "incorrect_phrase": "جلوة",
     "correct_phrase": "جلوه",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "جلوههای",
+    "correct_phrase": "جلوه‌های",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "جلگهِ",
+    "correct_phrase": "جلگهٔ",
     "count": 1
   },
   {
@@ -22687,6 +23332,11 @@
   {
     "incorrect_phrase": "جملههای",
     "correct_phrase": "جمله‌های",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "جملهِ",
+    "correct_phrase": "جملهٔ",
     "count": 1
   },
   {
@@ -22752,6 +23402,11 @@
   {
     "incorrect_phrase": "جنگافزارها",
     "correct_phrase": "جنگ‌افزارها",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "جنگلهای",
+    "correct_phrase": "جنگل‌های",
     "count": 1
   },
   {
@@ -22862,6 +23517,11 @@
   {
     "incorrect_phrase": "جُلوگیری",
     "correct_phrase": "جلوگیری",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "جُمهوری",
+    "correct_phrase": "جمهوری",
     "count": 1
   },
   {
@@ -23070,6 +23730,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "حسام الدین",
+    "correct_phrase": "حسام‌الدین",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "حسن اوغلو",
     "correct_phrase": "حسن‌اوغلو",
     "count": 1
@@ -23255,6 +23920,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "حوزهِ",
+    "correct_phrase": "حوزهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "حوزهٔ",
     "correct_phrase": "حوضچهٔ",
     "count": 1
@@ -23315,6 +23985,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "حیّات",
+    "correct_phrase": "حیات",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "خابش",
     "correct_phrase": "خوابش",
     "count": 1
@@ -23327,11 +24002,6 @@
   {
     "incorrect_phrase": "خارجت",
     "correct_phrase": "خارجه",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "خارجهِ",
-    "correct_phrase": "خارجهٔ",
     "count": 1
   },
   {
@@ -23475,6 +24145,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "خانوادهها",
+    "correct_phrase": "خانواده‌ها",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "خانوادهِ",
     "correct_phrase": "خانوادهٔ",
     "count": 1
@@ -23502,6 +24177,11 @@
   {
     "incorrect_phrase": "خاهر",
     "correct_phrase": "خواهر",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "خاور شناسان",
+    "correct_phrase": "خاورشناسان",
     "count": 1
   },
   {
@@ -23560,6 +24240,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "خراج گزار",
+    "correct_phrase": "خراج‌گزار",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "خردسالاً",
     "correct_phrase": "خردسالی",
     "count": 1
@@ -23582,6 +24267,11 @@
   {
     "incorrect_phrase": "خزانه داری",
     "correct_phrase": "خزانه‌داری",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "خزانهِ",
+    "correct_phrase": "خزانهٔ",
     "count": 1
   },
   {
@@ -23820,6 +24510,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "خوش نویسی",
+    "correct_phrase": "خوش‌نویسی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "خوشخیم",
     "correct_phrase": "خوش‌خیم",
     "count": 1
@@ -23952,6 +24647,11 @@
   {
     "incorrect_phrase": "داده",
     "correct_phrase": "داده است",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "داده اند",
+    "correct_phrase": "داده‌اند",
     "count": 1
   },
   {
@@ -24185,11 +24885,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "دانشنامهِ",
-    "correct_phrase": "دانشنامهٔ",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "دانشها",
     "correct_phrase": "دانش‌ها",
     "count": 1
@@ -24250,6 +24945,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "دانههای",
+    "correct_phrase": "دانه‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "دانه‌هائی",
     "correct_phrase": "دانه‌های",
     "count": 1
@@ -24272,6 +24972,11 @@
   {
     "incorrect_phrase": "داوطلبینی",
     "correct_phrase": "داوطلبانی",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "داوَر",
+    "correct_phrase": "داور",
     "count": 1
   },
   {
@@ -24765,8 +25470,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "دروازههای",
+    "correct_phrase": "دروازه‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "دروازه‌ی",
     "correct_phrase": "دروازهٔ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "درون زا",
+    "correct_phrase": "درون‌زا",
     "count": 1
   },
   {
@@ -24825,6 +25540,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "دریاچههای",
+    "correct_phrase": "دریاچه‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "دست اندرکاران",
     "correct_phrase": "دست‌اندرکاران",
     "count": 1
@@ -24867,6 +25587,11 @@
   {
     "incorrect_phrase": "دستمزد ثابتاً",
     "correct_phrase": "دستمزد ثابتی",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "دسته بندی",
+    "correct_phrase": "دسته‌بندی",
     "count": 1
   },
   {
@@ -24932,11 +25657,6 @@
   {
     "incorrect_phrase": "دسگیر",
     "correct_phrase": "دستگیر",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "دشتهای",
-    "correct_phrase": "دشت‌های",
     "count": 1
   },
   {
@@ -25125,6 +25845,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "دهانهِ",
+    "correct_phrase": "دهانهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "دهة ۱۹۷۰",
     "correct_phrase": "دههٔ ۱۹۷۰",
     "count": 1
@@ -25300,6 +26025,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "دولت سازی",
+    "correct_phrase": "دولت‌سازی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "دولتِ قانونی",
     "correct_phrase": "دولت قانونی",
     "count": 1
@@ -25397,6 +26127,11 @@
   {
     "incorrect_phrase": "دُنیا",
     "correct_phrase": "دنیا",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "دُهل",
+    "correct_phrase": "دهل",
     "count": 1
   },
   {
@@ -25512,6 +26247,11 @@
   {
     "incorrect_phrase": "دیوان سالاران",
     "correct_phrase": "دیوان‌سالاران",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "دیپلماتهایی",
+    "correct_phrase": "دیپلمات‌هایی",
     "count": 1
   },
   {
@@ -25935,11 +26675,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "رده بندی",
-    "correct_phrase": "رده‌بندی",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "ردیف های",
     "correct_phrase": "ردیف‌های",
     "count": 1
@@ -25971,6 +26706,11 @@
   },
   {
     "incorrect_phrase": "رسانه های",
+    "correct_phrase": "رسانه‌های",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "رسانههای",
     "correct_phrase": "رسانه‌های",
     "count": 1
   },
@@ -26080,6 +26820,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "رقابتها",
+    "correct_phrase": "رقابت‌ها",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "رمّان",
     "correct_phrase": "رمان",
     "count": 1
@@ -26097,6 +26842,11 @@
   {
     "incorrect_phrase": "رنگوبویی",
     "correct_phrase": "رنگ‌وبویی",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ره آوردها",
+    "correct_phrase": "ره‌آوردها",
     "count": 1
   },
   {
@@ -26170,6 +26920,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "روابت",
+    "correct_phrase": "روابط",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "رواح",
     "correct_phrase": "رواج",
     "count": 1
@@ -26230,6 +26985,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "رودخانههای",
+    "correct_phrase": "رودخانه‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "روز های",
     "correct_phrase": "روزهای",
     "count": 1
@@ -26262,6 +27022,11 @@
   {
     "incorrect_phrase": "روزنامه «کیهان»",
     "correct_phrase": "روزنامهٔ «کیهان»",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "روزنامهِ",
+    "correct_phrase": "روزنامهٔ",
     "count": 1
   },
   {
@@ -26445,6 +27210,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "رویکرد های",
+    "correct_phrase": "رویکردهای",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "رویکردات",
     "correct_phrase": "رویکردهای",
     "count": 1
@@ -26625,6 +27395,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "ریش سفیدان",
+    "correct_phrase": "ریش‌سفیدان",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "ریشه دار",
     "correct_phrase": "ریشه‌دار",
     "count": 1
@@ -26632,6 +27407,11 @@
   {
     "incorrect_phrase": "ریشه کن شدن",
     "correct_phrase": "ریشه‌کن شدن",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ریشههای",
+    "correct_phrase": "ریشه‌های",
     "count": 1
   },
   {
@@ -26687,16 +27467,6 @@
   {
     "incorrect_phrase": "زبان زد",
     "correct_phrase": "زبانزد",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "زبان شناختی",
-    "correct_phrase": "زبان‌شناختی",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "زبان شناسان",
-    "correct_phrase": "زبان‌شناسان",
     "count": 1
   },
   {
@@ -26805,13 +27575,13 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "زمرهِ",
-    "correct_phrase": "زمرهٔ",
+    "incorrect_phrase": "زمستاناً",
+    "correct_phrase": "زمستان",
     "count": 1
   },
   {
-    "incorrect_phrase": "زمستاناً",
-    "correct_phrase": "زمستان",
+    "incorrect_phrase": "زمستانها",
+    "correct_phrase": "زمستان‌ها",
     "count": 1
   },
   {
@@ -26852,6 +27622,11 @@
   {
     "incorrect_phrase": "زمینه ساز",
     "correct_phrase": "زمینه‌ساز",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "زمینهِ",
+    "correct_phrase": "زمینهٔ",
     "count": 1
   },
   {
@@ -27030,6 +27805,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "زیستگاههای",
+    "correct_phrase": "زیستگاه‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "زیورالات",
     "correct_phrase": "زیورآلات",
     "count": 1
@@ -27087,6 +27867,11 @@
   {
     "incorrect_phrase": "ساختن",
     "correct_phrase": "ساختند",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ساخته اند",
+    "correct_phrase": "ساخته‌اند",
     "count": 1
   },
   {
@@ -27340,8 +28125,8 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "سبزیها",
-    "correct_phrase": "سبزی‌ها",
+    "incorrect_phrase": "سبزی پلو",
+    "correct_phrase": "سبزی‌پلو",
     "count": 1
   },
   {
@@ -27680,6 +28465,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "سرودههای",
+    "correct_phrase": "سروده‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "سروده‌هائی",
     "correct_phrase": "سروده‌های",
     "count": 1
@@ -27697,11 +28487,6 @@
   {
     "incorrect_phrase": "سرّطان",
     "correct_phrase": "سرطان",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "سرکوبهای",
-    "correct_phrase": "سرکوب‌های",
     "count": 1
   },
   {
@@ -27795,6 +28580,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "سفرنامهِ",
+    "correct_phrase": "سفرنامهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "سفلا",
     "correct_phrase": "سفلی",
     "count": 1
@@ -27860,6 +28650,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "سلسلههای",
+    "correct_phrase": "سلسله‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "سلسلهوار و غیرقابلپیشبینیای",
     "correct_phrase": "سلسله‌وار و غیرقابل‌پیش‌بینی‌ای",
     "count": 1
@@ -27912,11 +28707,6 @@
   {
     "incorrect_phrase": "سمیمانه‌ای",
     "correct_phrase": "صمیمانه‌ای",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "سنتهای",
-    "correct_phrase": "سنت‌های",
     "count": 1
   },
   {
@@ -28175,6 +28965,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "سومریها",
+    "correct_phrase": "سومری‌ها",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "سومّین",
     "correct_phrase": "سومین",
     "count": 1
@@ -28420,6 +29215,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "سیاه کوه",
+    "correct_phrase": "سیاه‌کوه",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "سیاههء",
     "correct_phrase": "سیاههٔ",
     "count": 1
@@ -28490,6 +29290,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "شاخه ای",
+    "correct_phrase": "شاخه‌ای",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "شاخه های",
     "correct_phrase": "شاخه‌های",
     "count": 1
@@ -28497,6 +29302,11 @@
   {
     "incorrect_phrase": "شاخهها",
     "correct_phrase": "شاخه‌های",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "شاخهِ",
+    "correct_phrase": "شاخهٔ",
     "count": 1
   },
   {
@@ -28511,11 +29321,6 @@
   },
   {
     "incorrect_phrase": "شالوده ی",
-    "correct_phrase": "شالودهٔ",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "شالودهِ",
     "correct_phrase": "شالودهٔ",
     "count": 1
   },
@@ -28542,6 +29347,16 @@
   {
     "incorrect_phrase": "شاه زادگان",
     "correct_phrase": "شاهزادگان",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "شاهان دشت",
+    "correct_phrase": "شاهان‌دشت",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "شاهزاده نشینهای",
+    "correct_phrase": "شاهزاده‌نشین‌های",
     "count": 1
   },
   {
@@ -28805,6 +29620,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "شرکتهای",
+    "correct_phrase": "شرکت‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "شش سالگی",
     "correct_phrase": "شش‌سالگی",
     "count": 1
@@ -28817,6 +29637,11 @@
   {
     "incorrect_phrase": "شش واکهِ",
     "correct_phrase": "شش واکهٔ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "شش‌گانهِ",
+    "correct_phrase": "شش‌گانهٔ",
     "count": 1
   },
   {
@@ -28935,6 +29760,16 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "شناخته شده‌ترین",
+    "correct_phrase": "شناخته‌شده‌ترین",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "شناخته میشد",
+    "correct_phrase": "شناخته می‌شد",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "شناخته‌شده‌تریناً",
     "correct_phrase": "شناخته‌شده‌ترین",
     "count": 1
@@ -28970,11 +29805,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "شهر های",
-    "correct_phrase": "شهرهای",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "شهرات",
     "correct_phrase": "شهرهای",
     "count": 1
@@ -28987,11 +29817,6 @@
   {
     "incorrect_phrase": "شهرستانات",
     "correct_phrase": "شهرستان‌ها",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "شهرستانهای",
-    "correct_phrase": "شهرستان‌های",
     "count": 1
   },
   {
@@ -29105,6 +29930,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "شَهر",
+    "correct_phrase": "شهر",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "شُمال",
     "correct_phrase": "شمال",
     "count": 1
@@ -29165,6 +29995,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "شکم پر",
+    "correct_phrase": "شکم‌پر",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "شکمش",
     "correct_phrase": "شکم اش",
     "count": 1
@@ -29210,8 +30045,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "شیخ علی خان",
+    "correct_phrase": "شیخ‌علی‌خان",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "شیرینتر",
     "correct_phrase": "شیرین‌تر",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "شیرینیهای",
+    "correct_phrase": "شیرینی‌های",
     "count": 1
   },
   {
@@ -29662,6 +30507,11 @@
   {
     "incorrect_phrase": "طاق باز",
     "correct_phrase": "طاق‌باز",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "طاقچهِ",
+    "correct_phrase": "طاقچهٔ",
     "count": 1
   },
   {
@@ -30150,6 +31000,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "علم گردانی",
+    "correct_phrase": "علم‌گردانی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "علمیة",
     "correct_phrase": "علمیهٔ",
     "count": 1
@@ -30200,6 +31055,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "علی اف",
+    "correct_phrase": "علی‌اف",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "علی اکبر",
     "correct_phrase": "علی‌اکبر",
     "count": 1
@@ -30237,6 +31097,11 @@
   {
     "incorrect_phrase": "عمده ای",
     "correct_phrase": "عمده‌ای",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "عمدهِ",
+    "correct_phrase": "عمدهٔ",
     "count": 1
   },
   {
@@ -30305,8 +31170,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "عنایت الله",
+    "correct_phrase": "عنایت‌الله",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "عهد و عیال",
     "correct_phrase": "اهل و عیال",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "عهدنامههای",
+    "correct_phrase": "عهدنامه‌های",
     "count": 1
   },
   {
@@ -30332,11 +31207,6 @@
   {
     "incorrect_phrase": "عهدهدار",
     "correct_phrase": "عهده‌دار",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "عهدهِ",
-    "correct_phrase": "عهدهٔ",
     "count": 1
   },
   {
@@ -30407,6 +31277,11 @@
   {
     "incorrect_phrase": "عیانٰ",
     "correct_phrase": "عیان",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "عیلامیها",
+    "correct_phrase": "عیلامی‌ها",
     "count": 1
   },
   {
@@ -30630,8 +31505,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "غیر ایرانی",
+    "correct_phrase": "غیرایرانی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "غیر ایمن",
     "correct_phrase": "غیرایمن",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "غیر تاریخی",
+    "correct_phrase": "غیرتاریخی",
     "count": 1
   },
   {
@@ -30750,6 +31635,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "فاشّیستی",
+    "correct_phrase": "فاشیستی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "فاصله داره",
     "correct_phrase": "فاصله دارد",
     "count": 1
@@ -30840,6 +31730,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "فرامنطقه ای",
+    "correct_phrase": "فرامنطقه‌ای",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "فرانسه‌ست",
     "correct_phrase": "فرانسه است",
     "count": 1
@@ -30925,6 +31820,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "فرستادهِ",
+    "correct_phrase": "فرستادهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "فرصت رو",
     "correct_phrase": "فرصت را",
     "count": 1
@@ -30947,11 +31847,6 @@
   {
     "incorrect_phrase": "فرضهایی",
     "correct_phrase": "فرض‌هایی",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "فرضیهِ",
-    "correct_phrase": "فرضیهٔ",
     "count": 1
   },
   {
@@ -31057,6 +31952,11 @@
   {
     "incorrect_phrase": "فری تاون",
     "correct_phrase": "فری‌تاون",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "فریدون کنار",
+    "correct_phrase": "فریدون‌کنار",
     "count": 1
   },
   {
@@ -31540,6 +32440,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "قرار میگیرند",
+    "correct_phrase": "قرار می‌گیرند",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "قراردادات",
     "correct_phrase": "قراردادها",
     "count": 1
@@ -31605,8 +32510,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "قره داغ",
+    "correct_phrase": "قره‌داغ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "قره نی",
     "correct_phrase": "قره‌نی",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "قزاقها",
+    "correct_phrase": "قزاق‌ها",
     "count": 1
   },
   {
@@ -31727,6 +32642,21 @@
   {
     "incorrect_phrase": "قلعهء",
     "correct_phrase": "قلعهٔ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "قلعهِ",
+    "correct_phrase": "قلعهٔ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "قلهها",
+    "correct_phrase": "قله‌ها",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "قلهِ",
+    "correct_phrase": "قلهٔ",
     "count": 1
   },
   {
@@ -31905,6 +32835,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "لحظهِ",
+    "correct_phrase": "لحظهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "لذا داده‌های",
     "correct_phrase": "داده‌های",
     "count": 1
@@ -31927,6 +32862,11 @@
   {
     "incorrect_phrase": "لس آنجلس",
     "correct_phrase": "لس‌آنجلس",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "لشکر کشی",
+    "correct_phrase": "لشکرکشی",
     "count": 1
   },
   {
@@ -32295,6 +33235,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "مامون",
+    "correct_phrase": "مأمون",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "مانند انحلال ازجمله",
     "correct_phrase": "مانند انحلال، از جمله",
     "count": 1
@@ -32317,6 +33262,11 @@
   {
     "incorrect_phrase": "ماه ها",
     "correct_phrase": "ماه‌ها",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ماهان سر",
+    "correct_phrase": "ماهان‌سر",
     "count": 1
   },
   {
@@ -32630,6 +33580,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "متوسطهِ",
+    "correct_phrase": "متوسطهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "متوسّل",
     "correct_phrase": "متوسل",
     "count": 1
@@ -32810,6 +33765,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "مجموعه نقشه‌هایی",
+    "correct_phrase": "مجموعه‌نقشه‌هایی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "مجموعه ی",
     "correct_phrase": "مجموعهٔ",
     "count": 1
@@ -32961,6 +33921,11 @@
   },
   {
     "incorrect_phrase": "محدودهء",
+    "correct_phrase": "محدودهٔ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "محدودهِ",
     "correct_phrase": "محدودهٔ",
     "count": 1
   },
@@ -33350,6 +34315,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "مرحلهِ",
+    "correct_phrase": "مرحلهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "مرحلهٔ دوماً",
     "correct_phrase": "مرحلهٔ دوم",
     "count": 1
@@ -33372,6 +34342,11 @@
   {
     "incorrect_phrase": "مرخصّ",
     "correct_phrase": "مرخص",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "مردم شناسان",
+    "correct_phrase": "مردم‌شناسان",
     "count": 1
   },
   {
@@ -33587,6 +34562,11 @@
   {
     "incorrect_phrase": "مستقرّ",
     "correct_phrase": "مستقر",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "مستقیل",
+    "correct_phrase": "مستقل",
     "count": 1
   },
   {
@@ -33825,11 +34805,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "مصطفى",
-    "correct_phrase": "مصطفی",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "مصلحت آمیز",
     "correct_phrase": "مصلحت‌آمیز",
     "count": 1
@@ -34037,11 +35012,6 @@
   {
     "incorrect_phrase": "معذب",
     "correct_phrase": "مؤدب",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "معروفترین",
-    "correct_phrase": "معروف‌ترین",
     "count": 1
   },
   {
@@ -34260,6 +35230,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "مقامها",
+    "correct_phrase": "مقام‌ها",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "مقاومتّ",
     "correct_phrase": "مقاومت",
     "count": 1
@@ -34455,6 +35430,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "ملک شاه",
+    "correct_phrase": "ملک‌شاه",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "ملک‌الشعراء",
     "correct_phrase": "ملک‌الشعرای",
     "count": 1
@@ -34467,16 +35447,6 @@
   {
     "incorrect_phrase": "ملی شدن",
     "correct_phrase": "ملی‌شدن",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "ملی گرای",
-    "correct_phrase": "ملی‌گرای",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "ملی گرایی",
-    "correct_phrase": "ملی‌گرایی",
     "count": 1
   },
   {
@@ -34670,6 +35640,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "مناسبتهای",
+    "correct_phrase": "مناسبت‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "مناطق مناسب برای تغذیه مصنوعی اغلب در واحد دشت‌سر و مخروط‌افکنه واقع شده است",
     "correct_phrase": "مناطق مناسب برای تغذیه مصنوعی اغلب در واحد دشت‌سر و مخروط‌افکنه واقع شده‌اند",
     "count": 1
@@ -34760,6 +35735,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "منحصر به فرد",
+    "correct_phrase": "منحصربه‌فرد",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "منحل شد",
     "correct_phrase": "منحل شد.",
     "count": 1
@@ -34830,11 +35810,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "منطقهِ",
-    "correct_phrase": "منطقهٔ",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "منطقه‌ئی",
     "correct_phrase": "منطقه‌ای",
     "count": 1
@@ -34867,11 +35842,6 @@
   {
     "incorrect_phrase": "منظومه",
     "correct_phrase": "منظومهٔ",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "منظومهها",
-    "correct_phrase": "منظومه‌ها",
     "count": 1
   },
   {
@@ -35365,6 +36335,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "مولف",
+    "correct_phrase": "مؤلف",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "مولفه",
     "correct_phrase": "مؤلفه",
     "count": 1
@@ -35410,6 +36385,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "مَدارس",
+    "correct_phrase": "مدارس",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "مَربوط",
     "correct_phrase": "مربوط",
     "count": 1
@@ -35427,6 +36407,11 @@
   {
     "incorrect_phrase": "مَسکونی",
     "correct_phrase": "مسکونی",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "مَسیحیت",
+    "correct_phrase": "مسیحیت",
     "count": 1
   },
   {
@@ -35580,6 +36565,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "مُغایر",
+    "correct_phrase": "مغایر",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "مُقالات",
     "correct_phrase": "مقاله‌ها",
     "count": 1
@@ -35602,6 +36592,11 @@
   {
     "incorrect_phrase": "مُنتقدان",
     "correct_phrase": "منتقدان",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "مُنتقل",
+    "correct_phrase": "منتقل",
     "count": 1
   },
   {
@@ -35900,11 +36895,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "میانهِ",
-    "correct_phrase": "میانهٔ",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "میانگین متوسط",
     "correct_phrase": "میانگین",
     "count": 1
@@ -35937,6 +36927,11 @@
   {
     "incorrect_phrase": "میبینیم",
     "correct_phrase": "می‌بینیم",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "میتاختند",
+    "correct_phrase": "می‌تاختند",
     "count": 1
   },
   {
@@ -36005,6 +37000,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "میخواند",
+    "correct_phrase": "می‌خواند",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "میخواهد",
     "correct_phrase": "می‌خواهد",
     "count": 1
@@ -36037,6 +37037,11 @@
   {
     "incorrect_phrase": "میدانستیم",
     "correct_phrase": "می‌دانستیم",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "میدانهای",
+    "correct_phrase": "میدان‌های",
     "count": 1
   },
   {
@@ -36110,8 +37115,8 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "میرفتند",
-    "correct_phrase": "می‌رفتند",
+    "incorrect_phrase": "میرفته‌اند",
+    "correct_phrase": "می‌رفته‌اند",
     "count": 1
   },
   {
@@ -36325,6 +37330,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "مینشینند",
+    "correct_phrase": "می‌نشینند",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "مینمود",
     "correct_phrase": "می‌نمود",
     "count": 1
@@ -36452,6 +37462,11 @@
   {
     "incorrect_phrase": "میگذارد",
     "correct_phrase": "می‌گذارد",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "میگذارند",
+    "correct_phrase": "می‌گذارند",
     "count": 1
   },
   {
@@ -36766,6 +37781,11 @@
   },
   {
     "incorrect_phrase": "ناحیه",
+    "correct_phrase": "ناحیهٔ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ناحیهِ",
     "correct_phrase": "ناحیهٔ",
     "count": 1
   },
@@ -37185,6 +38205,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "نخل گردانی",
+    "correct_phrase": "نخل‌گردانی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "نخواهیم پرداخت شاهد",
     "correct_phrase": "نخواهیم پرداخت، شاهد",
     "count": 1
@@ -37335,11 +38360,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "نسل کشی",
-    "correct_phrase": "نسل‌کشی",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "نسلهای",
     "correct_phrase": "نسل‌های",
     "count": 1
@@ -37392,6 +38412,11 @@
   {
     "incorrect_phrase": "نشریه های",
     "correct_phrase": "نشریه‌های",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "نشریهِ",
+    "correct_phrase": "نشریهٔ",
     "count": 1
   },
   {
@@ -37500,6 +38525,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "نظریات",
+    "correct_phrase": "نظریه‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "نظریةٔ",
     "correct_phrase": "نظریهٔ",
     "count": 1
@@ -37580,6 +38610,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "نغمههای",
+    "correct_phrase": "نغمه‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "نفخ",
     "correct_phrase": "نفع",
     "count": 1
@@ -37632,6 +38667,11 @@
   {
     "incorrect_phrase": "نقشهای",
     "correct_phrase": "نقشه‌ای",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "نقشهها به ترکیه",
+    "correct_phrase": "نقشه‌ها به ترکیه",
     "count": 1
   },
   {
@@ -37716,6 +38756,11 @@
   },
   {
     "incorrect_phrase": "نمایندة",
+    "correct_phrase": "نمایندهٔ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "نمایندهِ",
     "correct_phrase": "نمایندهٔ",
     "count": 1
   },
@@ -38035,6 +39080,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "نه‌گانهِ",
+    "correct_phrase": "نه‌گانهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "نو آوری",
     "correct_phrase": "نوآوری",
     "count": 1
@@ -38235,6 +39285,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "نویسهِ",
+    "correct_phrase": "نویسهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "نَزدیکی",
     "correct_phrase": "نزدیکی",
     "count": 1
@@ -38275,6 +39330,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "نِظامی",
+    "correct_phrase": "نظامی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "نِظرات",
     "correct_phrase": "دیدگاه‌های",
     "count": 1
@@ -38287,6 +39347,11 @@
   {
     "incorrect_phrase": "نپاید",
     "correct_phrase": "نپایید",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "نژادباورانهِ",
+    "correct_phrase": "نژادباورانهٔ",
     "count": 1
   },
   {
@@ -38730,6 +39795,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "هفت سین",
+    "correct_phrase": "هفت‌سین",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "هفتدهم",
     "correct_phrase": "هفدهم",
     "count": 1
@@ -38782,6 +39852,11 @@
   {
     "incorrect_phrase": "هلقه",
     "correct_phrase": "حلقه",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "هم    چنین",
+    "correct_phrase": "همچنین",
     "count": 1
   },
   {
@@ -38850,6 +39925,16 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "هم پیمان",
+    "correct_phrase": "هم‌پیمان",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "هم پیمانی",
+    "correct_phrase": "هم‌پیمانی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "هم چنان",
     "correct_phrase": "هم‌چنان",
     "count": 1
@@ -38857,6 +39942,11 @@
   {
     "incorrect_phrase": "هم گام",
     "correct_phrase": "هم‌گام",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "هم گرایی",
+    "correct_phrase": "همگرایی",
     "count": 1
   },
   {
@@ -38935,6 +40025,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "همسان سازانه",
+    "correct_phrase": "همسان‌سازانه",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "همسایه ی",
     "correct_phrase": "همسایهٔ",
     "count": 1
@@ -39007,11 +40102,6 @@
   {
     "incorrect_phrase": "همه روزه",
     "correct_phrase": "همه‌روزه",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "همه ساله",
-    "correct_phrase": "همه‌ساله",
     "count": 1
   },
   {
@@ -39205,6 +40295,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "هوادارن",
+    "correct_phrase": "هواداران",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "هوالی",
     "correct_phrase": "حوالی",
     "count": 1
@@ -39355,6 +40450,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "واسطهِ",
+    "correct_phrase": "واسطهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "واشنگتن",
     "correct_phrase": "واشینگتن",
     "count": 1
@@ -39412,11 +40512,6 @@
   {
     "incorrect_phrase": "واقی",
     "correct_phrase": "واقعی",
-    "count": 1
-  },
-  {
-    "incorrect_phrase": "وام واژه‌های",
-    "correct_phrase": "وام‌واژه‌های",
     "count": 1
   },
   {
@@ -39546,6 +40641,11 @@
   },
   {
     "incorrect_phrase": "ورزشات",
+    "correct_phrase": "ورزش‌ها",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ورزشها",
     "correct_phrase": "ورزش‌ها",
     "count": 1
   },
@@ -39735,6 +40835,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "وِزارت",
+    "correct_phrase": "وزارت",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "وی آن را ترکیب چهار مهارت اساسی دانست. وی سواد مالی را توانایی خواندن اعداد تعریف کرد. وی استراتژی سرمایه‌گذاری را دانش کسب پول از طریق پول معرفی نمود. وی شناخت بازار را درک عرضه و تقاضا توصیف کرد. وی آگاهی از قانون را",
     "correct_phrase": "و آن را ترکیب چهار مهارت اساسی دانست: سواد مالی به‌عنوان توانایی خواندن اعداد، استراتژی سرمایه‌گذاری به‌عنوان دانش کسب پول از طریق پول، شناخت بازار به‌عنوان درک عرضه و تقاضا، و آگاهی از قانون به‌عنوان",
     "count": 1
@@ -39910,12 +41015,22 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "ویراستهای",
+    "correct_phrase": "ویراست‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "ویروسها",
     "correct_phrase": "ویروس‌ها",
     "count": 1
   },
   {
     "incorrect_phrase": "ویژهء",
+    "correct_phrase": "ویژهٔ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "ویژهِ",
     "correct_phrase": "ویژهٔ",
     "count": 1
   },
@@ -40015,6 +41130,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "پارکهای",
+    "correct_phrase": "پارک‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "پاسخ دهنده",
     "correct_phrase": "پاسخ‌دهنده",
     "count": 1
@@ -40060,8 +41180,18 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "پان ترکیستها",
+    "correct_phrase": "پان‌ترکیست‌ها",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "پانزدهُم",
     "correct_phrase": "پانزدهم",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "پان‌ترکیستها",
+    "correct_phrase": "پان‌ترکیست‌ها",
     "count": 1
   },
   {
@@ -40220,6 +41350,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "پراکنده سازی",
+    "correct_phrase": "پراکنده‌سازی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "پراکندهِ",
     "correct_phrase": "پراکندهٔ",
     "count": 1
@@ -40227,6 +41362,11 @@
   {
     "incorrect_phrase": "پرتابِ",
     "correct_phrase": "پرتاب",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "پرتاب‌شدهِ",
+    "correct_phrase": "پرتاب‌شدهٔ",
     "count": 1
   },
   {
@@ -41045,6 +42185,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "چرم سازی",
+    "correct_phrase": "چرم‌سازی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "چشم انداز",
     "correct_phrase": "چشم‌انداز",
     "count": 1
@@ -41080,6 +42225,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "چلیک مارکا",
+    "correct_phrase": "چلیک‌مارکا",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "چنان که",
     "correct_phrase": "چنان‌که",
     "count": 1
@@ -41100,6 +42250,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "چند زبانی",
+    "correct_phrase": "چندزبانی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "چند ساله",
     "correct_phrase": "چندساله",
     "count": 1
@@ -41112,6 +42267,11 @@
   {
     "incorrect_phrase": "چند ضلعی",
     "correct_phrase": "چندضلعی",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "چند فرهنگی",
+    "correct_phrase": "چندفرهنگی",
     "count": 1
   },
   {
@@ -41202,6 +42362,11 @@
   {
     "incorrect_phrase": "چوب بری",
     "correct_phrase": "چوب‌بری",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "چوب دستی",
+    "correct_phrase": "چوب‌دستی",
     "count": 1
   },
   {
@@ -41565,11 +42730,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "کانونهای",
-    "correct_phrase": "کانون‌های",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "کانیون ،غار",
     "correct_phrase": "کانیون، غار",
     "count": 1
@@ -41625,13 +42785,13 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "کتّاب",
-    "correct_phrase": "کتاب",
+    "incorrect_phrase": "کته آملی",
+    "correct_phrase": "کته‌آملی",
     "count": 1
   },
   {
-    "incorrect_phrase": "کرانههای",
-    "correct_phrase": "کرانه‌های",
+    "incorrect_phrase": "کتّاب",
+    "correct_phrase": "کتاب",
     "count": 1
   },
   {
@@ -41750,6 +42910,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "کشتی گیران",
+    "correct_phrase": "کشتی‌گیران",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "کشنده ترین",
     "correct_phrase": "کشنده‌ترین",
     "count": 1
@@ -41825,6 +42990,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "کم آبی",
+    "correct_phrase": "کم‌آبی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "کم ارزش ترین",
     "correct_phrase": "کم‌ارزش‌ترین",
     "count": 1
@@ -41842,6 +43012,11 @@
   {
     "incorrect_phrase": "کم نظیر",
     "correct_phrase": "کم‌نظیر",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "کم کلا",
+    "correct_phrase": "کم‌کلا",
     "count": 1
   },
   {
@@ -42025,11 +43200,6 @@
     "count": 1
   },
   {
-    "incorrect_phrase": "کهنترین",
-    "correct_phrase": "کهن‌ترین",
-    "count": 1
-  },
-  {
     "incorrect_phrase": "کهولط",
     "correct_phrase": "کهولت",
     "count": 1
@@ -42070,6 +43240,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "کوله کش",
+    "correct_phrase": "کوله‌کش",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "کومونیسم",
     "correct_phrase": "کمونیسم",
     "count": 1
@@ -42100,6 +43275,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "کوههای",
+    "correct_phrase": "کوه‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "کوه‌کمره‌ئی",
     "correct_phrase": "کوه‌کمره‌ای",
     "count": 1
@@ -42107,6 +43287,11 @@
   {
     "incorrect_phrase": "کوپنیزم",
     "correct_phrase": "کوپنیسم",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "کوچهای",
+    "correct_phrase": "کوچ‌های",
     "count": 1
   },
   {
@@ -42127,6 +43312,11 @@
   {
     "incorrect_phrase": "کوچک تری",
     "correct_phrase": "کوچک‌تری",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "کوچک خان",
+    "correct_phrase": "کوچک‌خان",
     "count": 1
   },
   {
@@ -42202,6 +43392,11 @@
   {
     "incorrect_phrase": "کِشش",
     "correct_phrase": "کشش",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "کِشور",
+    "correct_phrase": "کشور",
     "count": 1
   },
   {
@@ -42325,6 +43520,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "گرایشهای",
+    "correct_phrase": "گرایش‌های",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "گردآورد",
     "correct_phrase": "گرد آورد",
     "count": 1
@@ -42385,6 +43585,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "گرم رود",
+    "correct_phrase": "گرم‌رود",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "گره‌های بعد از این نقطه در پروانه و شعله، کلاً با یکدیگر تعویض می‌شود.",
     "correct_phrase": "گره‌های بعد از این نقطه در پروانه و شعله، به‌طور کامل با یکدیگر تعویض می‌شوند.",
     "count": 1
@@ -42427,6 +43632,11 @@
   {
     "incorrect_phrase": "گروهها",
     "correct_phrase": "گروه‌ها",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "گروههایی",
+    "correct_phrase": "گروه‌هایی",
     "count": 1
   },
   {
@@ -42515,6 +43725,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "گسترهِ",
+    "correct_phrase": "گسترهٔ",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "گسلهای",
     "correct_phrase": "گسل‌های",
     "count": 1
@@ -42532,6 +43747,11 @@
   {
     "incorrect_phrase": "گفت باید",
     "correct_phrase": "گفت: باید",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "گفت و گو",
+    "correct_phrase": "گفت‌وگو",
     "count": 1
   },
   {
@@ -42582,6 +43802,11 @@
   {
     "incorrect_phrase": "گناه آلود",
     "correct_phrase": "گناه‌آلود",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "گنج طلا",
+    "correct_phrase": "گنج‌طلا",
     "count": 1
   },
   {
@@ -42652,6 +43877,21 @@
   {
     "incorrect_phrase": "گووفنگ",
     "correct_phrase": "گوئوفنگ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "گوک آلپ",
+    "correct_phrase": "گوک‌آلپ",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "گوک ترک",
+    "correct_phrase": "گوک‌ترک",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "گوک ترکها",
+    "correct_phrase": "گوک‌ترک‌ها",
     "count": 1
   },
   {
@@ -42840,6 +44080,11 @@
     "count": 1
   },
   {
+    "incorrect_phrase": "یورشهایی",
+    "correct_phrase": "یورش‌هایی",
+    "count": 1
+  },
+  {
     "incorrect_phrase": "یورِش",
     "correct_phrase": "یورش",
     "count": 1
@@ -42847,6 +44092,16 @@
   {
     "incorrect_phrase": "یوسف زمانی",
     "correct_phrase": "یوسف‌زمانی",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "یونانی تبار",
+    "correct_phrase": "یونانی‌تبار",
+    "count": 1
+  },
+  {
+    "incorrect_phrase": "یونانی تباران",
+    "correct_phrase": "یونانی‌تباران",
     "count": 1
   },
   {
