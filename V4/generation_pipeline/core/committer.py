@@ -18,10 +18,14 @@ from generation_pipeline.core.config import (
     BACKUPS_DIR,
     CANONICAL_SUBCATEGORIES,
     CLEAN_MODE,
+    COMMON_MISSPELLINGS_EXCEPTIONS_PATH,
     DATASET_SUMMARY_PATH,
     FINAL_DATASET_PATH,
+    FOCUS_SUBCATEGORY_WEIGHTS,
     FORBIDDEN_FALSE_POSITIVES_PATH,
+    HOMOPHONES_MAP_PATH,
     PAIR_REPETITION_CAP,
+    PERSIAN_LEXICON_PATH,
     PHRASE_COUNTS_PATH,
     PIPELINE_STATE_PATH,
     POOL_STATUS_CONSUMED,
@@ -32,9 +36,15 @@ from generation_pipeline.core.config import (
 from generation_pipeline.core.state import load_or_init_pipeline_state
 from generation_pipeline.core.summary import generate_dataset_summary
 from generation_pipeline.core.staging_engine import (
+    _focused_gate_failures,
     load_forbidden_false_positives,
     load_phrase_counts,
     validate_phase2_record,
+)
+from scripts.candidate_generator import (
+    load_homophones,
+    load_lexicon,
+    load_spelling_exceptions,
 )
 
 
@@ -147,6 +157,102 @@ def generate_batch_diff(
     for sub in sorted(CANONICAL_SUBCATEGORIES):
         lines.append(f"| {sub} | {sub_counts.get(sub, 0)} |")
     lines.append("")
+
+    # Focused mode sections (prd5.1)
+    focus_list = list(batch_meta.get("focus_subcategories") or meta_data.get("focus_subcategories") or [])
+    if focus_list:
+        priorities_path = staging_dir / f"{batch_id}_priorities.json"
+        priorities_data = (
+            json.loads(priorities_path.read_text(encoding="utf-8")) if priorities_path.exists() else {}
+        )
+        weight_targets = priorities_data.get("subcategory_weight_targets") or {
+            sub: FOCUS_SUBCATEGORY_WEIGHTS.get(sub, 0.0) for sub in focus_list
+        }
+        target_tier_by_sid = {
+            item.get("sentence_id"): item.get("target_tier")
+            for item in batch_input
+            if isinstance(item.get("sentence_id"), str)
+        }
+        tier_sentence_counts: Counter[str] = Counter()
+        for item in batch_input:
+            tt = item.get("target_tier")
+            if tt in {"common_80", "rare_20"}:
+                tier_sentence_counts[tt] += 1
+        tier_sent_total = sum(tier_sentence_counts.values()) or 1
+        common_pct = tier_sentence_counts.get("common_80", 0) / tier_sent_total * 100.0
+        rare_pct = tier_sentence_counts.get("rare_20", 0) / tier_sent_total * 100.0
+
+        error_tier_counts: Counter[str] = Counter()
+        error_source_counts: Counter[str] = Counter()
+        rare_errors: list[tuple[str, dict[str, Any]]] = []
+        override_errors: list[tuple[str, dict[str, Any]]] = []
+        for sid, entry in meta_data.get("sentence_records", {}).items():
+            rec = entry.get("record", {})
+            emeta = entry.get("error_meta") or []
+            for idx, err in enumerate(rec.get("errors", [])):
+                em = emeta[idx] if idx < len(emeta) and isinstance(emeta[idx], dict) else {}
+                tier = em.get("tier") or target_tier_by_sid.get(sid, "common_80")
+                source = em.get("source", "candidate")
+                error_tier_counts[tier] += 1
+                error_source_counts[source] += 1
+                if tier == "rare_20":
+                    rare_errors.append((sid, err))
+                if source == "agent_override":
+                    override_errors.append((sid, err))
+        focus_err_total = sum(error_tier_counts.values()) or 1
+        cand_n = error_source_counts.get("candidate", 0)
+        override_n = error_source_counts.get("agent_override", 0)
+        lexicon_warnings = meta_data.get("lexicon_warnings", [])
+
+        focus_lines = [
+            "## Focused Mode — 3 Target Subcategories",
+            f"- **Focus Subcategories:** {', '.join(f'`{s}`' for s in focus_list)}",
+            "- **Weighted Targets:** " + ", ".join(
+                f"`{sub}` {float(weight_targets.get(sub, 0.0)) * 100:.1f}%" for sub in focus_list
+            ),
+            "- **Measured Shares:** "
+            + (", ".join(
+                f"`{sub}` {sub_counts.get(sub, 0)} ({(sub_counts.get(sub, 0) / total_errors * 100.0) if total_errors else 0.0:.1f}%)"
+                for sub in focus_list
+            )),
+            f"- **Tier Ratio (Sentences):** `common_80` {tier_sentence_counts.get('common_80', 0)} ({common_pct:.1f}%), "
+            f"`rare_20` {tier_sentence_counts.get('rare_20', 0)} ({rare_pct:.1f}%) — target 80/20 ± 2%",
+            f"- **Error Tier Mix:** `common_80` {error_tier_counts.get('common_80', 0)}, "
+            f"`rare_20` {error_tier_counts.get('rare_20', 0)}",
+            f"- **Candidate vs Agent Override Share:** `candidate` {cand_n} ({cand_n / focus_err_total * 100.0:.1f}%), "
+            f"`agent_override` {override_n} ({override_n / focus_err_total * 100.0:.1f}%)",
+            "",
+            f"## Rare-20 Errors ({len(rare_errors)})",
+            "",
+        ]
+        if not rare_errors:
+            focus_lines.append("_(None)_")
+        else:
+            for sid, err in rare_errors:
+                focus_lines.append(
+                    f"- `{sid}` [`{err.get('error_subcategory', '')}`] "
+                    f"`{err.get('incorrect_phrase', '')}` -> `{err.get('correct_phrase', '')}`: {err.get('explanation', '')}"
+                )
+        focus_lines.extend(["", f"## Agent Override Errors ({len(override_errors)})", ""])
+        if not override_errors:
+            focus_lines.append("_(None)_")
+        else:
+            for sid, err in override_errors:
+                focus_lines.append(
+                    f"- `{sid}` [`{err.get('error_subcategory', '')}`] "
+                    f"`{err.get('incorrect_phrase', '')}` -> `{err.get('correct_phrase', '')}`: {err.get('explanation', '')}"
+                )
+        focus_lines.extend(["", f"## LEXICON_WARNING ({len(lexicon_warnings)})", ""])
+        if not lexicon_warnings:
+            focus_lines.append("_(None)_")
+        else:
+            for w in lexicon_warnings:
+                focus_lines.append(
+                    f"- `{w.get('sentence_id', '')}`: `{w.get('incorrect_phrase', '')}` -> "
+                    f"`{w.get('correct_phrase', '')}` [`{w.get('error_subcategory', '')}`] — {w.get('warning', 'LEXICON_WARNING')}"
+                )
+        focus_lines.append("")
+        lines.extend(focus_lines)
 
     # Dedicated section highlighting edge_case (~20%) errors for fast human review
     edge_items: list[tuple[str, dict[str, Any]]] = []
@@ -283,6 +389,9 @@ def commit_generation_batch(
     backups_dir: Path = BACKUPS_DIR,
     cap: int = PAIR_REPETITION_CAP,
     summary_path: Path | None = None,
+    lexicon_path: Path = PERSIAN_LEXICON_PATH,
+    homophones_path: Path = HOMOPHONES_MAP_PATH,
+    exceptions_path: Path = COMMON_MISSPELLINGS_EXCEPTIONS_PATH,
 ) -> dict[str, Any]:
     """Commit approved Staging/batch_YYY_staging.json after full re-validation and backups."""
     if not user_approved:
@@ -310,6 +419,18 @@ def commit_generation_batch(
     valid_correct_texts = {item["correct_text"]: item["sentence_id"] for item in batch_input}
     disallowed_fp, forbidden_subs = load_forbidden_false_positives(fp_path)
     committed_pairs, _ = load_phrase_counts(counts_path)
+    focus_list = list(batch_meta.get("focus_subcategories") or [])
+    focus_mode = bool(focus_list)
+    if focus_mode:
+        lexicon = load_lexicon(Path(lexicon_path))
+        homophone_words = set(load_homophones(Path(homophones_path))["all_words"])
+        exception_incs = {
+            e["incorrect_phrase"] for e in load_spelling_exceptions(Path(exceptions_path))
+        }
+    else:
+        lexicon = frozenset()
+        homophone_words = set()
+        exception_incs = set()
     current_records = load_dataset_safe(dataset_path) if dataset_path.exists() else []
     existing_correct_keys = {
         normalize_key(rec["correct_text"])
@@ -360,6 +481,19 @@ def commit_generation_batch(
         if rec_failures or clean_rec is None:
             failures.extend(f"{rec_label} ({msg})" for msg in rec_failures)
             continue
+
+        if focus_mode:
+            gate_failures, _gate_warnings = _focused_gate_failures(
+                clean_rec,
+                sentence_id=sid,
+                focus_list=focus_list,
+                lexicon=lexicon,
+                homophone_words=homophone_words,
+                exception_incs=exception_incs,
+            )
+            if gate_failures:
+                failures.extend(f"{rec_label} ({msg})" for msg in gate_failures)
+                continue
 
         for err in clean_rec["errors"]:
             pair = (err["incorrect_phrase"], err["correct_phrase"])
@@ -508,6 +642,7 @@ def get_pipeline_status(state_path: Path = PIPELINE_STATE_PATH) -> dict[str, Any
             "staged_count": meta.get("staged_count", 0),
             "deferred_count": meta.get("deferred_count", 0),
             "committed_count": meta.get("committed_count", 0),
+            "focus_subcategories": meta.get("focus_subcategories", []),
         }
         for bid, meta in state.get("batches", {}).items()
     }

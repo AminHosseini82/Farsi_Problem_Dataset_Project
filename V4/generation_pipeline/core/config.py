@@ -39,6 +39,26 @@ ACADEMIC_STYLE_GUIDE_PATH = AI_MEMORY_DIR / "academic_style_guide.md"
 FORBIDDEN_FALSE_POSITIVES_PATH = AI_MEMORY_DIR / "forbidden_false_positives.json"
 DEFERRED_ARCHIVE_PATH = STAGING_DIR / "deferred_for_other_categories.json"
 
+HOMOPHONES_MAP_PATH = AI_MEMORY_DIR / "homophones_map.json"
+PERSIAN_LEXICON_PATH = AI_MEMORY_DIR / "persian_lexicon.txt"
+COMMON_MISSPELLINGS_EXCEPTIONS_PATH = AI_MEMORY_DIR / "common_misspellings_exceptions.json"
+
+# Focused mode (prd5.1) — exact three target labels in canonical order
+FOCUS_SUBCATEGORIES = (
+    "کاربرد واژهٔ هم‌آوا یا متشابه با معنای نادرست",
+    "غلط املایی متداول",
+    "مغایرت با رسم‌الخط معیار",
+)
+FOCUS_SUBCATEGORY_WEIGHTS = {
+    FOCUS_SUBCATEGORIES[0]: 0.40,
+    FOCUS_SUBCATEGORIES[1]: 0.30,
+    FOCUS_SUBCATEGORIES[2]: 0.30,
+}
+TARGET_TIERS = ("common_80", "rare_20")
+FOCUSED_MAX_ERRORS = 4
+FOCUSED_MAX_ERRORS_WITH_HOMOPHONE = 2
+FOCUSED_RATIO_TOLERANCE = 0.02
+
 DEFAULT_POOL_SIZE = 500
 DEFAULT_BATCH_SIZE = 200
 DEFAULT_MICROBATCH_SIZE = 15
@@ -96,6 +116,15 @@ __all__ = [
     "DEFAULT_POOL_SIZE",
     "DEFAULT_REVIEW_SAMPLE_SIZE",
     "DEFERRED_ARCHIVE_PATH",
+    "FOCUS_SUBCATEGORIES",
+    "FOCUS_SUBCATEGORY_WEIGHTS",
+    "FOCUSED_MAX_ERRORS",
+    "FOCUSED_MAX_ERRORS_WITH_HOMOPHONE",
+    "FOCUSED_RATIO_TOLERANCE",
+    "HOMOPHONES_MAP_PATH",
+    "PERSIAN_LEXICON_PATH",
+    "COMMON_MISSPELLINGS_EXCEPTIONS_PATH",
+    "TARGET_TIERS",
     "ERROR_STYLES",
     "EXPECTED_LANGUAGE",
     "FINAL_DATASET_PATH",

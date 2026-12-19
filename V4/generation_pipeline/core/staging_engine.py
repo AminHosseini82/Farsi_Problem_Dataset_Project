@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import random
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,21 +25,38 @@ from generation_pipeline.core.config import (
     CLEAN_GEMINI_SOURCE_DIR,
     CLEAN_MODE,
     CLEANED_POOL_DIR,
+    COMMON_MISSPELLINGS_EXCEPTIONS_PATH,
     DEFAULT_BATCH_SIZE,
     DEFAULT_MICROBATCH_SIZE,
     DEFERRED_ARCHIVE_PATH,
     ERROR_STYLES,
     EXPECTED_LANGUAGE,
     FINAL_DATASET_PATH,
+    FOCUSED_MAX_ERRORS_WITH_HOMOPHONE,
+    FOCUS_SUBCATEGORIES,
+    FOCUS_SUBCATEGORY_WEIGHTS,
     FORBIDDEN_FALSE_POSITIVES_PATH,
     GEN_DECISIONS,
+    HOMOPHONES_MAP_PATH,
     PAIR_REPETITION_CAP,
+    PERSIAN_LEXICON_PATH,
     PHRASE_COUNTS_PATH,
     PIPELINE_STATE_PATH,
     POOL_STATUS_LOCKED_CLEAN,
     REQUIRED_ERROR_KEYS,
     REQUIRED_RECORD_KEYS,
     STAGING_DIR,
+    TARGET_TIERS,
+)
+from scripts.candidate_generator import (
+    SUB_HOMOPHONE,
+    SUB_ORTHOGRAPHY,
+    SUB_SPELLING,
+    generate_candidates_for_sentence,
+    load_homophones,
+    load_lexicon,
+    load_spelling_exceptions,
+    orthography_skeletons_match,
 )
 from generation_pipeline.core.state import load_or_init_pipeline_state
 
@@ -162,19 +181,94 @@ def _active_uncommitted_batches(state: dict[str, Any]) -> list[str]:
     ]
 
 
+def _assign_focus_tiers(
+    items: list[dict[str, Any]],
+    batch_id: str,
+    ratio_common: float,
+) -> list[str]:
+    """Deterministically assign common_80/rare_20 per sentence near 80/20 and 12/3 per 15-sentence block."""
+    n = len(items)
+    tiers = ["common_80"] * n
+    if n == 0:
+        return tiers
+    seed = int(hashlib.sha256(f"{batch_id}:focus-tiers".encode("utf-8")).hexdigest()[:16], 16)
+    rng = random.Random(seed)
+    block = 15
+    rare_ratio = max(0.0, min(1.0, 1.0 - ratio_common))
+    for start in range(0, n, block):
+        block_len = min(block, n - start)
+        rare_n = int(round(rare_ratio * block_len))
+        idxs = list(range(block_len))
+        rng.shuffle(idxs)
+        for pos in sorted(idxs[:rare_n]):
+            tiers[start + pos] = "rare_20"
+    for item, tier in zip(items, tiers):
+        item["target_tier"] = tier
+    return tiers
+
+
+def _tier_capability(
+    text: str,
+    tier: str,
+    focus_list: list[str],
+    lexicon: Any,
+    homophones: Any,
+    exceptions: Any,
+) -> bool:
+    res = generate_candidates_for_sentence(
+        text,
+        tier,
+        focus_list,
+        {},
+        {},
+        max_candidates=3,
+        lexicon=lexicon,
+        homophones=homophones,
+        exceptions=exceptions,
+    )
+    return bool(res["candidates"])
+
+
 def prepare_generation_batch(
     pool_id: str | None = None,
     *,
     batch_size: int = DEFAULT_BATCH_SIZE,
+    focus_subcategories: list[str] | None = None,
+    ratio_common: float = 0.80,
     source_dir: Path = CLEAN_GEMINI_SOURCE_DIR,
     cleaned_pool_dir: Path = CLEANED_POOL_DIR,
     staging_dir: Path = STAGING_DIR,
     dataset_path: Path = FINAL_DATASET_PATH,
     state_path: Path = PIPELINE_STATE_PATH,
+    lexicon_path: Path = PERSIAN_LEXICON_PATH,
+    homophones_path: Path = HOMOPHONES_MAP_PATH,
+    exceptions_path: Path = COMMON_MISSPELLINGS_EXCEPTIONS_PATH,
 ) -> dict[str, Any]:
     """Prepare a generation batch from Clean_Gemini_Sentenses (default) or a legacy LOCKED_CLEAN pool."""
     if batch_size <= 0:
         raise ValueError(f"batch_size must be positive, got {batch_size}")
+
+    focus_mode = focus_subcategories is not None
+    focus_list: list[str] = []
+    if focus_mode:
+        if not isinstance(focus_subcategories, (list, tuple)) or len(focus_subcategories) != len(FOCUS_SUBCATEGORIES):
+            raise ValueError(
+                f"FOCUS_INVALID_SUBCATEGORIES: focus_subcategories must be the exact 3 labels {list(FOCUS_SUBCATEGORIES)}"
+            )
+        if set(focus_subcategories) != set(FOCUS_SUBCATEGORIES):
+            raise ValueError(
+                f"FOCUS_INVALID_SUBCATEGORIES: focus_subcategories must be the exact 3 labels {list(FOCUS_SUBCATEGORIES)}"
+            )
+        focus_list = list(FOCUS_SUBCATEGORIES)
+        # Fail fast with exact missing path before any token spend or file write
+        for ref in (lexicon_path, homophones_path):
+            if not Path(ref).exists():
+                raise FileNotFoundError(
+                    f"Reference file not found: {Path(ref)} (focused mode requires persian_lexicon.txt and homophones_map.json)"
+                )
+        load_lexicon(Path(lexicon_path))
+        load_homophones(Path(homophones_path))
+        load_spelling_exceptions(Path(exceptions_path))
 
     state = load_or_init_pipeline_state(state_path)
     batch_num = int(state.get("next_batch_number", 1))
@@ -270,6 +364,48 @@ def prepare_generation_batch(
         remaining_after = max(0, len(available) - len(batch_input))
         source_stats = {}
 
+    tier_swaps: list[dict[str, Any]] = []
+    tier_counts: dict[str, int] = {}
+    if focus_mode:
+        _assign_focus_tiers(batch_input, batch_id, ratio_common)
+        lexicon = load_lexicon(Path(lexicon_path))
+        homophones = load_homophones(Path(homophones_path))
+        exceptions = load_spelling_exceptions(Path(exceptions_path))
+        cap_cache: dict[tuple[str, str], bool] = {}
+
+        def _capable(text: str, tier: str) -> bool:
+            key = (text, tier)
+            if key not in cap_cache:
+                cap_cache[key] = _tier_capability(
+                    text, tier, focus_list, lexicon, homophones, exceptions
+                )
+            return cap_cache[key]
+
+        # Deterministic tier swap: a rare_20 sentence without rare capability swaps with a common sentence that has it
+        for idx, item in enumerate(batch_input):
+            if item.get("target_tier") != "rare_20":
+                continue
+            if _capable(item["correct_text"], "rare_20"):
+                continue
+            for j in range(idx + 1, len(batch_input)):
+                other = batch_input[j]
+                if other.get("target_tier") != "common_80":
+                    continue
+                if _capable(other["correct_text"], "rare_20"):
+                    item["target_tier"], other["target_tier"] = "common_80", "rare_20"
+                    tier_swaps.append(
+                        {
+                            "from_sentence_id": item["sentence_id"],
+                            "to_sentence_id": other["sentence_id"],
+                            "reason": "rare_capability_swap",
+                        }
+                    )
+                    break
+        tier_counts = {
+            "common_80": sum(1 for it in batch_input if it.get("target_tier") == "common_80"),
+            "rare_20": sum(1 for it in batch_input if it.get("target_tier") == "rare_20"),
+        }
+
     priorities = {
         "batch_id": batch_id,
         "pool_id": pool_id,
@@ -277,6 +413,19 @@ def prepare_generation_batch(
         "computed_at": datetime.now(timezone.utc).isoformat(),
         **_compute_subcategory_priorities(dataset_path),
     }
+    if focus_mode:
+        priorities.update(
+            {
+                "focus_mode": True,
+                "focus_subcategories": focus_list,
+                "subcategory_weight_targets": {
+                    sub: FOCUS_SUBCATEGORY_WEIGHTS[sub] for sub in focus_list
+                },
+                "tier_ratio_common": ratio_common,
+                "tier_counts": tier_counts,
+                "tier_swaps": tier_swaps,
+            }
+        )
 
     staging_dir.mkdir(parents=True, exist_ok=True)
     atomic_write_json(input_path, batch_input, indent=2, trailing_newline=True)
@@ -290,6 +439,10 @@ def prepare_generation_batch(
             "batch_id": batch_id,
             "pool_id": pool_id,
             "source_mode": source_mode,
+            "focus_mode": focus_mode,
+            "focus_subcategories": focus_list,
+            "ratio_common": ratio_common if focus_mode else None,
+            "lexicon_warnings": [],
             "sentence_records": {},
             "deferred_records": {},
             "flagged_records": {},
@@ -312,6 +465,9 @@ def prepare_generation_batch(
         "backfilled_count": 0,
         "allocated_sentence_ids": [item["sentence_id"] for item in batch_input],
         "allocated_text_hashes": [item["text_hash"] for item in batch_input if item.get("text_hash")],
+        "focus_mode": focus_mode,
+        "focus_subcategories": focus_list,
+        "ratio_common": ratio_common if focus_mode else None,
         "input_path": str(input_path),
         "priorities_path": str(priorities_path),
         "pending_counts_path": str(pending_path),
@@ -328,6 +484,10 @@ def prepare_generation_batch(
         "pool_id": pool_id,
         "source_mode": source_mode,
         "status": "prepared",
+        "focus_mode": focus_mode,
+        "focus_subcategories": focus_list,
+        "tier_counts": tier_counts,
+        "tier_swaps": tier_swaps,
         "sliced_count": len(batch_input),
         "remaining_clean_after_batch": remaining_after,
         "input_path": str(input_path),
@@ -342,10 +502,19 @@ def get_next_microbatch(
     batch_id: str,
     *,
     size: int = DEFAULT_MICROBATCH_SIZE,
+    microbatch_size: int | None = None,
+    include_candidates: bool = True,
     staging_dir: Path = STAGING_DIR,
     state_path: Path = PIPELINE_STATE_PATH,
+    counts_path: Path = PHRASE_COUNTS_PATH,
+    fp_path: Path = FORBIDDEN_FALSE_POSITIVES_PATH,
+    lexicon_path: Path = PERSIAN_LEXICON_PATH,
+    homophones_path: Path = HOMOPHONES_MAP_PATH,
+    exceptions_path: Path = COMMON_MISSPELLINGS_EXCEPTIONS_PATH,
 ) -> dict[str, Any]:
-    """Return only the next `size` unprocessed sentences for low-token error injection and resume."""
+    """Return the next unprocessed sentences; focused batches add prefiltered candidates."""
+    if microbatch_size is not None:
+        size = microbatch_size
     if size <= 0:
         raise ValueError(f"size must be positive, got {size}")
 
@@ -371,12 +540,82 @@ def get_next_microbatch(
     )
 
     unprocessed = [item for item in batch_input if item["sentence_id"] not in processed_ids]
-    next_slice = unprocessed[:size]
+    next_slice = [dict(item) for item in unprocessed[:size]]
 
     top_priorities: list[dict[str, Any]] = []
+    priorities_data: dict[str, Any] = {}
     if priorities_path.exists():
-        p_data = json.loads(priorities_path.read_text(encoding="utf-8"))
-        top_priorities = p_data.get("subcategories_ascending_priority", [])[:6]
+        priorities_data = json.loads(priorities_path.read_text(encoding="utf-8"))
+        top_priorities = priorities_data.get("subcategories_ascending_priority", [])[:6]
+
+    focus_list = list(batch_meta.get("focus_subcategories") or [])
+    focus_mode = bool(focus_list)
+    if focus_mode and include_candidates:
+        lexicon = load_lexicon(Path(lexicon_path))
+        homophones = load_homophones(Path(homophones_path))
+        exceptions = load_spelling_exceptions(Path(exceptions_path))
+        committed_pairs, committed_inc = load_phrase_counts(counts_path)
+        pending_pairs, pending_inc = load_pending_counts(staging_dir / f"{batch_id}_pending_counts.json")
+        phrase_counts_inc: Counter[str] = Counter(committed_inc)
+        phrase_counts_inc.update(pending_inc)
+        disallowed_fp, forbidden_subs = load_forbidden_false_positives(fp_path)
+        reserved_offer: Counter[str] = Counter()
+
+        for idx, item in enumerate(next_slice):
+            tier = item.get("target_tier", "common_80")
+            res = generate_candidates_for_sentence(
+                item["correct_text"],
+                tier,
+                focus_list,
+                dict(phrase_counts_inc),
+                dict(reserved_offer),
+                max_candidates=5,
+                lexicon=lexicon,
+                homophones=homophones,
+                exceptions=exceptions,
+            )
+            candidates = res["candidates"]
+            tier_fallback = False
+            if not candidates and tier == "rare_20":
+                res_fb = generate_candidates_for_sentence(
+                    item["correct_text"],
+                    "common_80",
+                    focus_list,
+                    dict(phrase_counts_inc),
+                    dict(reserved_offer),
+                    max_candidates=5,
+                    lexicon=lexicon,
+                    homophones=homophones,
+                    exceptions=exceptions,
+                )
+                candidates = res_fb["candidates"]
+                if candidates:
+                    tier_fallback = True
+                    for c in candidates:
+                        c["tier_fallback"] = True
+
+            filtered: list[dict[str, Any]] = []
+            seen_inc: set[str] = set()
+            for cand in candidates:
+                inc = cand["incorrect_phrase"]
+                cor = cand["correct_phrase"]
+                if (inc, cor) in disallowed_fp:
+                    continue
+                if any(sub in cor for sub in forbidden_subs):
+                    continue
+                if inc in seen_inc:
+                    continue
+                seen_inc.add(inc)
+                filtered.append(cand)
+            for inc in seen_inc:
+                reserved_offer[inc] += 1
+
+            item["candidates"] = filtered
+            if tier_fallback:
+                item["tier_fallback"] = True
+            if not filtered:
+                item["defer_recommended"] = True
+            next_slice[idx] = item
 
     processed_count = len(processed_ids)
     return {
@@ -388,10 +627,11 @@ def get_next_microbatch(
         "total_input": len(batch_input),
         "done": len(unprocessed) == 0,
         "suggest_fresh_session": processed_count > 0 and processed_count % 100 == 0,
+        "focus_mode": focus_mode,
+        "focus_subcategories": focus_list,
         "top_priority_subcategories": top_priorities,
         "items": next_slice,
     }
-
 
 def _normalize_phrase_query_item(raw_item: Any) -> tuple[str, str]:
     if isinstance(raw_item, dict):
@@ -493,7 +733,7 @@ def validate_phase2_record(
     if not isinstance(record, dict):
         return [f"{sentence_id}: INVALID_RECORD: entry must be a JSON object"], None, []
 
-    extra_rec_keys = set(record.keys()) - set(REQUIRED_RECORD_KEYS) - {"sentence_id", "decision", "style"}
+    extra_rec_keys = set(record.keys()) - set(REQUIRED_RECORD_KEYS) - {"sentence_id", "decision", "style", "source"}
     if extra_rec_keys:
         failures.append(f"{sentence_id}: UNEXPECTED_RECORD_KEYS: {sorted(extra_rec_keys)}")
 
@@ -514,10 +754,20 @@ def validate_phase2_record(
             if not isinstance(err, dict):
                 clean_errors.append(err)  # schema check flags this cleanly
                 continue
-            extra_err_keys = set(err.keys()) - set(REQUIRED_ERROR_KEYS) - {"style"}
+            extra_err_keys = set(err.keys()) - set(REQUIRED_ERROR_KEYS) - {"style", "source", "tier"}
             if extra_err_keys:
                 failures.append(
                     f"{sentence_id}: UNEXPECTED_ERROR_KEYS: errors[{idx}] has {sorted(extra_err_keys)}"
+                )
+            source_val = err.get("source", record.get("source", "candidate"))
+            if source_val not in {"candidate", "agent_override"}:
+                failures.append(
+                    f"{sentence_id}: INVALID_ERROR_SOURCE: errors[{idx}] source {source_val!r} not in ['candidate', 'agent_override']"
+                )
+            tier_val = err.get("tier")
+            if tier_val is not None and tier_val not in TARGET_TIERS:
+                failures.append(
+                    f"{sentence_id}: INVALID_ERROR_TIER: errors[{idx}] tier {tier_val!r} not in {list(TARGET_TIERS)}"
                 )
             style_val = err.get("style", default_style)
             if style_val not in ERROR_STYLES:
@@ -613,6 +863,72 @@ def _rebuild_staging_and_pending(
     return staged_list, pending_rows, pair_counter
 
 
+def _focused_gate_failures(
+    clean_rec: dict[str, Any],
+    *,
+    sentence_id: str,
+    focus_list: list[str],
+    lexicon: Any,
+    homophone_words: set[str],
+    exception_incs: set[str],
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Apply focused-mode boundary gates and per-sentence error cap."""
+    failures: list[str] = []
+    warnings: list[dict[str, Any]] = []
+    errors = clean_rec.get("errors") or []
+    for idx, err in enumerate(errors):
+        sub = err.get("error_subcategory")
+        inc = str(err.get("incorrect_phrase", ""))
+        cor = str(err.get("correct_phrase", ""))
+        if sub not in focus_list:
+            failures.append(
+                f"{sentence_id}: OUT_OF_FOCUS_SUBCATEGORY: errors[{idx}] {sub!r} is not in the focused 3 subcategories"
+            )
+            continue
+        if sub == SUB_SPELLING:
+            if inc in lexicon and inc not in exception_incs:
+                failures.append(
+                    f"{sentence_id}: BOUNDARY_HOMOPHONE_VS_SPELLING: errors[{idx}] spelling incorrect_phrase {inc!r} exists in persian_lexicon.txt"
+                )
+        elif sub == SUB_HOMOPHONE:
+            if inc not in homophone_words and inc not in lexicon:
+                warnings.append(
+                    {
+                        "sentence_id": sentence_id,
+                        "incorrect_phrase": inc,
+                        "correct_phrase": cor,
+                        "error_subcategory": sub,
+                        "warning": "LEXICON_WARNING",
+                        "detected_at": datetime.now(timezone.utc).isoformat(),
+                    }
+                )
+        elif sub == SUB_ORTHOGRAPHY:
+            if not orthography_skeletons_match(inc, cor):
+                failures.append(
+                    f"{sentence_id}: ORTHOGRAPHY_SKELETON_MISMATCH: errors[{idx}] letter skeleton of {inc!r} differs from {cor!r}"
+                )
+    has_homophone = any(
+        isinstance(e, dict) and e.get("error_subcategory") == SUB_HOMOPHONE for e in errors
+    )
+    if has_homophone and len(errors) > FOCUSED_MAX_ERRORS_WITH_HOMOPHONE:
+        failures.append(
+            f"{sentence_id}: FOCUSED_ERROR_CAP_EXCEEDED: homophone sentence allows 1-{FOCUSED_MAX_ERRORS_WITH_HOMOPHONE} errors, got {len(errors)}"
+        )
+    return failures, warnings
+
+
+def _extract_rejection_code(message: str, sentence_id: str | None) -> tuple[str, str]:
+    rest = message
+    if sentence_id and message.startswith(f"{sentence_id}: "):
+        rest = message[len(f"{sentence_id}: "):]
+    if ":" in rest:
+        code, detail = rest.split(":", 1)
+        code = code.strip()
+        if code and code.replace("_", "").isalnum() and code.upper() == code:
+            return code, detail.strip()
+    return "VALIDATION_ERROR", rest.strip()
+
+
 def validate_gen_microbatch(
     batch_id: str,
     microbatch_items: list[dict[str, Any]],
@@ -625,8 +941,11 @@ def validate_gen_microbatch(
     deferred_archive_path: Path = DEFERRED_ARCHIVE_PATH,
     state_path: Path = PIPELINE_STATE_PATH,
     cap: int = PAIR_REPETITION_CAP,
+    lexicon_path: Path = PERSIAN_LEXICON_PATH,
+    homophones_path: Path = HOMOPHONES_MAP_PATH,
+    exceptions_path: Path = COMMON_MISSPELLINGS_EXCEPTIONS_PATH,
 ) -> dict[str, Any]:
-    """Validate a Phase-2 error-injected micro-batch and checkpoint into Staging/."""
+    """Validate a Phase-2 error-injected micro-batch and checkpoint valid records into Staging/."""
     if not isinstance(microbatch_items, list) or not microbatch_items:
         raise ValueError("microbatch_items must be a non-empty JSON list")
 
@@ -642,12 +961,26 @@ def validate_gen_microbatch(
         )
 
     source_mode = batch_meta.get("source_mode", "legacy_pool")
+    focus_list = list(batch_meta.get("focus_subcategories") or [])
+    focus_mode = bool(focus_list)
+
     input_path = staging_dir / f"{batch_id}_input.json"
     staging_path = staging_dir / f"{batch_id}_staging.json"
     pending_path = staging_dir / f"{batch_id}_pending_counts.json"
     meta_path = staging_dir / f"{batch_id}_meta.json"
     flagged_path = staging_dir / f"{batch_id}_flagged_source.json"
     cap_rejections_path = staging_dir / f"{batch_id}_cap_rejections.json"
+
+    if focus_mode:
+        lexicon = load_lexicon(Path(lexicon_path))
+        homophone_words = set(load_homophones(Path(homophones_path))["all_words"])
+        exception_incs = {
+            e["incorrect_phrase"] for e in load_spelling_exceptions(Path(exceptions_path))
+        }
+    else:
+        lexicon = frozenset()
+        homophone_words = set()
+        exception_incs = set()
 
     batch_input = json.loads(input_path.read_text(encoding="utf-8"))
     input_map = {item["sentence_id"]: item for item in batch_input}
@@ -658,6 +991,9 @@ def validate_gen_microbatch(
             "batch_id": batch_id,
             "pool_id": batch_meta.get("pool_id"),
             "source_mode": source_mode,
+            "focus_mode": focus_mode,
+            "focus_subcategories": focus_list,
+            "lexicon_warnings": [],
             "sentence_records": {},
             "deferred_records": {},
             "flagged_records": {},
@@ -668,7 +1004,7 @@ def validate_gen_microbatch(
     flagged_records: dict[str, dict[str, Any]] = dict(existing_meta.get("flagged_records", {}))
 
     disallowed_fp, forbidden_subs = load_forbidden_false_positives(fp_path)
-    committed_pairs, _ = load_phrase_counts(counts_path)
+    committed_pairs, committed_inc = load_phrase_counts(counts_path)
 
     # Start running pair counter excluding any sentence_ids overwritten by this micro-batch
     incoming_sids = {
@@ -683,37 +1019,92 @@ def validate_gen_microbatch(
         for err in meta_entry["record"]["errors"]:
             running_pending[(err["incorrect_phrase"], err["correct_phrase"])] += 1
 
+    def _replacement_candidates(sid: str, inp: dict[str, Any]) -> list[dict[str, Any]]:
+        if not focus_mode:
+            return []
+        try:
+            counts_inc: Counter[str] = Counter(committed_inc)
+            for (inc_phrase, _cor), cnt in running_pending.items():
+                counts_inc[inc_phrase] += cnt
+            res = generate_candidates_for_sentence(
+                inp["correct_text"],
+                inp.get("target_tier", "common_80"),
+                focus_list,
+                dict(counts_inc),
+                {},
+                max_candidates=5,
+                lexicon=lexicon,
+                homophones=load_homophones(Path(homophones_path)),
+                exceptions=load_spelling_exceptions(Path(exceptions_path)),
+            )
+            return res["candidates"]
+        except Exception:
+            return []
+
     seen_in_batch: set[str] = set()
     failures: list[str] = []
+    rejections: list[dict[str, Any]] = []
     cap_rejection_events: list[dict[str, Any]] = []
     staged_updates: dict[str, dict[str, Any]] = {}
     deferred_updates: dict[str, dict[str, Any]] = {}
     flagged_updates: dict[str, dict[str, Any]] = {}
+    all_lexicon_warnings: list[dict[str, Any]] = []
+
+    def _record_rejection(
+        sid: str | None,
+        msgs: list[str],
+        *,
+        inp: dict[str, Any] | None = None,
+    ) -> None:
+        failures.extend(msgs)
+        err_rows: list[dict[str, Any]] = []
+        codes: list[str] = []
+        for msg in msgs:
+            code, detail = _extract_rejection_code(msg, sid)
+            err_rows.append({"code": code, "message": msg, "detail": detail})
+            if code not in codes:
+                codes.append(code)
+        rejection: dict[str, Any] = {
+            "sentence_id": sid,
+            "codes": codes,
+            "errors": err_rows,
+        }
+        if inp is not None:
+            rejection["replacement_candidates"] = _replacement_candidates(sid or "", inp)
+        rejections.append(rejection)
 
     for pos, entry in enumerate(microbatch_items):
         if not isinstance(entry, dict):
-            failures.append(f"item[{pos}]: INVALID_ENTRY: entry must be a JSON object")
+            msg = f"item[{pos}]: INVALID_ENTRY: entry must be a JSON object"
+            _record_rejection(None, [msg])
             continue
 
         sid = entry.get("sentence_id")
         if not isinstance(sid, str) or sid not in input_map:
-            failures.append(f"item[{pos}]: UNKNOWN_SENTENCE_ID: {sid!r} not in {batch_id}")
+            msg = f"item[{pos}]: UNKNOWN_SENTENCE_ID: {sid!r} not in {batch_id}"
+            _record_rejection(sid if isinstance(sid, str) else None, [msg])
             continue
         if sid in seen_in_batch:
-            failures.append(f"{sid}: DUPLICATE_SENTENCE_ID_IN_MICROBATCH")
+            _record_rejection(sid, [f"{sid}: DUPLICATE_SENTENCE_ID_IN_MICROBATCH"])
             continue
         seen_in_batch.add(sid)
 
         decision = entry.get("decision", "INJECT")
         if decision not in GEN_DECISIONS:
-            failures.append(f"{sid}: INVALID_DECISION: {decision!r} not in {sorted(GEN_DECISIONS)}")
+            _record_rejection(
+                sid,
+                [f"{sid}: INVALID_DECISION: {decision!r} not in {sorted(GEN_DECISIONS)}"],
+                inp=input_map[sid],
+            )
             continue
 
         inp = input_map[sid]
         if decision == "DEFER":
             reason = str(entry.get("reason", "")).strip()
             if not reason:
-                failures.append(f"{sid}: MISSING_DEFER_REASON: DEFER requires non-empty reason")
+                _record_rejection(
+                    sid, [f"{sid}: MISSING_DEFER_REASON: DEFER requires non-empty reason"], inp=inp
+                )
                 continue
             deferred_updates[sid] = {
                 "batch_id": batch_id,
@@ -732,8 +1123,10 @@ def validate_gen_microbatch(
         if decision == "FLAGGED_DIRTY_SOURCE":
             reason = str(entry.get("reason", "")).strip()
             if not reason:
-                failures.append(
-                    f"{sid}: MISSING_FLAG_REASON: FLAGGED_DIRTY_SOURCE requires non-empty reason"
+                _record_rejection(
+                    sid,
+                    [f"{sid}: MISSING_FLAG_REASON: FLAGGED_DIRTY_SOURCE requires non-empty reason"],
+                    inp=inp,
                 )
                 continue
             flagged_updates[sid] = {
@@ -752,6 +1145,7 @@ def validate_gen_microbatch(
         candidate = dict(entry)
         candidate.setdefault("text_domain", inp.get("text_domain", "علمی"))
         candidate.setdefault("language", EXPECTED_LANGUAGE)
+        raw_errors = entry.get("errors") if isinstance(entry.get("errors"), list) else []
         item_failures, clean_rec, err_styles = validate_phase2_record(
             candidate,
             expected_correct_text=inp["correct_text"],
@@ -759,19 +1153,33 @@ def validate_gen_microbatch(
             disallowed_fp=disallowed_fp,
             forbidden_subs=forbidden_subs,
         )
+        gate_warnings: list[dict[str, Any]] = []
+        if clean_rec is not None and focus_mode:
+            gate_failures, gate_warnings = _focused_gate_failures(
+                clean_rec,
+                sentence_id=sid,
+                focus_list=focus_list,
+                lexicon=lexicon,
+                homophone_words=homophone_words,
+                exception_incs=exception_incs,
+            )
+            for gf in gate_failures:
+                if gf not in item_failures:
+                    item_failures.append(gf)
         if item_failures or clean_rec is None:
-            failures.extend(item_failures)
+            _record_rejection(sid, item_failures or [f"{sid}: VALIDATION_ERROR"], inp=inp)
             continue
 
         # Check cap-20 across committed + active pending + earlier items in this micro-batch
         local_pairs: Counter[tuple[str, str]] = Counter()
+        cap_failures: list[str] = []
         cap_failed = False
         for err in clean_rec["errors"]:
             pair = (err["incorrect_phrase"], err["correct_phrase"])
             local_pairs[pair] += 1
             projected = committed_pairs.get(pair, 0) + running_pending.get(pair, 0) + local_pairs[pair]
             if projected > cap:
-                failures.append(
+                cap_failures.append(
                     f"{sid}: CAP_20_EXCEEDED: pair ({pair[0]!r}, {pair[1]!r}) would reach {projected} > {cap}"
                 )
                 cap_rejection_events.append(
@@ -786,15 +1194,33 @@ def validate_gen_microbatch(
                 )
                 cap_failed = True
         if cap_failed:
+            _record_rejection(sid, cap_failures, inp=inp)
             continue
 
         for pair, cnt in local_pairs.items():
             running_pending[pair] += cnt
 
+        error_meta: list[dict[str, Any]] = []
+        for idx, err in enumerate(clean_rec["errors"]):
+            raw_err = raw_errors[idx] if idx < len(raw_errors) and isinstance(raw_errors[idx], dict) else {}
+            error_meta.append(
+                {
+                    "tier": raw_err.get("tier", inp.get("target_tier", "common_80")),
+                    "source": raw_err.get("source", entry.get("source", "candidate")),
+                }
+            )
+        for w in gate_warnings:
+            w = dict(w)
+            w["sentence_id"] = sid
+            all_lexicon_warnings.append(w)
+
         staged_updates[sid] = {
             "sentence_id": sid,
             "error_styles": err_styles,
             "record": clean_rec,
+            "target_tier": inp.get("target_tier"),
+            "error_meta": error_meta,
+            "lexicon_warnings": gate_warnings,
         }
 
     if cap_rejection_events:
@@ -804,7 +1230,7 @@ def validate_gen_microbatch(
         existing_rejs.extend(cap_rejection_events)
         atomic_write_json(cap_rejections_path, existing_rejs, indent=2, trailing_newline=True)
 
-    if failures:
+    if failures and not focus_mode:
         raise ValueError("Phase-2 micro-batch validation failed:\n- " + "\n- ".join(failures))
 
     for sid, item in staged_updates.items():
@@ -849,6 +1275,8 @@ def validate_gen_microbatch(
                 "text_domain": item.get("text_domain", "علمی"),
                 "backfill_for_flagged": True,
             }
+            if focus_mode:
+                new_entry["target_tier"] = "common_80"
             batch_input.append(new_entry)
             backfilled_items.append(new_entry)
         if backfilled_items:
@@ -871,9 +1299,25 @@ def validate_gen_microbatch(
     atomic_write_json(staging_path, staged_list, indent=4, trailing_newline=False)
     atomic_write_json(pending_path, pending_rows, indent=2, trailing_newline=True)
     atomic_write_json(flagged_path, list(flagged_records.values()), indent=2, trailing_newline=True)
+
+    merged_warnings: list[dict[str, Any]] = list(existing_meta.get("lexicon_warnings", []))
+    seen_warn = {
+        (w.get("sentence_id"), w.get("incorrect_phrase"), w.get("correct_phrase"), w.get("warning"))
+        for w in merged_warnings
+        if isinstance(w, dict)
+    }
+    for w in all_lexicon_warnings:
+        key = (w.get("sentence_id"), w.get("incorrect_phrase"), w.get("correct_phrase"), w.get("warning"))
+        if key not in seen_warn:
+            seen_warn.add(key)
+            merged_warnings.append(w)
+
     existing_meta["sentence_records"] = sentence_records
     existing_meta["deferred_records"] = deferred_records
     existing_meta["flagged_records"] = flagged_records
+    existing_meta["focus_mode"] = focus_mode
+    existing_meta["focus_subcategories"] = focus_list
+    existing_meta["lexicon_warnings"] = merged_warnings
     atomic_write_json(meta_path, existing_meta, indent=2, trailing_newline=True)
 
     # Update persistent deferred_for_other_categories.json cleanly (idempotent per sentence_id)
@@ -911,6 +1355,7 @@ def validate_gen_microbatch(
     return {
         "batch_id": batch_id,
         "status": batch_status,
+        "focus_mode": focus_mode,
         "staged_count": len(staged_list),
         "deferred_count": len(deferred_records),
         "flagged_count": len(flagged_records),
@@ -919,6 +1364,9 @@ def validate_gen_microbatch(
         "total_input": len(batch_input),
         "error_style_counts": dict(style_counts),
         "realistic_ratio": round(realistic_ratio, 4),
+        "rejected_count": len(rejections),
+        "rejected_records": rejections,
+        "lexicon_warnings": all_lexicon_warnings,
         "staging_path": str(staging_path),
         "pending_counts_path": str(pending_path),
         "flagged_source_path": str(flagged_path),

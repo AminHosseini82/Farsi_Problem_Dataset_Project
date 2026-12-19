@@ -52,6 +52,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_pb.add_argument("--pool-id", default=None, help="Optional legacy LOCKED_CLEAN pool id")
     p_pb.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
+    p_pb.add_argument(
+        "--focus-subcategories",
+        nargs="+",
+        default=None,
+        metavar="LABEL",
+        help=(
+            "Focused mode (prd5.1): exact three labels 'کاربرد واژهٔ هم‌آوا یا متشابه با معنای نادرست', "
+            "'غلط املایی متداول', 'مغایرت با رسم‌الخط معیار'"
+        ),
+    )
+    p_pb.add_argument(
+        "--ratio-common",
+        type=float,
+        default=0.80,
+        help="Focused mode target common_80 ratio (default 0.80)",
+    )
 
     p_nm = sub.add_parser(
         "get-next-microbatch",
@@ -59,6 +75,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_nm.add_argument("--batch-id", required=True)
     p_nm.add_argument("--size", type=int, default=DEFAULT_MICROBATCH_SIZE)
+    p_nm.add_argument("--microbatch-size", type=int, default=None, help="Alias for --size (prd5.1)")
+    p_nm.add_argument(
+        "--include-candidates",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Focused batches: include prefiltered candidate list per sentence (default on)",
+    )
 
     p_cpl = sub.add_parser("check-phrase-limits", help="Check (incorrect_phrase, correct_phrase) cap <= 20")
     p_cpl.add_argument("--batch-id", required=True)
@@ -135,12 +158,30 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "prepare-batch":
-        res = prepare_generation_batch(pool_id=args.pool_id, batch_size=args.batch_size)
+        focus = None
+        if args.focus_subcategories is not None:
+            focus = [
+                part.strip()
+                for raw in args.focus_subcategories
+                for part in raw.split(",")
+                if part.strip()
+            ]
+        res = prepare_generation_batch(
+            pool_id=args.pool_id,
+            batch_size=args.batch_size,
+            focus_subcategories=focus,
+            ratio_common=args.ratio_common,
+        )
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
 
     if args.command == "get-next-microbatch":
-        res = get_next_microbatch(batch_id=args.batch_id, size=args.size)
+        size = args.microbatch_size if args.microbatch_size is not None else args.size
+        res = get_next_microbatch(
+            batch_id=args.batch_id,
+            size=size,
+            include_candidates=args.include_candidates,
+        )
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
 
