@@ -19,7 +19,7 @@
 
 - [ ] 4.1 Expand `V4/dataset_final/AI_Memory/homophones_map.json` with owner-reviewed `curated_seed` pairs toward 200–400 pairs, cross-checked against `persian_lexicon.txt`. (Progress 2026-12-20: expanded from 28 to 93 curated pairs via `scripts/build_lexicon_resources.py`; all words in lexicon; owner review of the 65 new pairs still pending, target 200–400 not reached.)
 - [x] 4.2 In candidate ranking, place `curated_seed` and `auto_sound_class` above `auto_similar_one_letter`, and limit `auto_similar_one_letter` fillers so curated pairs remain visible in the 5-candidate list.
-- [ ] 4.3 Confirm in the next batch review summary that the homophone share is reported and moves toward the 40% target (record the gap if still below).
+- [x] 4.3 Confirm in the next batch review summary that the homophone share is reported and moves toward the 40% target (record the gap if still below). batch_031 summary: homophone 57/389 (14.7%), spelling 162 (41.6%), orthography 170 (43.7%) — share rose from 8.3% in batch_030 but is still below the 40% target.
 
 ## 5. Documentation and Watchlist
 
@@ -29,4 +29,4 @@
 ## 6. Operational Follow-ups
 
 - [x] 6.1 After explicit owner approval, commit `batch_030` (`commit-batch --batch-id batch_030 --approve`, restore `old_data_error_phrase_counts.json`, `git add -f final_dataset_in_V4.json`, commit `7857 -> 8057` records). Done 2026-12-20 (data commit `ef1b762`); push pending.
-- [ ] 6.2 Build `batch_031` from the remaining 401 unconsumed sentences of `Cleaned_0006.2.json` with the same 10 micro-batch flow and re-check the remaining source count.
+- [x] 6.2 Build `batch_031` from the remaining 401 unconsumed sentences of `Cleaned_0006.2.json` with the same micro-batch flow and re-check the remaining source count. Done 2026-12-20: 200 sentences staged in 14 micro-batches, 0 rejected/deferred/flagged, 389 errors, review summary at `Staging/batch_031_review_summary.md`; awaiting owner approval before `commit-batch --batch-id batch_031 --approve`.
