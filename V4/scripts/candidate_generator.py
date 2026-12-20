@@ -226,15 +226,25 @@ def _base_skeleton(phrase: str) -> str:
 
 
 def orthography_skeletons_match(incorrect_phrase: str, correct_phrase: str) -> bool:
-    """Return True if letter skeletons match after allowed orthography exceptions."""
+    """Return True if letter skeletons match after allowed orthography exceptions.
+
+    Allowed exception: a «به + word» join drops the «ه» of «به» (به دست -> بدست,
+    به همراه -> بهمراه, به عنوان -> بعنوان). The exception is checked in both
+    directions and does not depend on the second letter of the joined form.
+    """
     s_inc = _base_skeleton(incorrect_phrase)
     s_cor = _base_skeleton(correct_phrase)
-    # Allowed exception: «به + word» join drops the «ه» (به دست -> بدست)
-    if s_cor.startswith("به") and s_inc.startswith("ب") and not s_inc.startswith("به"):
-        s_cor = "ب" + s_cor[2:]
-    elif s_inc.startswith("به") and s_cor.startswith("ب") and not s_cor.startswith("به"):
-        s_inc = "ب" + s_inc[2:]
-    return s_inc == s_cor and bool(s_inc)
+    if not s_inc or not s_cor:
+        return False
+    if s_inc == s_cor:
+        return True
+    # Correct side keeps «به», incorrect side drops its «ه».
+    if s_cor.startswith("به") and s_inc == "ب" + s_cor[2:]:
+        return True
+    # Incorrect side keeps «به», correct side drops its «ه».
+    if s_inc.startswith("به") and s_cor == "ب" + s_inc[2:]:
+        return True
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -435,6 +445,29 @@ def _spelling_candidates(
     return out
 
 
+def _add_orthography_candidate(
+    out: list[dict[str, Any]],
+    seen: set[tuple[str, str, str]],
+    *,
+    correct_phrase: str,
+    incorrect_phrase: str,
+    tier: str,
+    diff_metadata: dict[str, Any],
+) -> None:
+    """Add an orthography candidate only when the skeleton gate will accept it."""
+    if not orthography_skeletons_match(incorrect_phrase, correct_phrase):
+        return
+    _add_candidate(
+        out,
+        seen,
+        subcategory=SUB_ORTHOGRAPHY,
+        correct_phrase=correct_phrase,
+        incorrect_phrase=incorrect_phrase,
+        tier=tier,
+        diff_metadata=diff_metadata,
+    )
+
+
 def _orthography_candidates(
     sentence: str,
     target_tier: str,
@@ -454,10 +487,9 @@ def _orthography_candidates(
                 continue
             correct = f"به {nxt}"
             incorrect = f"ب{nxt}"
-            _add_candidate(
+            _add_orthography_candidate(
                 out,
                 seen,
-                subcategory=SUB_ORTHOGRAPHY,
                 correct_phrase=correct,
                 incorrect_phrase=incorrect,
                 tier=target_tier,
@@ -467,32 +499,45 @@ def _orthography_candidates(
                 },
             )
 
-        # 2) ZWNJ deletion + silent he deletion
+        # 2) ZWNJ deletion + silent he deletion (skeleton-safe only)
         for tok in tokens:
             if ZWNJ not in tok:
                 continue
             if f"ه{ZWNJ}" in tok:
-                incorrect = tok.replace(f"ه{ZWNJ}", "")
-                if incorrect != tok:
-                    _add_candidate(
+                incorrect_he = tok.replace(f"ه{ZWNJ}", "")
+                if incorrect_he != tok and orthography_skeletons_match(incorrect_he, tok):
+                    _add_orthography_candidate(
                         out,
                         seen,
-                        subcategory=SUB_ORTHOGRAPHY,
                         correct_phrase=tok,
-                        incorrect_phrase=incorrect,
+                        incorrect_phrase=incorrect_he,
                         tier=target_tier,
                         diff_metadata={
                             "rule": "silent_he_zwnj_deletion",
                             "pattern": "حذف «ه» غیرملفوظ همراه با نیم‌فاصله پیش از پسوند",
                         },
                     )
+                else:
+                    # Deleting «ه» changes the skeleton; fall back to plain ZWNJ deletion.
+                    incorrect = tok.replace(ZWNJ, "")
+                    if incorrect != tok:
+                        _add_orthography_candidate(
+                            out,
+                            seen,
+                            correct_phrase=tok,
+                            incorrect_phrase=incorrect,
+                            tier=target_tier,
+                            diff_metadata={
+                                "rule": "zwnj_deletion",
+                                "pattern": "حذف نیم‌فاصله در واژهٔ مرکب",
+                            },
+                        )
             else:
                 incorrect = tok.replace(ZWNJ, "")
                 if incorrect != tok:
-                    _add_candidate(
+                    _add_orthography_candidate(
                         out,
                         seen,
-                        subcategory=SUB_ORTHOGRAPHY,
                         correct_phrase=tok,
                         incorrect_phrase=incorrect,
                         tier=target_tier,
@@ -508,10 +553,9 @@ def _orthography_candidates(
                 continue
             incorrect = tok.replace(ZWNJ, " ")
             if incorrect != tok:
-                _add_candidate(
+                _add_orthography_candidate(
                     out,
                     seen,
-                    subcategory=SUB_ORTHOGRAPHY,
                     correct_phrase=tok,
                     incorrect_phrase=incorrect,
                     tier=target_tier,
@@ -523,10 +567,9 @@ def _orthography_candidates(
         # rare split of joined compounds
         for tok in tokens:
             if tok in RARE_SPLIT_MAP:
-                _add_candidate(
+                _add_orthography_candidate(
                     out,
                     seen,
-                    subcategory=SUB_ORTHOGRAPHY,
                     correct_phrase=tok,
                     incorrect_phrase=RARE_SPLIT_MAP[tok],
                     tier=target_tier,
@@ -538,10 +581,9 @@ def _orthography_candidates(
         # rare join of spaced compounds
         for spaced, joined in RARE_JOIN_MAP.items():
             if spaced in sentence:
-                _add_candidate(
+                _add_orthography_candidate(
                     out,
                     seen,
-                    subcategory=SUB_ORTHOGRAPHY,
                     correct_phrase=spaced,
                     incorrect_phrase=joined,
                     tier=target_tier,
@@ -585,18 +627,36 @@ def _apply_quota_filters(
     }
     high: dict[str, list[dict[str, Any]]] = {}
     low: dict[str, list[dict[str, Any]]] = {}
+    fillers: list[dict[str, Any]] = []
+
+    def _source_rank(cand: dict[str, Any]) -> int:
+        meta = cand.get("diff_metadata", {})
+        if str(meta.get("rule", "")) == "homophone_map":
+            source = str(meta.get("source", ""))
+            if source == "curated_seed":
+                return 0
+            if source == "auto_sound_class":
+                return 1
+        return 2
+
     for cand in filtered:
         meta = cand.get("diff_metadata", {})
         rule = str(meta.get("rule", ""))
-        is_high = rule in high_conf_rules and not (
-            rule == "homophone_map" and meta.get("source") == "auto_similar_one_letter"
-        )
-        bucket = high if is_high else low
+        if rule == "homophone_map" and meta.get("source") == "auto_similar_one_letter":
+            # Unnatural same-sound fillers never outrank curated pairs; at most one is added last.
+            fillers.append(cand)
+            continue
+        bucket = high if rule in high_conf_rules else low
         bucket.setdefault(cand["subcategory"], []).append(cand)
     for bucket in (high, low):
         for sub in bucket:
             bucket[sub].sort(
-                key=lambda c: (c["current_count"], c["incorrect_phrase"], c["correct_phrase"])
+                key=lambda c: (
+                    _source_rank(c),
+                    c["current_count"],
+                    c["incorrect_phrase"],
+                    c["correct_phrase"],
+                )
             )
     picked: list[dict[str, Any]] = []
     for bucket in (high, low):
@@ -616,6 +676,11 @@ def _apply_quota_filters(
             idx += 1
         if len(picked) >= max_candidates:
             break
+    if len(picked) < max_candidates and fillers:
+        fillers.sort(
+            key=lambda c: (c["current_count"], c["incorrect_phrase"], c["correct_phrase"])
+        )
+        picked.append(fillers[0])
     return picked
 
 
@@ -634,7 +699,16 @@ def generate_candidates_for_sentence(
     homophones: dict[str, Any] | None = None,
     exceptions: tuple[dict[str, Any], ...] | None = None,
 ) -> dict[str, Any]:
-    """Generate up to `max_candidates` filtered candidates for one sentence."""
+    """Generate up to `max_candidates` filtered candidates for one sentence.
+
+    Quota semantics: `remaining_quota` = cap - committed_count - pending_count -
+    offers_reserved_in_this_microbatch. A micro-batch reserves quota per offer, so
+    the value is conservative inside one micro-batch. The true quota is recomputed
+    from pending counts (staged selections) on the next `get_next_microbatch` or after
+    validation. Ranking: curated homophone pairs first, then same-sound-class pairs,
+    then other high-confidence rules; `auto_similar_one_letter` pairs are only added
+    as a last filler (at most one per sentence).
+    """
     if target_tier not in {"common_80", "rare_20"}:
         raise ValueError(f"target_tier must be common_80 or rare_20, got {target_tier!r}")
     if focus_subcategories is None:

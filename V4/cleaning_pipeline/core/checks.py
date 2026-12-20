@@ -5,9 +5,12 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from cleaning_pipeline.core.config import (
+    AI_MEMORY_DIR,
     BOILERPLATE_MARKERS,
     CANONICAL_ERROR_CATEGORY,
     CANONICAL_SUBCATEGORIES,
@@ -63,6 +66,51 @@ _COMPOUND_ZWNJ_RE = re.compile(
     r"\b(?:به صورت|به عنوان|به طور|به ویژه|در حالیکه|چنان چه|هم چنین|بعنوان|بصورت|بطور|بعلاوه|ویا|آنها|اینها)\b"
 )
 _PERSIAN_WORD_RE = re.compile(r"\b[\u0600-\u06FF\u200c]+\b")
+_HA_PLURAL_SUFFIXES = ("هایی", "های", "ها")
+
+
+@lru_cache(maxsize=4)
+def _load_lexicon_cached(path_str: str, mtime: float) -> frozenset[str]:
+    p = Path(path_str)
+    words: set[str] = set()
+    for line in p.read_text(encoding="utf-8").splitlines():
+        w = line.strip()
+        if w:
+            words.add(w)
+    return frozenset(words)
+
+
+def _persian_lexicon() -> frozenset[str]:
+    """Load AI_Memory/persian_lexicon.txt lazily; empty set when unavailable."""
+    p = AI_MEMORY_DIR / "persian_lexicon.txt"
+    try:
+        if p.exists():
+            return _load_lexicon_cached(str(p.resolve()), p.stat().st_mtime)
+    except OSError:
+        pass
+    return frozenset()
+
+
+def _is_glued_plural_word(word: str, lexicon: frozenset[str]) -> bool:
+    """Return True when a word without ZWNJ is a real glued -ha/-haye plural.
+
+    Exempts allowlisted words, very short words (e.g. the proper name «سها»), and
+    words whose stem is not a plausible plural base in the Persian lexicon.
+    """
+    if word in _GLUED_HA_ALLOWLIST:
+        return False
+    stem = ""
+    for suffix in _HA_PLURAL_SUFFIXES:
+        if word.endswith(suffix):
+            stem = word[: -len(suffix)]
+            break
+    if not stem:
+        return False
+    if len(word) <= 3 or len(stem) <= 1:
+        return False
+    if lexicon and stem not in lexicon:
+        return False
+    return True
 
 
 def normalize_key(text: str) -> str:
@@ -313,9 +361,10 @@ def check_strict_persian_orthography(
                     "detail": f"{field_name} has {label}: {m.group(0).strip()!r}",
                 }
             )
+    lexicon = _persian_lexicon()
     for m in _GLUED_CONNECTOR_HA_RE.finditer(text):
         word = m.group(1)
-        if word not in _GLUED_HA_ALLOWLIST:
+        if _is_glued_plural_word(word, lexicon):
             issues.append(
                 {
                     "code": "strict_zwnj_orthography",

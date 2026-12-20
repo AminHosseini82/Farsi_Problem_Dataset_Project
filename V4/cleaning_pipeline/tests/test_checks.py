@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from cleaning_pipeline.core.checks import (
     audit_single_record,
+    check_strict_persian_orthography,
     normalize_key,
     reconstruct_correct_text,
 )
@@ -109,6 +110,18 @@ class TestChecks(unittest.TestCase):
         ]
         issues = audit_single_record(rec)
         self.assertEqual(issues, [])
+
+    def test_glued_plural_check_exempts_non_plural_words(self) -> None:
+        # Non-plural words ending in «ها» must not be flagged
+        self.assertEqual(check_strict_persian_orthography("این سها است."), [])
+        self.assertEqual(check_strict_persian_orthography("او تنها آمد."), [])
+        # True glued plurals without ZWNJ must still be flagged
+        for word in ("کتابها", "درگیریها", "مقامها"):
+            issues = check_strict_persian_orthography(f"این {word} مهم است.")
+            self.assertTrue(
+                any("glued plural" in i["detail"] for i in issues),
+                msg=f"expected glued-plural issue for {word!r}, got {issues}",
+            )
 
 
 if __name__ == "__main__":

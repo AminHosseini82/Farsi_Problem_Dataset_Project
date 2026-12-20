@@ -24,8 +24,10 @@ from generation_pipeline.core.staging_engine import (
     validate_gen_microbatch,
 )
 from scripts.candidate_generator import (
+    _apply_quota_filters,
     generate_candidates_for_sentence,
     load_lexicon,
+    orthography_skeletons_match,
     SUB_HOMOPHONE,
     SUB_ORTHOGRAPHY,
     SUB_SPELLING,
@@ -175,6 +177,86 @@ class TestFocusedCandidateEngine(unittest.TestCase):
         incs = {(c["subcategory"], c["incorrect_phrase"]) for c in res2["candidates"]}
         self.assertIn((SUB_SPELLING, "سابون"), incs)
         self.assertNotIn("ثابون", {c["incorrect_phrase"] for c in res2["candidates"]})
+
+    def test_orthography_skeleton_helper_beh_joins(self) -> None:
+        self.assertTrue(orthography_skeletons_match("بدست", "به دست"))
+        self.assertTrue(orthography_skeletons_match("بهمراه", "به همراه"))
+        self.assertTrue(orthography_skeletons_match("بعنوان", "به عنوان"))
+        self.assertTrue(orthography_skeletons_match("هیچکس", "هیچکس"))
+        # Skeleton-changing replacement must still fail
+        self.assertFalse(orthography_skeletons_match("مزایقه", "مضایقه"))
+        self.assertFalse(orthography_skeletons_match("ترانسرا", "ترانهسرا"))
+
+    def test_prefilter_no_dead_orthography_candidates(self) -> None:
+        lexicon = load_lexicon(PERSIAN_LEXICON_PATH)
+        focus = list(FOCUS_SUBCATEGORIES)
+        # «ترانهسرا» and «روزنامهنگار» must not yield skeleton-breaking candidates
+        for sentence in (
+            "این موضوع برای ترانهسرا و روزنامهنگار مهم است.",
+            "پژوهشگران درباره گویندگی و خوانندگی توضیح دادند.",
+        ):
+            res = generate_candidates_for_sentence(sentence, "common_80", focus)
+            for c in res["candidates"]:
+                if c["subcategory"] == SUB_ORTHOGRAPHY:
+                    self.assertTrue(
+                        orthography_skeletons_match(c["incorrect_phrase"], c["correct_phrase"]),
+                        msg=f"dead orthography candidate offered: {c}",
+                    )
+
+        # Sample of live batch_029 and batch_030 sentences: every offered candidate passes its gate
+        staging = Path(__file__).resolve().parents[2] / "dataset_final" / "Staging"
+        checked = 0
+        for batch_id in ("batch_029", "batch_030"):
+            input_path = staging / f"{batch_id}_input.json"
+            if not input_path.exists():
+                continue
+            items = json.loads(input_path.read_text(encoding="utf-8"))
+            step = max(1, len(items) // 25)
+            for item in items[::step]:
+                tier = item.get("target_tier", "common_80")
+                res = generate_candidates_for_sentence(
+                    item["correct_text"], tier, focus, lexicon=lexicon
+                )
+                checked += 1
+                for c in res["candidates"]:
+                    if c["subcategory"] == SUB_ORTHOGRAPHY:
+                        self.assertTrue(
+                            orthography_skeletons_match(c["incorrect_phrase"], c["correct_phrase"]),
+                            msg=f"{batch_id} {item['sentence_id']}: dead candidate {c}",
+                        )
+        self.assertGreater(checked, 0)
+
+    def test_ranking_curated_first_and_limited_auto_fillers(self) -> None:
+        def cand(cor: str, inc: str, sub: str, rule: str, source: str, count: int) -> dict:
+            meta = {"rule": rule}
+            if source:
+                meta["source"] = source
+            return {
+                "subcategory": sub,
+                "correct_phrase": cor,
+                "incorrect_phrase": inc,
+                "tier": "common_80",
+                "diff_metadata": meta,
+                "current_count": count,
+            }
+
+        candidates = [
+            cand("الف", "اول", SUB_HOMOPHONE, "homophone_map", "auto_similar_one_letter", 0),
+            cand("ب", "پ", SUB_HOMOPHONE, "homophone_map", "auto_similar_one_letter", 0),
+            cand("ج", "چ", SUB_HOMOPHONE, "homophone_map", "auto_similar_one_letter", 1),
+            cand("صواب", "ثواب", SUB_HOMOPHONE, "homophone_map", "curated_seed", 5),
+            cand("قالب", "غالب", SUB_HOMOPHONE, "homophone_map", "auto_sound_class", 3),
+            cand("د", "ذ", SUB_SPELLING, "phonetic_single_char", "", 0),
+            cand("کتاب", "کتابه", SUB_ORTHOGRAPHY, "zwnj_deletion", "", 0),
+        ]
+        picked = _apply_quota_filters(candidates, {}, {}, 20, 5)
+        self.assertEqual(len(picked), 5)
+        phrases = [c["correct_phrase"] for c in picked]
+        self.assertEqual(picked[0]["correct_phrase"], "صواب")
+        self.assertLess(phrases.index("صواب"), phrases.index("قالب"))
+        auto_fillers = [c for c in picked if c["diff_metadata"].get("source") == "auto_similar_one_letter"]
+        self.assertEqual(len(auto_fillers), 1)
+        self.assertEqual(picked[-1]["diff_metadata"].get("source"), "auto_similar_one_letter")
 
     def test_prepare_focus_ratio_and_missing_reference_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
