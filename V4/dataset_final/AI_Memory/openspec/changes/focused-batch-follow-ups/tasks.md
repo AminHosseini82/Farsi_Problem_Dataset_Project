@@ -28,6 +28,8 @@
 
 ## 6. Operational Follow-ups
 
+- [x] 6.8 Build `batch_044` from the last 122 unconsumed sentences of `Cleaned_0006.4.json` (indices 884–1005, only this file; `Cleaned_0006.5.json` kept untouched). Done 2026-12-22: 121 staged, 1 deferred (`B044-S0103`: no eligible focused candidate), 242 errors (homophone 45 = 18.6%, spelling 88 = 36.4%, orthography 109 = 45.0%), 0 flagged, 0 cap-20 rejections, review summary at `Staging/batch_044_review_summary.md`; approved and committed 2026-12-22 (data commit `1dfe64e`, 10502 -> 10623 records). All sentences of `Cleaned_0006.4.json` are now consumed.
+
 - [x] 6.7 Build `batch_043` from the next 200 unconsumed sentences of `Cleaned_0006.4.json` (indices 684–883). Done 2026-12-22: 200 staged, 0 rejected/deferred/flagged, 400 errors (homophone 63 = 15.8%, spelling 167 = 41.8%, orthography 170 = 42.5%), 0 cap-20 rejections, review summary at `Staging/batch_043_review_summary.md`; approved and committed 2026-12-22 (data commit `bd18880`, 10302 -> 10502 records).
 
 - [x] 6.1 After explicit owner approval, commit `batch_030` (`commit-batch --batch-id batch_030 --approve`, restore `old_data_error_phrase_counts.json`, `git add -f final_dataset_in_V4.json`, commit `7857 -> 8057` records). Done 2026-12-20 (data commit `ef1b762`); pushed to `origin/dev_amin` on 2026-12-20.
