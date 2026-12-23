@@ -28,6 +28,8 @@
 
 ## 6. Operational Follow-ups
 
+- [x] 6.9 Build `batch_045` from the first 200 unconsumed sentences of `Cleaned_0006.5.json` (indices 1–200; 957 sentences remain in the file). Done 2026-12-23: 200 staged, 0 deferred, 0 flagged, 0 cap-20 rejections, 400 errors (homophone 33 = 8.2%, spelling 54 = 13.5%, orthography 313 = 78.2%), tier ratio 160 common_80 / 40 rare_20, review summary at `Staging/batch_045_review_summary.md`; approved and committed 2026-12-23 (data commit `36e54a2`, 10623 -> 10823 records).
+
 - [x] 6.8 Build `batch_044` from the last 122 unconsumed sentences of `Cleaned_0006.4.json` (indices 884–1005, only this file; `Cleaned_0006.5.json` kept untouched). Done 2026-12-22: 121 staged, 1 deferred (`B044-S0103`: no eligible focused candidate), 242 errors (homophone 45 = 18.6%, spelling 88 = 36.4%, orthography 109 = 45.0%), 0 flagged, 0 cap-20 rejections, review summary at `Staging/batch_044_review_summary.md`; approved and committed 2026-12-22 (data commit `1dfe64e`, 10502 -> 10623 records). All sentences of `Cleaned_0006.4.json` are now consumed.
 
 - [x] 6.7 Build `batch_043` from the next 200 unconsumed sentences of `Cleaned_0006.4.json` (indices 684–883). Done 2026-12-22: 200 staged, 0 rejected/deferred/flagged, 400 errors (homophone 63 = 15.8%, spelling 167 = 41.8%, orthography 170 = 42.5%), 0 cap-20 rejections, review summary at `Staging/batch_043_review_summary.md`; approved and committed 2026-12-22 (data commit `bd18880`, 10302 -> 10502 records).
